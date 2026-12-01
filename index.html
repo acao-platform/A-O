@@ -17,228 +17,135 @@
 body{
     min-height:100vh;
     background:#eef5f1;
-    color:#17352a;
+    color:#17352b;
 }
 
-/* =========================
-   FUNDOS VISUAIS
-========================= */
-
-.fundo-acao{
-    background-image:
-    linear-gradient(rgba(5,55,40,.72),rgba(4,72,51,.82)),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='700' viewBox='0 0 1200 700'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%230b7050'/%3E%3Cstop offset='1' stop-color='%230d3028'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1200' height='700' fill='url(%23g)'/%3E%3Ccircle cx='980' cy='120' r='190' fill='%23ffffff' opacity='.08'/%3E%3Ccircle cx='180' cy='560' r='250' fill='%23ffffff' opacity='.06'/%3E%3Cpath d='M0 500 C250 390 350 620 600 480 S950 300 1200 470 V700 H0Z' fill='%23051f19' opacity='.35'/%3E%3Cpath d='M0 590 C260 460 390 650 650 540 S1000 420 1200 530 V700 H0Z' fill='%23031b15' opacity='.4'/%3E%3C/svg%3E");
-    background-size:cover;
-    background-position:center;
+button{
+    cursor:pointer;
+    border:0;
 }
 
-.fundo-conta{
-    background-image:
-    linear-gradient(rgba(4,62,46,.70),rgba(5,31,25,.82)),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1000' height='700'%3E%3Cdefs%3E%3ClinearGradient id='a' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%230c805a'/%3E%3Cstop offset='1' stop-color='%23032921'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1000' height='700' fill='url(%23a)'/%3E%3Ccircle cx='180' cy='180' r='130' fill='%23fff' opacity='.07'/%3E%3Ccircle cx='820' cy='500' r='220' fill='%23fff' opacity='.06'/%3E%3Cpath d='M0 470 Q230 330 430 480 T1000 430 V700 H0Z' fill='%23001610' opacity='.4'/%3E%3C/svg%3E");
-    background-size:cover;
-    background-position:center;
+.hidden{
+    display:none!important;
 }
 
-/* =========================
-   TELA DE AUTENTICAÇÃO
-========================= */
+/* ================= AUTENTICAÇÃO ================= */
 
-.auth-screen{
+#auth{
     min-height:100vh;
     display:flex;
-    align-items:center;
     justify-content:center;
-    padding:25px;
+    align-items:center;
+    padding:20px;
+    background:
+        linear-gradient(rgba(7,55,40,.88),rgba(7,55,40,.88)),
+        radial-gradient(circle at 20% 20%,#41a86f,transparent 35%),
+        radial-gradient(circle at 80% 80%,#1e6e54,transparent 35%);
 }
 
 .auth-box{
-    width:min(1000px,100%);
-    min-height:610px;
-    display:grid;
-    grid-template-columns:1.05fr .95fr;
-    border-radius:25px;
-    overflow:hidden;
-    box-shadow:0 25px 70px rgba(0,0,0,.25);
+    width:100%;
+    max-width:440px;
     background:white;
-}
-
-.auth-image{
-    color:white;
-    padding:55px;
-    display:flex;
-    flex-direction:column;
-    justify-content:center;
-    position:relative;
-}
-
-.auth-image::after{
-    content:"";
-    position:absolute;
-    inset:0;
-    background:radial-gradient(circle at 75% 20%,rgba(255,255,255,.18),transparent 35%);
-}
-
-.auth-image>*{
-    position:relative;
-    z-index:2;
-}
-
-.logo-grande{
-    width:75px;
-    height:75px;
+    padding:30px;
     border-radius:22px;
-    background:white;
-    color:#08764f;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    font-size:32px;
+    box-shadow:0 20px 60px rgba(0,0,0,.30);
+}
+
+.logo{
+    text-align:center;
+    font-size:42px;
     font-weight:bold;
-    margin-bottom:25px;
-    box-shadow:0 10px 30px rgba(0,0,0,.15);
+    color:#168052;
 }
 
-.auth-image h1{
-    font-size:48px;
-    margin-bottom:12px;
+.slogan{
+    text-align:center;
+    color:#65756e;
+    margin:8px 0 25px;
 }
 
-.auth-image p{
-    font-size:20px;
-    line-height:1.6;
-    max-width:480px;
-}
-
-.auth-pontos{
-    margin-top:35px;
-    display:grid;
-    gap:13px;
-}
-
-.auth-pontos div{
-    background:rgba(255,255,255,.12);
-    padding:12px 15px;
-    border-radius:12px;
-    backdrop-filter:blur(5px);
-}
-
-.auth-form{
-    padding:50px;
-    display:flex;
-    flex-direction:column;
-    justify-content:center;
-}
-
-.auth-form h2{
-    font-size:30px;
-    margin-bottom:8px;
-}
-
-.subtitulo{
-    color:#708078;
-    margin-bottom:25px;
-}
-
-.campo{
+.auth-box h2{
+    color:#17352b;
     margin-bottom:15px;
 }
 
-.campo label{
-    display:block;
-    margin-bottom:7px;
-    font-weight:bold;
-    font-size:14px;
-}
-
-.campo input,
-.campo textarea,
-.campo select{
+.auth-box input,
+.form-control,
+.auth-box textarea,
+.auth-box select{
     width:100%;
-    border:1px solid #d7e2dd;
-    border-radius:11px;
-    padding:13px 14px;
+    padding:13px;
+    border:1px solid #ccd8d2;
+    border-radius:10px;
+    margin-bottom:12px;
     outline:none;
-    background:#fbfdfc;
-    font-size:15px;
 }
 
-.campo input:focus,
-.campo textarea:focus,
-.campo select:focus{
-    border-color:#0b8059;
-    box-shadow:0 0 0 3px rgba(11,128,89,.10);
+.auth-box input:focus,
+.form-control:focus{
+    border-color:#168052;
 }
 
 .btn{
-    border:0;
-    border-radius:11px;
-    padding:13px 18px;
-    cursor:pointer;
+    width:100%;
+    padding:13px;
+    border-radius:10px;
+    background:#168052;
+    color:white;
     font-weight:bold;
-    transition:.2s;
+    margin-top:5px;
 }
 
 .btn:hover{
-    transform:translateY(-1px);
+    background:#106b44;
 }
 
-.btn-principal{
-    background:#087b55;
-    color:white;
-}
-
-.btn-principal:hover{
-    background:#056b49;
-}
-
-.btn-secundario{
-    background:#e9f3ef;
-    color:#08724f;
-}
-
-.btn-perigo{
-    background:#c0392b;
-    color:white;
-}
-
-.btn-link{
-    border:0;
-    background:none;
-    color:#087b55;
+.link{
+    display:block;
+    text-align:center;
+    margin-top:14px;
+    color:#168052;
     cursor:pointer;
+}
+
+/* ================= PROPRIETÁRIO NA TELA INICIAL ================= */
+
+.owner-login-button{
+    width:100%;
+    margin-top:22px;
+    padding:14px;
+    border-radius:12px;
+    background:linear-gradient(135deg,#6d5110,#a77c19);
+    color:white;
+    font-size:15px;
     font-weight:bold;
+    border:2px solid #d4aa45;
+    box-shadow:0 5px 15px rgba(100,75,10,.20);
 }
 
-.auth-actions{
+.owner-login-button:hover{
+    background:linear-gradient(135deg,#866313,#bd8d21);
+}
+
+.owner-separator{
     display:flex;
+    align-items:center;
     gap:10px;
-    flex-wrap:wrap;
-    margin-top:8px;
+    margin-top:20px;
+    color:#999;
+    font-size:12px;
 }
 
-.mensagem{
-    padding:11px 13px;
-    border-radius:10px;
-    margin-bottom:15px;
-    display:none;
+.owner-separator::before,
+.owner-separator::after{
+    content:"";
+    flex:1;
+    height:1px;
+    background:#ddd;
 }
 
-.mensagem.erro{
-    display:block;
-    background:#fdeaea;
-    color:#a92828;
-}
-
-.mensagem.sucesso{
-    display:block;
-    background:#e6f7ee;
-    color:#087047;
-}
-
-/* =========================
-   APP
-========================= */
+/* ================= APP ================= */
 
 #app{
     display:none;
@@ -250,145 +157,136 @@ body{
     left:0;
     top:0;
     bottom:0;
-    width:245px;
-    background:#073d2d;
+    width:250px;
+    background:#123b2e;
     color:white;
-    padding:25px 15px;
+    padding:20px 15px;
     z-index:1000;
-    overflow:auto;
+    overflow-y:auto;
 }
 
 .sidebar-logo{
-    display:flex;
-    align-items:center;
-    gap:10px;
-    padding:10px;
-    margin-bottom:25px;
-}
-
-.sidebar-logo strong{
-    font-size:23px;
-}
-
-.logo-mini{
-    width:42px;
-    height:42px;
-    background:white;
-    color:#087b55;
-    border-radius:12px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
+    font-size:28px;
     font-weight:bold;
+    text-align:center;
+    padding:10px;
+    margin-bottom:20px;
 }
 
-.menu{
-    display:grid;
-    gap:7px;
+.sidebar-logo small{
+    display:block;
+    font-size:11px;
+    font-weight:normal;
+    opacity:.7;
+    margin-top:5px;
 }
 
-.menu button{
+.menu-btn{
     width:100%;
-    border:0;
-    background:transparent;
-    color:#d8ebe4;
-    padding:13px;
     text-align:left;
+    background:transparent;
+    color:white;
+    padding:13px;
+    margin:3px 0;
     border-radius:10px;
-    cursor:pointer;
     font-size:15px;
 }
 
-.menu button:hover,
-.menu button.ativo{
-    background:#0a6247;
-    color:white;
+.menu-btn:hover{
+    background:#1d5744;
 }
 
-.conteudo{
-    margin-left:245px;
+.owner-btn{
+    margin-top:20px;
+    background:#7b5a12;
+    border:1px solid #c79b30;
+}
+
+.logout-btn{
+    margin-top:10px;
+    background:#8d302c;
+}
+
+.main{
+    margin-left:250px;
     min-height:100vh;
 }
 
 .topbar{
     height:70px;
     background:white;
-    border-bottom:1px solid #e0e8e4;
+    border-bottom:1px solid #dce7e2;
     display:flex;
     align-items:center;
     justify-content:space-between;
-    padding:0 30px;
+    padding:0 25px;
     position:sticky;
     top:0;
-    z-index:900;
+    z-index:500;
 }
 
 .topbar h2{
-    font-size:20px;
+    color:#174b39;
 }
 
-.usuario-top{
-    display:flex;
-    align-items:center;
-    gap:10px;
+.mobile-menu{
+    display:none;
+    font-size:25px;
+    background:transparent;
+    color:#174b39;
 }
 
-.avatar{
-    width:38px;
-    height:38px;
-    border-radius:50%;
-    background:#087b55;
-    color:white;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    font-weight:bold;
-}
-
-.pagina{
-    padding:30px;
+.content{
+    padding:25px;
     max-width:1300px;
     margin:auto;
 }
 
+.page{
+    display:none;
+}
+
+.page.active{
+    display:block;
+}
+
 .hero{
-    min-height:310px;
-    border-radius:24px;
+    background:linear-gradient(135deg,#147c51,#2eaa72);
     color:white;
-    padding:45px;
-    display:flex;
-    align-items:center;
-    position:relative;
-    overflow:hidden;
+    border-radius:20px;
+    padding:30px;
     margin-bottom:25px;
 }
 
-.hero::before{
-    content:"";
-    position:absolute;
-    width:350px;
-    height:350px;
-    right:-100px;
-    top:-120px;
-    border-radius:50%;
-    background:rgba(255,255,255,.08);
-}
-
-.hero-content{
-    max-width:680px;
-    position:relative;
-    z-index:2;
-}
-
 .hero h1{
-    font-size:42px;
-    margin-bottom:12px;
+    font-size:30px;
+    margin-bottom:8px;
 }
 
-.hero p{
-    font-size:18px;
-    line-height:1.6;
-    margin-bottom:22px;
+.cards{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+    margin-bottom:25px;
+}
+
+.card{
+    background:white;
+    border-radius:16px;
+    padding:20px;
+    box-shadow:0 4px 18px rgba(0,0,0,.06);
+}
+
+.stat{
+    font-size:30px;
+    font-weight:bold;
+    color:#168052;
+    margin-top:8px;
+}
+
+.section-title{
+    margin:20px 0 15px;
+    color:#174b39;
 }
 
 .grid{
@@ -397,123 +295,129 @@ body{
     gap:18px;
 }
 
-.card{
+.initiative{
     background:white;
-    border:1px solid #e0e9e5;
-    border-radius:17px;
-    padding:20px;
-    box-shadow:0 5px 18px rgba(15,55,42,.05);
+    border-radius:16px;
+    overflow:hidden;
+    box-shadow:0 4px 18px rgba(0,0,0,.07);
 }
 
-.card h3{
+.initiative-image{
+    height:140px;
+    background:linear-gradient(135deg,#168052,#4cb984);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:white;
+    font-size:42px;
+}
+
+.initiative-body{
+    padding:18px;
+}
+
+.initiative-body h3{
     margin-bottom:8px;
 }
 
-.card p{
-    color:#687870;
-    line-height:1.5;
-}
-
-.card-num{
-    font-size:32px;
-    font-weight:bold;
-    color:#087b55;
-    margin-bottom:5px;
-}
-
-.secao-titulo{
-    margin:25px 0 15px;
-}
-
-.lista{
-    display:grid;
-    gap:15px;
-}
-
-.iniciativa{
-    background:white;
-    border-radius:16px;
-    padding:20px;
-    border:1px solid #dfe8e4;
-}
-
-.iniciativa-top{
-    display:flex;
-    justify-content:space-between;
-    gap:15px;
-}
-
-.tag{
+.badge{
     display:inline-block;
-    background:#e4f4ed;
-    color:#08734f;
     padding:5px 9px;
+    background:#e7f5ee;
+    color:#16734c;
     border-radius:20px;
     font-size:12px;
-    font-weight:bold;
+    margin-bottom:10px;
 }
 
-.acoes{
+.actions{
     display:flex;
-    flex-wrap:wrap;
     gap:8px;
-    margin-top:15px;
+    margin-top:12px;
 }
 
-/* =========================
-   MODAL
-========================= */
+.actions button{
+    padding:9px 12px;
+    border-radius:8px;
+    background:#168052;
+    color:white;
+}
 
-.modal{
-    position:fixed;
-    inset:0;
-    background:rgba(0,0,0,.55);
-    display:none;
+.actions button.secondary{
+    background:#edf3f0;
+    color:#175c42;
+}
+
+.form-box{
+    background:white;
+    padding:25px;
+    border-radius:18px;
+    max-width:750px;
+    box-shadow:0 4px 18px rgba(0,0,0,.06);
+}
+
+.form-box label{
+    display:block;
+    font-weight:bold;
+    margin:10px 0 6px;
+}
+
+textarea.form-control{
+    min-height:120px;
+    resize:vertical;
+}
+
+.profile{
+    background:white;
+    padding:25px;
+    border-radius:18px;
+    max-width:700px;
+}
+
+.avatar{
+    width:90px;
+    height:90px;
+    border-radius:50%;
+    background:#168052;
+    color:white;
+    display:flex;
     align-items:center;
     justify-content:center;
-    padding:20px;
-    z-index:3000;
+    font-size:35px;
+    font-weight:bold;
+    margin-bottom:15px;
 }
 
-.modal.aberto{
-    display:flex;
-}
-
-.modal-caixa{
-    background:white;
-    width:min(650px,100%);
-    max-height:90vh;
-    overflow:auto;
-    border-radius:20px;
-    padding:28px;
-}
-
-.modal-cabecalho{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
+.search{
+    width:100%;
+    padding:14px;
+    border:1px solid #ccd8d2;
+    border-radius:12px;
     margin-bottom:20px;
 }
 
-.fechar{
-    width:36px;
-    height:36px;
-    border:0;
-    border-radius:50%;
-    background:#edf2ef;
-    cursor:pointer;
-    font-size:20px;
+.message{
+    padding:15px;
+    background:white;
+    border-radius:12px;
+    margin-bottom:10px;
 }
 
-/* =========================
-   ADMIN
-========================= */
+.notice{
+    padding:15px;
+    background:#fff9df;
+    border-left:4px solid #d4a625;
+    border-radius:8px;
+    margin-bottom:12px;
+}
 
-.admin-banner{
-    background:linear-gradient(135deg,#172c25,#0b5d43);
+/* ================= ADMIN ================= */
+
+.admin-header{
+    background:linear-gradient(135deg,#33280b,#8c6813);
     color:white;
-    border-radius:20px;
     padding:25px;
+    border-radius:18px;
     margin-bottom:20px;
 }
 
@@ -523,61 +427,79 @@ body{
     gap:15px;
 }
 
-.admin-item{
+.admin-card{
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 4px 18px rgba(0,0,0,.06);
+}
+
+.table-wrap{
+    overflow-x:auto;
     background:white;
     border-radius:15px;
-    padding:20px;
-    border:1px solid #dce7e2;
+    padding:15px;
+    margin-top:20px;
 }
 
-.admin-item strong{
-    font-size:27px;
-    display:block;
-    color:#087b55;
+table{
+    width:100%;
+    border-collapse:collapse;
 }
 
-/* =========================
-   MENU MOBILE
-========================= */
+th,td{
+    padding:12px;
+    border-bottom:1px solid #e2e8e5;
+    text-align:left;
+}
 
-.menu-mobile{
-    display:none;
-    border:0;
-    background:#087b55;
+th{
+    background:#edf5f1;
+}
+
+.small-btn{
+    padding:7px 10px;
+    border-radius:7px;
+    background:#168052;
     color:white;
-    width:42px;
-    height:42px;
-    border-radius:10px;
-    font-size:21px;
-    cursor:pointer;
+    margin:2px;
 }
 
-.overlay-mobile{
+.danger{
+    background:#a93630;
+}
+
+.warning{
+    background:#a77b17;
+}
+
+.mobile-bottom{
     display:none;
 }
 
-.barra-mobile{
-    display:none;
-}
-
-/* =========================
-   RESPONSIVO
-========================= */
+/* ================= RESPONSIVO ================= */
 
 @media(max-width:900px){
 
-    .auth-box{
-        grid-template-columns:1fr;
-        max-width:600px;
+    .sidebar{
+        transform:translateX(-100%);
+        transition:.25s;
     }
 
-    .auth-image{
-        min-height:330px;
-        padding:35px;
+    .sidebar.open{
+        transform:translateX(0);
     }
 
-    .auth-image h1{
-        font-size:38px;
+    .main{
+        margin-left:0;
+    }
+
+    .mobile-menu{
+        display:block;
+    }
+
+    .cards{
+        grid-template-columns:repeat(2,1fr);
     }
 
     .grid{
@@ -587,93 +509,53 @@ body{
     .admin-grid{
         grid-template-columns:repeat(2,1fr);
     }
+
+    .mobile-bottom{
+        position:fixed;
+        bottom:0;
+        left:0;
+        right:0;
+        height:60px;
+        background:white;
+        border-top:1px solid #dbe5e0;
+        display:flex;
+        justify-content:space-around;
+        align-items:center;
+        z-index:900;
+    }
+
+    .mobile-bottom button{
+        background:none;
+        color:#174b39;
+        font-size:12px;
+    }
 }
 
-@media(max-width:760px){
+@media(max-width:600px){
 
-    body{
-        padding-bottom:70px;
-    }
-
-    .auth-screen{
-        padding:12px;
-    }
-
-    .auth-box{
-        min-height:auto;
-        border-radius:18px;
-    }
-
-    .auth-image{
-        min-height:270px;
-        padding:28px;
-    }
-
-    .auth-image h1{
-        font-size:34px;
-    }
-
-    .auth-image p{
-        font-size:16px;
-    }
-
-    .auth-pontos{
-        display:none;
-    }
-
-    .auth-form{
-        padding:28px 22px;
-    }
-
-    .sidebar{
-        transform:translateX(-100%);
-        transition:.25s;
-    }
-
-    .sidebar.mobile-aberta{
-        transform:translateX(0);
-    }
-
-    .overlay-mobile{
-        position:fixed;
-        inset:0;
-        background:rgba(0,0,0,.45);
-        z-index:950;
-    }
-
-    .overlay-mobile.aberto{
-        display:block;
-    }
-
-    .conteudo{
-        margin-left:0;
+    .content{
+        padding:15px;
+        padding-bottom:80px;
     }
 
     .topbar{
-        height:62px;
         padding:0 15px;
     }
 
-    .menu-mobile{
-        display:block;
-    }
-
-    .pagina{
-        padding:18px 14px;
+    .topbar h2{
+        font-size:18px;
     }
 
     .hero{
-        min-height:330px;
-        padding:28px 22px;
-        border-radius:19px;
+        padding:22px;
     }
 
     .hero h1{
-        font-size:31px;
+        font-size:24px;
     }
 
-    .hero p{
-        font-size:16px;
+    .cards{
+        grid-template-columns:1fr 1fr;
     }
 
     .grid{
@@ -684,66 +566,8 @@ body{
         grid-template-columns:1fr 1fr;
     }
 
-    .barra-mobile{
-        position:fixed;
-        display:grid;
-        grid-template-columns:repeat(5,1fr);
-        bottom:0;
-        left:0;
-        right:0;
-        height:70px;
-        background:white;
-        border-top:1px solid #dbe5e0;
-        z-index:2000;
-    }
-
-    .barra-mobile button{
-        border:0;
-        background:white;
-        color:#718078;
-        font-size:11px;
-        cursor:pointer;
-    }
-
-    .barra-mobile button span{
-        display:block;
-        font-size:21px;
-        margin-bottom:3px;
-    }
-
-    .barra-mobile button.ativo{
-        color:#087b55;
-        font-weight:bold;
-    }
-}
-
-@media(max-width:430px){
-
-    .auth-image{
-        min-height:240px;
-        padding:23px;
-    }
-
-    .auth-image h1{
-        font-size:29px;
-    }
-
-    .logo-grande{
-        width:60px;
-        height:60px;
-        font-size:26px;
-    }
-
-    .hero{
-        min-height:350px;
-    }
-
-    .hero h1{
-        font-size:28px;
-    }
-
-    .admin-grid{
-        grid-template-columns:1fr;
+    .auth-box{
+        padding:22px;
     }
 }
 </style>
@@ -752,144 +576,159 @@ body{
 <body>
 
 <!-- =====================================================
-     TELA DE LOGIN / CRIAR CONTA
+     TELA DE ENTRADA
 ===================================================== -->
 
-<div id="authScreen" class="auth-screen">
+<section id="auth">
 
     <div class="auth-box">
 
-        <div class="auth-image fundo-acao">
+        <div class="logo">
+            AÇÃO
+        </div>
 
-            <div class="logo-grande">A</div>
+        <div class="slogan">
+            Da intenção à realização
+        </div>
 
-            <h1>AÇÃO</h1>
+        <!-- LOGIN -->
 
-            <p>
-                Da intenção à realização.
-                Uma plataforma para transformar ideias,
-                necessidades e iniciativas em ações concretas.
-            </p>
+        <div id="loginBox">
 
-            <div class="auth-pontos">
-                <div>💡 Criar iniciativas</div>
-                <div>🤝 Encontrar pessoas</div>
-                <div>🚀 Transformar ideias em ação</div>
+            <h2>Entrar</h2>
+
+            <input
+                id="loginEmail"
+                type="email"
+                placeholder="Seu email">
+
+            <input
+                id="loginSenha"
+                type="password"
+                placeholder="Sua palavra-passe">
+
+            <button
+                class="btn"
+                onclick="entrar()">
+
+                Entrar
+
+            </button>
+
+            <span
+                class="link"
+                onclick="mostrarRegisto()">
+
+                Criar uma conta
+
+            </span>
+
+            <span
+                class="link"
+                onclick="mostrarRecuperacao()">
+
+                Esqueci a palavra-passe
+
+            </span>
+
+            <div class="owner-separator">
+                ACESSO ESPECIAL
             </div>
+
+            <!-- PROPRIETÁRIO VISÍVEL NA TELA -->
+
+            <button
+                class="owner-login-button"
+                onclick="abrirAdmin()">
+
+                🔐 Acesso do Proprietário
+
+            </button>
 
         </div>
 
-        <div class="auth-form">
 
-            <h2 id="authTitulo">Entrar</h2>
+        <!-- REGISTO -->
 
-            <p class="subtitulo" id="authSubtitulo">
-                Entre na sua conta da AÇÃO.
-            </p>
+        <div
+            id="registerBox"
+            class="hidden">
 
-            <div id="authMensagem" class="mensagem"></div>
+            <h2>Criar conta</h2>
 
-            <div id="loginForm">
+            <input
+                id="regNome"
+                type="text"
+                placeholder="Nome completo">
 
-                <div class="campo">
-                    <label>Email</label>
-                    <input id="loginEmail" type="email"
-                           placeholder="seuemail@gmail.com">
-                </div>
+            <input
+                id="regEmail"
+                type="email"
+                placeholder="Email">
 
-                <div class="campo">
-                    <label>Senha</label>
-                    <input id="loginSenha" type="password"
-                           placeholder="Sua senha">
-                </div>
+            <input
+                id="regSenha"
+                type="password"
+                placeholder="Criar palavra-passe">
 
-                <button class="btn btn-principal"
-                        style="width:100%;"
-                        onclick="entrar()">
-                    Entrar
-                </button>
+            <input
+                id="regSenha2"
+                type="password"
+                placeholder="Confirmar palavra-passe">
 
-                <div style="text-align:center;margin-top:18px;">
-                    <button class="btn-link" onclick="mostrarRecuperacao()">
-                        Esqueci a minha senha
-                    </button>
-                </div>
+            <button
+                class="btn"
+                onclick="registar()">
 
-                <div style="text-align:center;margin-top:10px;">
-                    Ainda não tem conta?
-                    <button class="btn-link" onclick="mostrarRegistro()">
-                        Criar conta
-                    </button>
-                </div>
+                Criar conta
 
-            </div>
+            </button>
 
-            <div id="registroForm" style="display:none;">
+            <span
+                class="link"
+                onclick="mostrarLogin()">
 
-                <div class="campo">
-                    <label>Nome completo</label>
-                    <input id="regNome" type="text"
-                           placeholder="Seu nome">
-                </div>
+                Já tenho uma conta
 
-                <div class="campo">
-                    <label>Email</label>
-                    <input id="regEmail" type="email"
-                           placeholder="seuemail@gmail.com">
-                </div>
-
-                <div class="campo">
-                    <label>Senha</label>
-                    <input id="regSenha" type="password"
-                           placeholder="Crie uma senha">
-                </div>
-
-                <div class="campo">
-                    <label>Confirmar senha</label>
-                    <input id="regSenha2" type="password"
-                           placeholder="Repita a senha">
-                </div>
-
-                <button class="btn btn-principal"
-                        style="width:100%;"
-                        onclick="criarConta()">
-                    Criar minha conta
-                </button>
-
-                <div style="text-align:center;margin-top:18px;">
-                    Já tenho conta.
-                    <button class="btn-link" onclick="mostrarLogin()">
-                        Entrar
-                    </button>
-                </div>
-
-            </div>
-
-            <div id="recuperacaoForm" style="display:none;">
-
-                <div class="campo">
-                    <label>Email da conta</label>
-                    <input id="recEmail" type="email"
-                           placeholder="Digite o email usado no cadastro">
-                </div>
-
-                <button class="btn btn-principal"
-                        style="width:100%;"
-                        onclick="recuperarSenha()">
-                    Recuperar senha
-                </button>
-
-                <div style="text-align:center;margin-top:18px;">
-                    <button class="btn-link" onclick="mostrarLogin()">
-                        Voltar para entrar
-                    </button>
-                </div>
-
-            </div>
+            </span>
 
         </div>
+
+
+        <!-- RECUPERAÇÃO -->
+
+        <div
+            id="recoverBox"
+            class="hidden">
+
+            <h2>Recuperar acesso</h2>
+
+            <input
+                id="recoverEmail"
+                type="email"
+                placeholder="Email da conta">
+
+            <button
+                class="btn"
+                onclick="recuperarSenha()">
+
+                Recuperar
+
+            </button>
+
+            <span
+                class="link"
+                onclick="mostrarLogin()">
+
+                Voltar ao login
+
+            </span>
+
+        </div>
+
     </div>
-</div>
+
+</section>
 
 
 <!-- =====================================================
@@ -898,137 +737,621 @@ body{
 
 <div id="app">
 
-    <aside id="sidebar" class="sidebar">
+    <!-- MENU ESQUERDO -->
+
+    <aside
+        class="sidebar"
+        id="sidebar">
 
         <div class="sidebar-logo">
-            <div class="logo-mini">A</div>
-            <strong>AÇÃO</strong>
-        </div>
 
-        <div class="menu">
+            AÇÃO
 
-            <button onclick="irPara('inicio')" class="ativo">
-                🏠 Início
-            </button>
-
-            <button onclick="irPara('descobrir')">
-                🔎 Descobrir
-            </button>
-
-            <button onclick="irPara('criar')">
-                ➕ Criar iniciativa
-            </button>
-
-            <button onclick="irPara('mensagens')">
-                💬 Mensagens
-            </button>
-
-            <button onclick="irPara('notificacoes')">
-                🔔 Notificações
-            </button>
-
-            <button onclick="irPara('guardados')">
-                ⭐ Guardados
-            </button>
-
-            <button onclick="irPara('perfil')">
-                👤 Meu perfil
-            </button>
-
-            <button onclick="abrirAdmin()">
-                🔐 Proprietário
-            </button>
-
-            <button onclick="sair()">
-                🚪 Sair
-            </button>
+            <small>
+                Da intenção à realização
+            </small>
 
         </div>
+
+        <button
+            class="menu-btn"
+            onclick="abrirPagina('inicio')">
+
+            🏠 Início
+
+        </button>
+
+        <button
+            class="menu-btn"
+            onclick="abrirPagina('descobrir')">
+
+            🔎 Descobrir
+
+        </button>
+
+        <button
+            class="menu-btn"
+            onclick="abrirPagina('criar')">
+
+            ➕ Criar iniciativa
+
+        </button>
+
+        <button
+            class="menu-btn"
+            onclick="abrirPagina('participacoes')">
+
+            🤝 Minhas participações
+
+        </button>
+
+        <button
+            class="menu-btn"
+            onclick="abrirPagina('guardados')">
+
+            🔖 Guardados
+
+        </button>
+
+        <button
+            class="menu-btn"
+            onclick="abrirPagina('mensagens')">
+
+            💬 Mensagens
+
+        </button>
+
+        <button
+            class="menu-btn"
+            onclick="abrirPagina('notificacoes')">
+
+            🔔 Notificações
+
+        </button>
+
+        <button
+            class="menu-btn"
+            onclick="abrirPagina('perfil')">
+
+            👤 Meu perfil
+
+        </button>
+
+        <button
+            class="menu-btn"
+            onclick="abrirPagina('reclamacoes')">
+
+            ⚠️ Reclamações
+
+        </button>
+
+        <button
+            class="menu-btn owner-btn"
+            onclick="abrirAdmin()">
+
+            🔐 Proprietário
+
+        </button>
+
+        <button
+            class="menu-btn logout-btn"
+            onclick="sair()">
+
+            🚪 Sair
+
+        </button>
 
     </aside>
 
-    <div id="overlayMobile"
-         class="overlay-mobile"
-         onclick="fecharMenuMobile()"></div>
 
-    <main class="conteudo">
+    <!-- CONTEÚDO -->
+
+    <main class="main">
 
         <header class="topbar">
 
-            <div style="display:flex;align-items:center;gap:12px;">
+            <button
+                class="mobile-menu"
+                onclick="abrirMenu()">
 
-                <button class="menu-mobile"
-                        onclick="abrirMenuMobile()">
-                    ☰
-                </button>
+                ☰
 
-                <h2 id="tituloPagina">Início</h2>
+            </button>
 
-            </div>
+            <h2 id="tituloPagina">
+                AÇÃO
+            </h2>
 
-            <div class="usuario-top">
-                <span id="nomeTopo"></span>
-                <div class="avatar" id="avatarTopo">A</div>
-            </div>
+            <span id="topUsuario"></span>
 
         </header>
 
-        <div class="pagina" id="paginaConteudo"></div>
+
+        <div class="content">
+
+            <!-- INÍCIO -->
+
+            <section
+                id="inicio"
+                class="page active">
+
+                <div class="hero">
+
+                    <h1>
+                        Da intenção à realização
+                    </h1>
+
+                    <p>
+                        Transforme ideias em iniciativas,
+                        mobilize pessoas e alcance resultados.
+                    </p>
+
+                </div>
+
+                <div class="cards">
+
+                    <div class="card">
+                        Iniciativas
+                        <div
+                            class="stat"
+                            id="totalIniciativas">
+                            0
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        Participações
+                        <div
+                            class="stat"
+                            id="totalParticipacoes">
+                            0
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        Guardados
+                        <div
+                            class="stat"
+                            id="totalGuardados">
+                            0
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        Notificações
+                        <div
+                            class="stat"
+                            id="totalNotificacoes">
+                            0
+                        </div>
+                    </div>
+
+                </div>
+
+                <h2 class="section-title">
+                    Iniciativas recentes
+                </h2>
+
+                <div
+                    id="inicioIniciativas"
+                    class="grid">
+                </div>
+
+            </section>
+
+
+            <!-- DESCOBRIR -->
+
+            <section
+                id="descobrir"
+                class="page">
+
+                <h1 class="section-title">
+                    Descobrir iniciativas
+                </h1>
+
+                <input
+                    class="search"
+                    id="pesquisa"
+                    placeholder="Pesquisar iniciativa..."
+                    oninput="mostrarIniciativas()">
+
+                <div
+                    id="listaIniciativas"
+                    class="grid">
+                </div>
+
+            </section>
+
+
+            <!-- CRIAR -->
+
+            <section
+                id="criar"
+                class="page">
+
+                <h1 class="section-title">
+                    Criar iniciativa
+                </h1>
+
+                <div class="form-box">
+
+                    <label>Título</label>
+
+                    <input
+                        class="form-control"
+                        id="iniTitulo"
+                        placeholder="Nome da iniciativa">
+
+                    <label>Descrição</label>
+
+                    <textarea
+                        class="form-control"
+                        id="iniDescricao"
+                        placeholder="Explique a iniciativa">
+                    </textarea>
+
+                    <label>Categoria</label>
+
+                    <select
+                        class="form-control"
+                        id="iniCategoria">
+
+                        <option>Educação</option>
+                        <option>Ambiente</option>
+                        <option>Comunidade</option>
+                        <option>Saúde</option>
+                        <option>Juventude</option>
+                        <option>Emprego</option>
+                        <option>Outro</option>
+
+                    </select>
+
+                    <label>Local</label>
+
+                    <input
+                        class="form-control"
+                        id="iniLocal"
+                        placeholder="Ex.: Beira, Sofala">
+
+                    <button
+                        class="btn"
+                        onclick="criarIniciativa()">
+
+                        Publicar iniciativa
+
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- PARTICIPAÇÕES -->
+
+            <section
+                id="participacoes"
+                class="page">
+
+                <h1 class="section-title">
+                    Minhas participações
+                </h1>
+
+                <div
+                    id="minhasParticipacoes"
+                    class="grid">
+                </div>
+
+            </section>
+
+
+            <!-- GUARDADOS -->
+
+            <section
+                id="guardados"
+                class="page">
+
+                <h1 class="section-title">
+                    Iniciativas guardadas
+                </h1>
+
+                <div
+                    id="listaGuardados"
+                    class="grid">
+                </div>
+
+            </section>
+
+
+            <!-- MENSAGENS -->
+
+            <section
+                id="mensagens"
+                class="page">
+
+                <h1 class="section-title">
+                    Mensagens
+                </h1>
+
+                <div id="listaMensagens">
+                </div>
+
+            </section>
+
+
+            <!-- NOTIFICAÇÕES -->
+
+            <section
+                id="notificacoes"
+                class="page">
+
+                <h1 class="section-title">
+                    Notificações
+                </h1>
+
+                <div id="listaNotificacoes">
+                </div>
+
+            </section>
+
+
+            <!-- PERFIL -->
+
+            <section
+                id="perfil"
+                class="page">
+
+                <h1 class="section-title">
+                    Meu perfil
+                </h1>
+
+                <div class="profile">
+
+                    <div
+                        class="avatar"
+                        id="avatarPerfil">
+                        A
+                    </div>
+
+                    <h2 id="perfilNome">
+                        —
+                    </h2>
+
+                    <p id="perfilEmail">
+                        —
+                    </p>
+
+                    <br>
+
+                    <button
+                        class="btn"
+                        onclick="editarPerfil()">
+
+                        Editar perfil
+
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- RECLAMAÇÕES -->
+
+            <section
+                id="reclamacoes"
+                class="page">
+
+                <h1 class="section-title">
+                    Reclamações
+                </h1>
+
+                <div class="form-box">
+
+                    <label>Assunto</label>
+
+                    <input
+                        class="form-control"
+                        id="reclamacaoAssunto"
+                        placeholder="Assunto">
+
+                    <label>Mensagem</label>
+
+                    <textarea
+                        class="form-control"
+                        id="reclamacaoTexto"
+                        placeholder="Escreva a sua reclamação">
+                    </textarea>
+
+                    <button
+                        class="btn"
+                        onclick="enviarReclamacao()">
+
+                        Enviar reclamação
+
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- PAINEL ADMIN -->
+
+            <section
+                id="admin"
+                class="page">
+
+                <div class="admin-header">
+
+                    <h1>
+                        🔐 Painel do Proprietário
+                    </h1>
+
+                    <p>
+                        Área privada de administração da AÇÃO.
+                    </p>
+
+                </div>
+
+                <div class="admin-grid">
+
+                    <div class="admin-card">
+                        <h3>Utilizadores</h3>
+                        <div
+                            class="stat"
+                            id="adminUsuarios">
+                            0
+                        </div>
+                    </div>
+
+                    <div class="admin-card">
+                        <h3>Iniciativas</h3>
+                        <div
+                            class="stat"
+                            id="adminIniciativas">
+                            0
+                        </div>
+                    </div>
+
+                    <div class="admin-card">
+                        <h3>Reclamações</h3>
+                        <div
+                            class="stat"
+                            id="adminReclamacoes">
+                            0
+                        </div>
+                    </div>
+
+                    <div class="admin-card">
+                        <h3>Denúncias</h3>
+                        <div
+                            class="stat"
+                            id="adminDenuncias">
+                            0
+                        </div>
+                    </div>
+
+                </div>
+
+                <h2 class="section-title">
+                    Utilizadores
+                </h2>
+
+                <div class="table-wrap">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Nome</th>
+                                <th>Email</th>
+                                <th>Estado</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="adminTabelaUsuarios">
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <h2 class="section-title">
+                    Iniciativas
+                </h2>
+
+                <div class="table-wrap">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Título</th>
+                                <th>Autor</th>
+                                <th>Estado</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="adminTabelaIniciativas">
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <h2 class="section-title">
+                    Reclamações
+                </h2>
+
+                <div id="adminReclamacoesLista">
+                </div>
+
+                <h2 class="section-title">
+                    Segurança
+                </h2>
+
+                <div class="form-box">
+
+                    <button
+                        class="btn"
+                        onclick="alterarCodigoAdmin()">
+
+                        🔑 Alterar código do proprietário
+
+                    </button>
+
+                    <button
+                        class="btn btn-secondary"
+                        onclick="exportarDados()">
+
+                        💾 Fazer backup dos dados
+
+                    </button>
+
+                    <button
+                        class="btn"
+                        style="background:#8d302c"
+                        onclick="sairAdmin()">
+
+                        Sair do painel do proprietário
+
+                    </button>
+
+                </div>
+
+            </section>
+
+        </div>
 
     </main>
 
-    <!-- NAVEGAÇÃO MOBILE -->
 
-    <nav class="barra-mobile">
+    <!-- MOBILE -->
 
-        <button onclick="irPara('inicio')" class="ativo">
-            <span>🏠</span>
-            Início
+    <div class="mobile-bottom">
+
+        <button onclick="abrirPagina('inicio')">
+            🏠<br>Início
         </button>
 
-        <button onclick="irPara('descobrir')">
-            <span>🔎</span>
-            Descobrir
+        <button onclick="abrirPagina('descobrir')">
+            🔎<br>Descobrir
         </button>
 
-        <button onclick="irPara('criar')">
-            <span>➕</span>
-            Criar
+        <button onclick="abrirPagina('criar')">
+            ➕<br>Criar
         </button>
 
-        <button onclick="irPara('mensagens')">
-            <span>💬</span>
-            Mensagens
+        <button onclick="abrirPagina('mensagens')">
+            💬<br>Mensagens
         </button>
 
-        <button onclick="irPara('perfil')">
-            <span>👤</span>
-            Perfil
+        <button onclick="abrirPagina('perfil')">
+            👤<br>Perfil
         </button>
-
-    </nav>
-
-</div>
-
-
-<!-- =====================================================
-     MODAL
-===================================================== -->
-
-<div id="modal" class="modal">
-
-    <div class="modal-caixa">
-
-        <div class="modal-cabecalho">
-            <h2 id="modalTitulo">AÇÃO</h2>
-
-            <button class="fechar"
-                    onclick="fecharModal()">
-                ×
-            </button>
-        </div>
-
-        <div id="modalConteudo"></div>
 
     </div>
 
@@ -1038,1403 +1361,430 @@ body{
 <script>
 
 /* =====================================================
-   DADOS
+   CHAVES
 ===================================================== */
 
-const CHAVES = {
+const CHAVES={
+
     usuarios:"ACAO_UTILIZADORES",
+
     iniciativas:"ACAO_INICIATIVAS",
+
     reclamacoes:"ACAO_RECLAMACOES",
+
     denuncias:"ACAO_DENUNCIAS",
+
     notificacoes:"ACAO_NOTIFICACOES",
+
     mensagens:"ACAO_MENSAGENS",
+
     guardados:"ACAO_GUARDADOS",
+
     admin:"ACAO_ADMIN_CONFIG",
+
     sessaoAdmin:"ACAO_SESSAO_ADMIN",
+
     sessaoUsuario:"ACAO_SESSAO_USUARIO",
+
     historico:"ACAO_HISTORICO_ADMIN"
+
 };
 
-function obter(chave, padrao=[]){
+
+/* =====================================================
+   BASE
+===================================================== */
+
+function obter(chave,padrao){
+
     try{
-        return JSON.parse(localStorage.getItem(chave)) || padrao;
+
+        const valor=
+            localStorage.getItem(chave);
+
+        return valor
+            ? JSON.parse(valor)
+            : padrao;
+
     }catch(e){
+
         return padrao;
+
     }
+
 }
 
-function guardar(chave, valor){
-    localStorage.setItem(chave, JSON.stringify(valor));
+
+function guardar(chave,valor){
+
+    localStorage.setItem(
+        chave,
+        JSON.stringify(valor)
+    );
+
 }
 
-function normalizarEmail(email){
-    return String(email || "").trim().toLowerCase();
-}
-
-function escapar(texto){
-    return String(texto || "")
-        .replace(/&/g,"&amp;")
-        .replace(/</g,"&lt;")
-        .replace(/>/g,"&gt;")
-        .replace(/"/g,"&quot;");
-}
-
-function idNovo(){
-    return Date.now().toString(36)+Math.random()
-        .toString(36).substring(2,8);
-}
 
 function usuarioAtual(){
-    const id = localStorage.getItem(CHAVES.sessaoUsuario);
-    if(!id) return null;
 
-    return obter(CHAVES.usuarios,[])
-        .find(u => u.id === id) || null;
+    return obter(
+        CHAVES.sessaoUsuario,
+        null
+    );
+
 }
 
 
 /* =====================================================
-   AUTENTICAÇÃO
+   TELAS DE LOGIN
 ===================================================== */
 
-function limparMensagem(){
-    const el = document.getElementById("authMensagem");
-    el.className="mensagem";
-    el.innerHTML="";
-}
-
-function mostrarMensagem(texto,tipo="erro"){
-    const el=document.getElementById("authMensagem");
-    el.className="mensagem "+tipo;
-    el.innerHTML=texto;
-}
-
-function esconderTodosAuth(){
-    document.getElementById("loginForm").style.display="none";
-    document.getElementById("registroForm").style.display="none";
-    document.getElementById("recuperacaoForm").style.display="none";
-    limparMensagem();
-}
-
 function mostrarLogin(){
-    esconderTodosAuth();
 
-    document.getElementById("loginForm").style.display="block";
-    document.getElementById("authTitulo").innerText="Entrar";
-    document.getElementById("authSubtitulo").innerText=
-        "Entre na sua conta da AÇÃO.";
+    document.getElementById("loginBox")
+        .classList.remove("hidden");
+
+    document.getElementById("registerBox")
+        .classList.add("hidden");
+
+    document.getElementById("recoverBox")
+        .classList.add("hidden");
+
 }
 
-function mostrarRegistro(){
-    esconderTodosAuth();
 
-    document.getElementById("registroForm").style.display="block";
-    document.getElementById("authTitulo").innerText="Criar conta";
-    document.getElementById("authSubtitulo").innerText=
-        "Crie a sua conta para participar da AÇÃO.";
+function mostrarRegisto(){
+
+    document.getElementById("loginBox")
+        .classList.add("hidden");
+
+    document.getElementById("registerBox")
+        .classList.remove("hidden");
+
+    document.getElementById("recoverBox")
+        .classList.add("hidden");
+
 }
+
 
 function mostrarRecuperacao(){
-    esconderTodosAuth();
 
-    document.getElementById("recuperacaoForm").style.display="block";
-    document.getElementById("authTitulo").innerText="Recuperar senha";
-    document.getElementById("authSubtitulo").innerText=
-        "Digite o email usado na sua conta.";
+    document.getElementById("loginBox")
+        .classList.add("hidden");
+
+    document.getElementById("registerBox")
+        .classList.add("hidden");
+
+    document.getElementById("recoverBox")
+        .classList.remove("hidden");
+
 }
 
-function criarConta(){
 
-    const nome=document.getElementById("regNome").value.trim();
-    const email=normalizarEmail(
-        document.getElementById("regEmail").value
-    );
-    const senha=document.getElementById("regSenha").value;
-    const senha2=document.getElementById("regSenha2").value;
+/* =====================================================
+   REGISTO
+===================================================== */
 
-    if(!nome || !email || !senha || !senha2){
-        mostrarMensagem("Preencha todos os campos.");
+function registar(){
+
+    const nome=
+        document.getElementById("regNome")
+        .value.trim();
+
+    const email=
+        document.getElementById("regEmail")
+        .value.trim()
+        .toLowerCase();
+
+    const senha=
+        document.getElementById("regSenha")
+        .value;
+
+    const senha2=
+        document.getElementById("regSenha2")
+        .value;
+
+    if(!nome||!email||!senha){
+
+        alert(
+            "Preencha todos os campos."
+        );
+
         return;
+
     }
 
-    if(!email.includes("@") || !email.includes(".")){
-        mostrarMensagem("Digite um email válido.");
-        return;
-    }
+    if(senha.length<6){
 
-    if(senha.length < 6){
-        mostrarMensagem("A senha deve ter pelo menos 6 caracteres.");
+        alert(
+            "A palavra-passe deve ter pelo menos 6 caracteres."
+        );
+
         return;
+
     }
 
     if(senha!==senha2){
-        mostrarMensagem("As senhas não coincidem.");
+
+        alert(
+            "As palavras-passe não coincidem."
+        );
+
         return;
+
     }
 
-    const usuarios=obter(CHAVES.usuarios,[]);
+    const usuarios=
+        obter(CHAVES.usuarios,[]);
 
-    if(usuarios.some(u=>normalizarEmail(u.email)===email)){
-        mostrarMensagem("Este email já está registado.");
+    if(
+        usuarios.some(
+            u=>u.email===email
+        )
+    ){
+
+        alert(
+            "Este email já está registado."
+        );
+
         return;
+
     }
 
-    const novo={
-        id:idNovo(),
+    usuarios.push({
+
+        id:Date.now(),
+
         nome:nome,
+
         email:email,
+
         senha:senha,
-        bio:"",
-        cidade:"",
-        data:new Date().toISOString(),
-        bloqueado:false
-    };
 
-    usuarios.push(novo);
-    guardar(CHAVES.usuarios,usuarios);
+        ativo:true,
 
-    localStorage.setItem(
-        CHAVES.sessaoUsuario,
-        novo.id
+        data:new Date().toLocaleString("pt-PT")
+
+    });
+
+    guardar(
+        CHAVES.usuarios,
+        usuarios
     );
 
-    abrirAplicacao();
-
-    mostrarAviso(
-        "Conta criada com sucesso. Bem-vindo à AÇÃO!",
-        "sucesso"
-    );
-}
-
-function entrar(){
-
-    const email=normalizarEmail(
-        document.getElementById("loginEmail").value
+    alert(
+        "Conta criada com sucesso."
     );
 
-    const senha=document.getElementById("loginSenha").value;
-
-    const usuarios=obter(CHAVES.usuarios,[]);
-
-    const usuario=usuarios.find(u =>
-        normalizarEmail(u.email)===email &&
-        u.senha===senha
-    );
-
-    if(!usuario){
-        mostrarMensagem(
-            "Email ou senha incorretos."
-        );
-        return;
-    }
-
-    if(usuario.bloqueado){
-        mostrarMensagem(
-            "Esta conta está bloqueada pelo proprietário."
-        );
-        return;
-    }
-
-    localStorage.setItem(
-        CHAVES.sessaoUsuario,
-        usuario.id
-    );
-
-    abrirAplicacao();
-}
-
-function recuperarSenha(){
-
-    const email=normalizarEmail(
-        document.getElementById("recEmail").value
-    );
-
-    const usuarios=obter(CHAVES.usuarios,[]);
-
-    const usuario=usuarios.find(u =>
-        normalizarEmail(u.email)===email
-    );
-
-    if(!usuario){
-        mostrarMensagem(
-            "Nenhuma conta foi encontrada com este email."
-        );
-        return;
-    }
-
-    mostrarMensagem(
-        "Conta encontrada. Como esta versão ainda está offline, a recuperação é feita localmente.",
-        "sucesso"
-    );
-
-    setTimeout(()=>{
-        const nova=prompt(
-            "Digite uma nova senha para a sua conta:"
-        );
-
-        if(nova && nova.length>=6){
-
-            const lista=obter(CHAVES.usuarios,[]);
-            const u=lista.find(x=>x.id===usuario.id);
-
-            if(u){
-                u.senha=nova;
-                guardar(CHAVES.usuarios,lista);
-
-                alert("Senha alterada com sucesso.");
-                mostrarLogin();
-            }
-        }
-    },300);
-}
-
-function sair(){
-
-    localStorage.removeItem(CHAVES.sessaoUsuario);
-
-    document.getElementById("app").style.display="none";
-    document.getElementById("authScreen").style.display="flex";
+    document.getElementById(
+        "loginEmail"
+    ).value=email;
 
     mostrarLogin();
+
 }
 
 
 /* =====================================================
-   APLICAÇÃO
+   LOGIN
+===================================================== */
+
+function entrar(){
+
+    const email=
+        document.getElementById("loginEmail")
+        .value.trim()
+        .toLowerCase();
+
+    const senha=
+        document.getElementById("loginSenha")
+        .value;
+
+    const usuarios=
+        obter(CHAVES.usuarios,[]);
+
+    const usuario=
+        usuarios.find(
+            u=>
+            u.email===email &&
+            u.senha===senha
+        );
+
+    if(!usuario){
+
+        alert(
+            "Email ou palavra-passe incorretos."
+        );
+
+        return;
+
+    }
+
+    if(usuario.ativo===false){
+
+        alert(
+            "Esta conta foi bloqueada pelo proprietário."
+        );
+
+        return;
+
+    }
+
+    guardar(
+        CHAVES.sessaoUsuario,
+        {
+            id:usuario.id,
+            nome:usuario.nome,
+            email:usuario.email
+        }
+    );
+
+    abrirAplicacao();
+
+}
+
+
+/* =====================================================
+   RECUPERAÇÃO
+===================================================== */
+
+function recuperarSenha(){
+
+    const email=
+        document.getElementById(
+            "recoverEmail"
+        ).value.trim().toLowerCase();
+
+    const usuarios=
+        obter(CHAVES.usuarios,[]);
+
+    const usuario=
+        usuarios.find(
+            u=>u.email===email
+        );
+
+    if(!usuario){
+
+        alert(
+            "Nenhuma conta encontrada com esse email."
+        );
+
+        return;
+
+    }
+
+    alert(
+        "Nesta versão local, a sua palavra-passe é:\n\n"+
+        usuario.senha
+    );
+
+}
+
+
+/* =====================================================
+   ABRIR APP
 ===================================================== */
 
 function abrirAplicacao(){
 
-    const usuario=usuarioAtual();
+    document.getElementById("auth")
+        .style.display="none";
 
-    if(!usuario){
-        document.getElementById("app").style.display="none";
-        document.getElementById("authScreen").style.display="flex";
-        return;
-    }
+    document.getElementById("app")
+        .style.display="block";
 
-    document.getElementById("authScreen").style.display="none";
-    document.getElementById("app").style.display="block";
+    atualizarInterface();
 
-    document.getElementById("nomeTopo").innerText=usuario.nome;
+    abrirPagina("inicio");
 
-    document.getElementById("avatarTopo").innerText=
-        usuario.nome.charAt(0).toUpperCase();
-
-    irPara("inicio");
 }
 
-function irPara(pagina){
 
-    fecharMenuMobile();
+function sair(){
 
-    const titulos={
+    localStorage.removeItem(
+        CHAVES.sessaoUsuario
+    );
+
+    location.reload();
+
+}
+
+
+/* =====================================================
+   NAVEGAÇÃO
+===================================================== */
+
+function abrirPagina(id){
+
+    document.querySelectorAll(".page")
+        .forEach(
+            p=>p.classList.remove("active")
+        );
+
+    const pagina=
+        document.getElementById(id);
+
+    if(pagina){
+
+        pagina.classList.add("active");
+
+    }
+
+    const nomes={
+
         inicio:"Início",
-        descobrir:"Descobrir iniciativas",
+
+        descobrir:"Descobrir",
+
         criar:"Criar iniciativa",
-        mensagens:"Mensagens",
-        notificacoes:"Notificações",
+
+        participacoes:"Minhas participações",
+
         guardados:"Guardados",
-        perfil:"Meu perfil"
+
+        mensagens:"Mensagens",
+
+        notificacoes:"Notificações",
+
+        perfil:"Meu perfil",
+
+        reclamacoes:"Reclamações",
+
+        admin:"Painel do Proprietário"
+
     };
 
-    document.getElementById("tituloPagina").innerText=
-        titulos[pagina] || "AÇÃO";
+    document.getElementById(
+        "tituloPagina"
+    ).textContent=
+        nomes[id]||"AÇÃO";
 
-    document.querySelectorAll(".menu button")
-        .forEach(b=>b.classList.remove("ativo"));
+    document.getElementById(
+        "sidebar"
+    ).classList.remove("open");
 
-    document.querySelectorAll(".barra-mobile button")
-        .forEach(b=>b.classList.remove("ativo"));
+    if(id==="inicio")
+        mostrarInicio();
 
-    if(pagina==="inicio") paginaInicio();
-    if(pagina==="descobrir") paginaDescobrir();
-    if(pagina==="criar") paginaCriar();
-    if(pagina==="mensagens") paginaMensagens();
-    if(pagina==="notificacoes") paginaNotificacoes();
-    if(pagina==="guardados") paginaGuardados();
-    if(pagina==="perfil") paginaPerfil();
-}
+    if(id==="descobrir")
+        mostrarIniciativas();
 
+    if(id==="participacoes")
+        mostrarParticipacoes();
 
-/* =====================================================
-   INÍCIO
-===================================================== */
+    if(id==="guardados")
+        mostrarGuardados();
 
-function paginaInicio(){
+    if(id==="mensagens")
+        mostrarMensagens();
 
-    const iniciativas=obter(CHAVES.iniciativas,[]);
-    const usuarios=obter(CHAVES.usuarios,[]);
+    if(id==="notificacoes")
+        mostrarNotificacoes();
 
-    document.getElementById("paginaConteudo").innerHTML=`
+    if(id==="perfil")
+        mostrarPerfil();
 
-        <section class="hero fundo-acao">
-
-            <div class="hero-content">
-
-                <h1>Da intenção à realização.</h1>
-
-                <p>
-                    Bem-vindo à AÇÃO. Aqui as pessoas podem
-                    apresentar ideias, encontrar iniciativas,
-                    colaborar e transformar necessidades em ações.
-                </p>
-
-                <div class="acoes">
-
-                    <button class="btn btn-principal"
-                            onclick="irPara('criar')">
-                        + Criar iniciativa
-                    </button>
-
-                    <button class="btn btn-secundario"
-                            onclick="irPara('descobrir')">
-                        Descobrir iniciativas
-                    </button>
-
-                </div>
-
-            </div>
-
-        </section>
-
-        <h2 class="secao-titulo">A AÇÃO em números</h2>
-
-        <div class="grid">
-
-            <div class="card">
-                <div class="card-num">${usuarios.length}</div>
-                <h3>Utilizadores</h3>
-                <p>Pessoas que fazem parte da plataforma.</p>
-            </div>
-
-            <div class="card">
-                <div class="card-num">${iniciativas.length}</div>
-                <h3>Iniciativas</h3>
-                <p>Ideias e ações apresentadas na plataforma.</p>
-            </div>
-
-            <div class="card">
-                <div class="card-num">🤝</div>
-                <h3>Colaboração</h3>
-                <p>Uma comunidade para transformar intenção em realização.</p>
-            </div>
-
-        </div>
-
-        <h2 class="secao-titulo">Como funciona?</h2>
-
-        <div class="grid">
-
-            <div class="card">
-                <h3>💡 1. Ideia</h3>
-                <p>Apresente uma ideia ou uma necessidade.</p>
-            </div>
-
-            <div class="card">
-                <h3>🤝 2. Mobilização</h3>
-                <p>Encontre pessoas interessadas em participar.</p>
-            </div>
-
-            <div class="card">
-                <h3>🚀 3. Execução</h3>
-                <p>Trabalhem juntos para alcançar um resultado.</p>
-            </div>
-
-        </div>
-    `;
-}
-
-
-/* =====================================================
-   DESCOBRIR
-===================================================== */
-
-function paginaDescobrir(){
-
-    const iniciativas=obter(CHAVES.iniciativas,[]);
-
-    document.getElementById("paginaConteudo").innerHTML=`
-
-        <div class="card" style="margin-bottom:20px;">
-
-            <div class="campo" style="margin:0;">
-                <label>Pesquisar</label>
-
-                <input id="pesquisaIniciativas"
-                       placeholder="Procure uma iniciativa..."
-                       oninput="filtrarIniciativas()">
-            </div>
-
-        </div>
-
-        <div id="listaIniciativas" class="lista"></div>
-    `;
-
-    mostrarIniciativas(iniciativas);
-}
-
-function filtrarIniciativas(){
-
-    const texto=document.getElementById(
-        "pesquisaIniciativas"
-    ).value.toLowerCase();
-
-    const iniciativas=obter(CHAVES.iniciativas,[]);
-
-    const filtradas=iniciativas.filter(i =>
-        String(i.titulo).toLowerCase().includes(texto) ||
-        String(i.descricao).toLowerCase().includes(texto) ||
-        String(i.categoria).toLowerCase().includes(texto)
-    );
-
-    mostrarIniciativas(filtradas);
-}
-
-function mostrarIniciativas(lista){
-
-    const el=document.getElementById("listaIniciativas");
-
-    if(!lista.length){
-
-        el.innerHTML=`
-            <div class="card">
-                <h3>Nenhuma iniciativa encontrada.</h3>
-                <p>Seja o primeiro a criar uma iniciativa.</p>
-            </div>
-        `;
-
-        return;
-    }
-
-    el.innerHTML=lista.map(i=>`
-
-        <div class="iniciativa">
-
-            <div class="iniciativa-top">
-
-                <div>
-                    <span class="tag">
-                        ${escapar(i.categoria || "Geral")}
-                    </span>
-
-                    <h3 style="margin-top:10px;">
-                        ${escapar(i.titulo)}
-                    </h3>
-
-                    <p style="margin-top:8px;color:#65736d;">
-                        ${escapar(i.descricao)}
-                    </p>
-                </div>
-
-            </div>
-
-            <div style="margin-top:10px;color:#75817c;">
-                📍 ${escapar(i.local || "Local não informado")}
-            </div>
-
-            <div class="acoes">
-
-                <button class="btn btn-principal"
-                        onclick="participar('${i.id}')">
-                    🤝 Participar
-                </button>
-
-                <button class="btn btn-secundario"
-                        onclick="guardarIniciativa('${i.id}')">
-                    ⭐ Guardar
-                </button>
-
-                <button class="btn btn-secundario"
-                        onclick="denunciar('${i.id}')">
-                    ⚠️ Denunciar
-                </button>
-
-            </div>
-
-        </div>
-
-    `).join("");
-}
-
-
-/* =====================================================
-   CRIAR INICIATIVA
-===================================================== */
-
-function paginaCriar(){
-
-    document.getElementById("paginaConteudo").innerHTML=`
-
-        <div class="card fundo-conta"
-             style="color:white;padding:30px;margin-bottom:20px;">
-
-            <h1>➕ Criar uma iniciativa</h1>
-
-            <p style="margin-top:8px;color:#e4f5ef;">
-                Uma ideia pode ser o começo de uma grande ação.
-            </p>
-
-        </div>
-
-        <div class="card">
-
-            <div class="campo">
-                <label>Título da iniciativa</label>
-                <input id="iniTitulo"
-                       placeholder="Ex.: Limpeza do bairro">
-            </div>
-
-            <div class="campo">
-                <label>Categoria</label>
-
-                <select id="iniCategoria">
-                    <option>Educação</option>
-                    <option>Ambiente</option>
-                    <option>Comunidade</option>
-                    <option>Juventude</option>
-                    <option>Emprego</option>
-                    <option>Saúde</option>
-                    <option>Tecnologia</option>
-                    <option>Outros</option>
-                </select>
-            </div>
-
-            <div class="campo">
-                <label>Local</label>
-                <input id="iniLocal"
-                       placeholder="Cidade, bairro ou local">
-            </div>
-
-            <div class="campo">
-                <label>Descrição</label>
-
-                <textarea id="iniDescricao"
-                          rows="6"
-                          placeholder="Explique a sua ideia ou necessidade..."></textarea>
-            </div>
-
-            <button class="btn btn-principal"
-                    onclick="criarIniciativa()">
-                Publicar iniciativa
-            </button>
-
-        </div>
-    `;
-}
-
-function criarIniciativa(){
-
-    const usuario=usuarioAtual();
-
-    if(!usuario) return;
-
-    const titulo=document.getElementById("iniTitulo").value.trim();
-    const categoria=document.getElementById("iniCategoria").value;
-    const local=document.getElementById("iniLocal").value.trim();
-    const descricao=document.getElementById("iniDescricao").value.trim();
-
-    if(!titulo || !descricao){
-        alert("Preencha o título e a descrição.");
-        return;
-    }
-
-    const lista=obter(CHAVES.iniciativas,[]);
-
-    lista.push({
-        id:idNovo(),
-        titulo,
-        categoria,
-        local,
-        descricao,
-        criadorId:usuario.id,
-        criadorNome:usuario.nome,
-        participantes:[usuario.id],
-        data:new Date().toISOString(),
-        estado:"ativa"
-    });
-
-    guardar(CHAVES.iniciativas,lista);
-
-    adicionarNotificacao(
-        usuario.id,
-        "A sua iniciativa foi publicada com sucesso."
-    );
-
-    alert("Iniciativa criada com sucesso!");
-
-    irPara("descobrir");
-}
-
-
-/* =====================================================
-   PARTICIPAÇÃO
-===================================================== */
-
-function participar(id){
-
-    const usuario=usuarioAtual();
-
-    if(!usuario) return;
-
-    const lista=obter(CHAVES.iniciativas,[]);
-    const iniciativa=lista.find(i=>i.id===id);
-
-    if(!iniciativa) return;
-
-    iniciativa.participantes=iniciativa.participantes || [];
-
-    if(iniciativa.participantes.includes(usuario.id)){
-        alert("Você já participa desta iniciativa.");
-        return;
-    }
-
-    iniciativa.participantes.push(usuario.id);
-
-    guardar(CHAVES.iniciativas,lista);
-
-    adicionarNotificacao(
-        iniciativa.criadorId,
-        usuario.nome+" juntou-se à sua iniciativa."
-    );
-
-    alert("Você entrou na iniciativa!");
-}
-
-function guardarIniciativa(id){
-
-    const usuario=usuarioAtual();
-
-    if(!usuario) return;
-
-    const lista=obter(CHAVES.guardados,[]);
-
-    const existe=lista.find(x =>
-        x.usuarioId===usuario.id && x.iniciativaId===id
-    );
-
-    if(existe){
-        alert("Esta iniciativa já está guardada.");
-        return;
-    }
-
-    lista.push({
-        id:idNovo(),
-        usuarioId:usuario.id,
-        iniciativaId:id
-    });
-
-    guardar(CHAVES.guardados,lista);
-
-    alert("Iniciativa guardada.");
-}
-
-
-/* =====================================================
-   GUARDADOS
-===================================================== */
-
-function paginaGuardados(){
-
-    const usuario=usuarioAtual();
-
-    const guardados=obter(CHAVES.guardados,[])
-        .filter(g=>g.usuarioId===usuario.id);
-
-    const iniciativas=obter(CHAVES.iniciativas,[]);
-
-    const lista=guardados.map(g =>
-        iniciativas.find(i=>i.id===g.iniciativaId)
-    ).filter(Boolean);
-
-    document.getElementById("paginaConteudo").innerHTML=`
-        <h2 class="secao-titulo">⭐ Minhas iniciativas guardadas</h2>
-        <div id="listaIniciativas" class="lista"></div>
-    `;
-
-    mostrarIniciativas(lista);
-}
-
-
-/* =====================================================
-   MENSAGENS
-===================================================== */
-
-function paginaMensagens(){
-
-    const usuario=usuarioAtual();
-
-    const mensagens=obter(CHAVES.mensagens,[])
-        .filter(m =>
-            m.remetenteId===usuario.id ||
-            m.destinatarioId===usuario.id
-        );
-
-    document.getElementById("paginaConteudo").innerHTML=`
-
-        <div class="card">
-
-            <h2>💬 Mensagens</h2>
-
-            <p style="margin-top:8px;">
-                Aqui ficarão as conversas da plataforma.
-            </p>
-
-        </div>
-
-        <div class="lista" style="margin-top:20px;">
-
-            ${
-                mensagens.length
-                ?
-                mensagens.map(m=>`
-                    <div class="card">
-                        <strong>
-                            ${m.remetenteId===usuario.id
-                                ? "Você"
-                                : "Mensagem recebida"}
-                        </strong>
-
-                        <p style="margin-top:8px;">
-                            ${escapar(m.texto)}
-                        </p>
-                    </div>
-                `).join("")
-                :
-                `<div class="card">
-                    <p>Você ainda não possui mensagens.</p>
-                </div>`
-            }
-
-        </div>
-    `;
-}
-
-
-/* =====================================================
-   NOTIFICAÇÕES
-===================================================== */
-
-function adicionarNotificacao(usuarioId,texto){
-
-    const lista=obter(CHAVES.notificacoes,[]);
-
-    lista.unshift({
-        id:idNovo(),
-        usuarioId,
-        texto,
-        data:new Date().toISOString(),
-        lida:false
-    });
-
-    guardar(CHAVES.notificacoes,lista);
-}
-
-function paginaNotificacoes(){
-
-    const usuario=usuarioAtual();
-
-    const lista=obter(CHAVES.notificacoes,[])
-        .filter(n=>n.usuarioId===usuario.id);
-
-    document.getElementById("paginaConteudo").innerHTML=`
-
-        <h2 class="secao-titulo">🔔 Notificações</h2>
-
-        <div class="lista">
-
-            ${
-                lista.length
-                ?
-                lista.map(n=>`
-                    <div class="card">
-                        <p>${escapar(n.texto)}</p>
-                    </div>
-                `).join("")
-                :
-                `<div class="card">
-                    <p>Não existem notificações.</p>
-                </div>`
-            }
-
-        </div>
-    `;
-}
-
-
-/* =====================================================
-   PERFIL
-===================================================== */
-
-function paginaPerfil(){
-
-    const usuario=usuarioAtual();
-
-    document.getElementById("paginaConteudo").innerHTML=`
-
-        <div class="card fundo-conta"
-             style="color:white;padding:35px;">
-
-            <div class="avatar"
-                 style="width:70px;height:70px;
-                        font-size:28px;background:white;
-                        color:#087b55;">
-                ${usuario.nome.charAt(0).toUpperCase()}
-            </div>
-
-            <h2 style="margin-top:15px;">
-                ${escapar(usuario.nome)}
-            </h2>
-
-            <p style="color:#e1f2eb;margin-top:5px;">
-                ${escapar(usuario.email)}
-            </p>
-
-        </div>
-
-        <div class="card" style="margin-top:20px;">
-
-            <h2>Editar perfil</h2>
-
-            <div class="campo" style="margin-top:18px;">
-                <label>Nome</label>
-                <input id="perfilNome"
-                       value="${escapar(usuario.nome)}">
-            </div>
-
-            <div class="campo">
-                <label>Cidade</label>
-                <input id="perfilCidade"
-                       value="${escapar(usuario.cidade || "")}"
-                       placeholder="Sua cidade">
-            </div>
-
-            <div class="campo">
-                <label>Sobre mim</label>
-                <textarea id="perfilBio"
-                          rows="5"
-                          placeholder="Fale um pouco sobre você">${escapar(usuario.bio || "")}</textarea>
-            </div>
-
-            <button class="btn btn-principal"
-                    onclick="salvarPerfil()">
-                Guardar alterações
-            </button>
-
-        </div>
-
-    `;
-}
-
-function salvarPerfil(){
-
-    const usuario=usuarioAtual();
-
-    const lista=obter(CHAVES.usuarios,[]);
-    const u=lista.find(x=>x.id===usuario.id);
-
-    if(!u) return;
-
-    u.nome=document.getElementById("perfilNome").value.trim();
-    u.cidade=document.getElementById("perfilCidade").value.trim();
-    u.bio=document.getElementById("perfilBio").value.trim();
-
-    guardar(CHAVES.usuarios,lista);
-
-    document.getElementById("nomeTopo").innerText=u.nome;
-
-    document.getElementById("avatarTopo").innerText=
-        u.nome.charAt(0).toUpperCase();
-
-    alert("Perfil atualizado.");
-}
-
-
-/* =====================================================
-   DENÚNCIA
-===================================================== */
-
-function denunciar(id){
-
-    const motivo=prompt(
-        "Explique o motivo da denúncia:"
-    );
-
-    if(!motivo) return;
-
-    const usuario=usuarioAtual();
-
-    const lista=obter(CHAVES.denuncias,[]);
-
-    lista.push({
-        id:idNovo(),
-        iniciativaId:id,
-        usuarioId:usuario.id,
-        motivo,
-        data:new Date().toISOString(),
-        estado:"pendente"
-    });
-
-    guardar(CHAVES.denuncias,lista);
-
-    alert(
-        "Denúncia enviada. O proprietário poderá analisá-la."
-    );
-}
-
-
-/* =====================================================
-   ADMIN / PROPRIETÁRIO
-===================================================== */
-
-function abrirAdmin(){
-
-    const config=localStorage.getItem(CHAVES.admin);
-
-    if(!config){
-
-        const codigo=prompt(
-            "Primeiro acesso do proprietário.\n\n" +
-            "Crie um código secreto com pelo menos 6 caracteres:"
-        );
-
-        if(!codigo || codigo.length<6){
-            alert("Código inválido.");
-            return;
-        }
-
-        localStorage.setItem(
-            CHAVES.admin,
-            JSON.stringify({
-                codigo:codigo
-            })
-        );
-
-        alert("Código do proprietário criado.");
-    }
-
-    const codigo=prompt(
-        "Digite o código secreto do proprietário:"
-    );
-
-    const atual=obter(CHAVES.admin,{});
-
-    if(codigo!==atual.codigo){
-
-        const recuperar=confirm(
-            "CÓDIGO INCORRETO.\n\n" +
-            "Esqueceu o código do proprietário?\n\n" +
-            "Clique em OK para redefinir SOMENTE o código. " +
-            "As contas e iniciativas não serão apagadas."
-        );
-
-        if(recuperar){
-            redefinirCodigoProprietario();
-        }
-
-        return;
-    }
-
-    localStorage.setItem(
-        CHAVES.sessaoAdmin,
-        JSON.stringify({
-            ativo:true,
-            data:Date.now()
-        })
-    );
-
-    abrirPainelAdmin();
-}
-
-function redefinirCodigoProprietario(){
-
-    localStorage.removeItem(CHAVES.admin);
-    localStorage.removeItem(CHAVES.sessaoAdmin);
-
-    alert(
-        "O código antigo foi removido.\n\n" +
-        "Abra novamente Proprietário para criar um novo código."
-    );
-}
-
-function abrirPainelAdmin(){
-
-    const usuarios=obter(CHAVES.usuarios,[]);
-    const iniciativas=obter(CHAVES.iniciativas,[]);
-    const denuncias=obter(CHAVES.denuncias,[]);
-    const reclamacoes=obter(CHAVES.reclamacoes,[]);
-
-    document.getElementById("tituloPagina").innerText=
-        "Painel do Proprietário";
-
-    document.getElementById("paginaConteudo").innerHTML=`
-
-        <div class="admin-banner">
-
-            <h1>🔐 Painel do Proprietário</h1>
-
-            <p style="margin-top:8px;color:#dcefe8;">
-                Área privada para gerir a plataforma AÇÃO.
-            </p>
-
-        </div>
-
-        <div class="admin-grid">
-
-            <div class="admin-item">
-                <strong>${usuarios.length}</strong>
-                Utilizadores
-            </div>
-
-            <div class="admin-item">
-                <strong>${iniciativas.length}</strong>
-                Iniciativas
-            </div>
-
-            <div class="admin-item">
-                <strong>${denuncias.length}</strong>
-                Denúncias
-            </div>
-
-            <div class="admin-item">
-                <strong>${reclamacoes.length}</strong>
-                Reclamações
-            </div>
-
-        </div>
-
-        <div class="grid" style="margin-top:20px;">
-
-            <div class="card">
-                <h3>👥 Utilizadores</h3>
-                <p style="margin-top:8px;">
-                    Ver e gerir as contas existentes.
-                </p>
-                <button class="btn btn-principal"
-                        style="margin-top:15px;"
-                        onclick="adminUtilizadores()">
-                    Gerir utilizadores
-                </button>
-            </div>
-
-            <div class="card">
-                <h3>📋 Iniciativas</h3>
-                <p style="margin-top:8px;">
-                    Ver e remover iniciativas.
-                </p>
-                <button class="btn btn-principal"
-                        style="margin-top:15px;"
-                        onclick="adminIniciativas()">
-                    Gerir iniciativas
-                </button>
-            </div>
-
-            <div class="card">
-                <h3>⚠️ Denúncias</h3>
-                <p style="margin-top:8px;">
-                    Consultar denúncias recebidas.
-                </p>
-                <button class="btn btn-principal"
-                        style="margin-top:15px;"
-                        onclick="adminDenuncias()">
-                    Ver denúncias
-                </button>
-            </div>
-
-            <div class="card">
-                <h3>🔑 Segurança</h3>
-                <p style="margin-top:8px;">
-                    Alterar o código secreto do proprietário.
-                </p>
-                <button class="btn btn-secundario"
-                        style="margin-top:15px;"
-                        onclick="alterarCodigoAdmin()">
-                    Alterar código
-                </button>
-            </div>
-
-        </div>
-
-        <div class="card" style="margin-top:20px;">
-
-            <h3>💾 Backup</h3>
-
-            <p style="margin-top:8px;">
-                Faça uma cópia dos dados desta versão local.
-            </p>
-
-            <button class="btn btn-principal"
-                    style="margin-top:15px;"
-                    onclick="fazerBackup()">
-                Exportar backup
-            </button>
-
-        </div>
-
-        <button class="btn btn-secundario"
-                style="margin-top:20px;"
-                onclick="irPara('inicio')">
-            ← Voltar
-        </button>
-    `;
-}
-
-function adminUtilizadores(){
-
-    const usuarios=obter(CHAVES.usuarios,[]);
-
-    abrirModal(
-        "Utilizadores",
-        `
-        <div class="lista">
-
-            ${
-                usuarios.length
-                ?
-                usuarios.map(u=>`
-
-                    <div class="card">
-
-                        <strong>
-                            ${escapar(u.nome)}
-                        </strong>
-
-                        <p>${escapar(u.email)}</p>
-
-                        <p style="margin-top:5px;">
-                            Estado:
-                            ${u.bloqueado ? "🔴 Bloqueado" : "🟢 Ativo"}
-                        </p>
-
-                        <div class="acoes">
-
-                            <button class="btn btn-secundario"
-                                    onclick="bloquearUsuario('${u.id}')">
-                                ${u.bloqueado ? "Desbloquear" : "Bloquear"}
-                            </button>
-
-                            <button class="btn btn-perigo"
-                                    onclick="removerUsuario('${u.id}')">
-                                Remover
-                            </button>
-
-                        </div>
-
-                    </div>
-
-                `).join("")
-                :
-                `<p>Nenhum utilizador.</p>`
-            }
-
-        </div>
-        `
-    );
-}
-
-function bloquearUsuario(id){
-
-    const lista=obter(CHAVES.usuarios,[]);
-    const u=lista.find(x=>x.id===id);
-
-    if(!u) return;
-
-    u.bloqueado=!u.bloqueado;
-
-    guardar(CHAVES.usuarios,lista);
-
-    fecharModal();
-    abrirPainelAdmin();
-}
-
-function removerUsuario(id){
-
-    if(!confirm(
-        "Tem certeza que deseja remover este utilizador?"
-    )) return;
-
-    let lista=obter(CHAVES.usuarios,[]);
-
-    lista=lista.filter(u=>u.id!==id);
-
-    guardar(CHAVES.usuarios,lista);
-
-    fecharModal();
-    abrirPainelAdmin();
-}
-
-function adminIniciativas(){
-
-    const lista=obter(CHAVES.iniciativas,[]);
-
-    abrirModal(
-        "Gerir iniciativas",
-        `
-        <div class="lista">
-
-        ${
-            lista.length
-            ?
-            lista.map(i=>`
-
-                <div class="card">
-
-                    <strong>
-                        ${escapar(i.titulo)}
-                    </strong>
-
-                    <p style="margin-top:7px;">
-                        ${escapar(i.descricao)}
-                    </p>
-
-                    <button class="btn btn-perigo"
-                            style="margin-top:12px;"
-                            onclick="removerIniciativa('${i.id}')">
-                        Remover iniciativa
-                    </button>
-
-                </div>
-
-            `).join("")
-            :
-            `<p>Nenhuma iniciativa.</p>`
-        }
-
-        </div>
-        `
-    );
-}
-
-function removerIniciativa(id){
-
-    if(!confirm(
-        "Remover esta iniciativa?"
-    )) return;
-
-    let lista=obter(CHAVES.iniciativas,[]);
-
-    lista=lista.filter(i=>i.id!==id);
-
-    guardar(CHAVES.iniciativas,lista);
-
-    fecharModal();
-    abrirPainelAdmin();
-}
-
-function adminDenuncias(){
-
-    const lista=obter(CHAVES.denuncias,[]);
-
-    abrirModal(
-        "Denúncias",
-        `
-        <div class="lista">
-
-        ${
-            lista.length
-            ?
-            lista.map(d=>`
-
-                <div class="card">
-
-                    <strong>Denúncia</strong>
-
-                    <p style="margin-top:8px;">
-                        ${escapar(d.motivo)}
-                    </p>
-
-                    <p style="margin-top:8px;">
-                        Estado: ${escapar(d.estado)}
-                    </p>
-
-                </div>
-
-            `).join("")
-            :
-            `<p>Nenhuma denúncia.</p>`
-        }
-
-        </div>
-        `
-    );
-}
-
-function alterarCodigoAdmin(){
-
-    const atual=obter(CHAVES.admin,{});
-
-    const antigo=prompt(
-        "Digite o código atual:"
-    );
-
-    if(antigo!==atual.codigo){
-        alert("Código atual incorreto.");
-        return;
-    }
-
-    const novo=prompt(
-        "Digite o novo código:"
-    );
-
-    if(!novo || novo.length<6){
-        alert("O novo código deve ter pelo menos 6 caracteres.");
-        return;
-    }
-
-    atual.codigo=novo;
-
-    guardar(CHAVES.admin,atual);
-
-    alert("Código alterado com sucesso.");
-}
-
-function fazerBackup(){
-
-    const backup={
-        usuarios:obter(CHAVES.usuarios,[]),
-        iniciativas:obter(CHAVES.iniciativas,[]),
-        reclamacoes:obter(CHAVES.reclamacoes,[]),
-        denuncias:obter(CHAVES.denuncias,[]),
-        notificacoes:obter(CHAVES.notificacoes,[]),
-        mensagens:obter(CHAVES.mensagens,[]),
-        guardados:obter(CHAVES.guardados,[]),
-        data:new Date().toISOString()
-    };
-
-    const blob=new Blob(
-        [JSON.stringify(backup,null,2)],
-        {type:"application/json"}
-    );
-
-    const url=URL.createObjectURL(blob);
-
-    const a=document.createElement("a");
-
-    a.href=url;
-    a.download="backup-acao.json";
-
-    a.click();
-
-    URL.revokeObjectURL(url);
-}
-
-
-/* =====================================================
-   MODAL
-===================================================== */
-
-function abrirModal(titulo,conteudo){
-
-    document.getElementById("modalTitulo").innerText=titulo;
-    document.getElementById("modalConteudo").innerHTML=conteudo;
-
-    document.getElementById("modal").classList.add("aberto");
-}
-
-function fecharModal(){
-
-    document.getElementById("modal")
-        .classList.remove("aberto");
 }
 
 
@@ -2442,50 +1792,1304 @@ function fecharModal(){
    MENU MOBILE
 ===================================================== */
 
-function abrirMenuMobile(){
+function abrirMenu(){
 
-    document.getElementById("sidebar")
-        .classList.add("mobile-aberta");
+    document.getElementById(
+        "sidebar"
+    ).classList.toggle("open");
 
-    document.getElementById("overlayMobile")
-        .classList.add("aberto");
-}
-
-function fecharMenuMobile(){
-
-    document.getElementById("sidebar")
-        .classList.remove("mobile-aberta");
-
-    document.getElementById("overlayMobile")
-        .classList.remove("aberto");
 }
 
 
 /* =====================================================
-   AVISOS
+   INICIATIVAS
 ===================================================== */
 
-function mostrarAviso(texto,tipo){
+function criarIniciativa(){
 
-    const aviso=document.createElement("div");
+    const usuario=usuarioAtual();
 
-    aviso.style.position="fixed";
-    aviso.style.right="20px";
-    aviso.style.bottom="25px";
-    aviso.style.zIndex="5000";
-    aviso.style.padding="15px 20px";
-    aviso.style.borderRadius="12px";
-    aviso.style.background=
-        tipo==="sucesso" ? "#087b55" : "#333";
-    aviso.style.color="white";
-    aviso.style.boxShadow="0 10px 30px rgba(0,0,0,.2)";
-    aviso.innerText=texto;
+    if(!usuario){
 
-    document.body.appendChild(aviso);
+        alert("Faça login.");
 
-    setTimeout(()=>{
-        aviso.remove();
-    },3500);
+        return;
+
+    }
+
+    const titulo=
+        document.getElementById(
+            "iniTitulo"
+        ).value.trim();
+
+    const descricao=
+        document.getElementById(
+            "iniDescricao"
+        ).value.trim();
+
+    const categoria=
+        document.getElementById(
+            "iniCategoria"
+        ).value;
+
+    const local=
+        document.getElementById(
+            "iniLocal"
+        ).value.trim();
+
+    if(!titulo||!descricao){
+
+        alert(
+            "Preencha o título e a descrição."
+        );
+
+        return;
+
+    }
+
+    const iniciativas=
+        obter(CHAVES.iniciativas,[]);
+
+    iniciativas.unshift({
+
+        id:Date.now(),
+
+        titulo,
+
+        descricao,
+
+        categoria,
+
+        local,
+
+        autorId:usuario.id,
+
+        autor:usuario.nome,
+
+        participantes:[],
+
+        estado:"Ativa",
+
+        data:new Date().toLocaleString("pt-PT")
+
+    });
+
+    guardar(
+        CHAVES.iniciativas,
+        iniciativas
+    );
+
+    document.getElementById(
+        "iniTitulo"
+    ).value="";
+
+    document.getElementById(
+        "iniDescricao"
+    ).value="";
+
+    document.getElementById(
+        "iniLocal"
+    ).value="";
+
+    alert(
+        "Iniciativa publicada com sucesso!"
+    );
+
+    atualizarInterface();
+
+    abrirPagina("descobrir");
+
+}
+
+
+function criarCard(i){
+
+    const usuario=usuarioAtual();
+
+    const participou=
+        usuario &&
+        i.participantes &&
+        i.participantes.includes(
+            usuario.id
+        );
+
+    return `
+
+        <div class="initiative">
+
+            <div class="initiative-image">
+                🌱
+            </div>
+
+            <div class="initiative-body">
+
+                <span class="badge">
+                    ${escapar(i.categoria)}
+                </span>
+
+                <h3>
+                    ${escapar(i.titulo)}
+                </h3>
+
+                <p>
+                    ${escapar(i.descricao)}
+                </p>
+
+                <br>
+
+                <small>
+                    📍 ${escapar(i.local||"Não informado")}
+                </small>
+
+                <br><br>
+
+                <small>
+                    👤 ${escapar(i.autor)}
+                </small>
+
+                <div class="actions">
+
+                    <button
+                        onclick="participar(${i.id})">
+
+                        ${
+                            participou
+                            ? "✓ Participando"
+                            : "🤝 Participar"
+                        }
+
+                    </button>
+
+                    <button
+                        class="secondary"
+                        onclick="guardarIniciativa(${i.id})">
+
+                        🔖
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    `;
+
+}
+
+
+function mostrarIniciativas(){
+
+    const pesquisa=
+        document.getElementById(
+            "pesquisa"
+        );
+
+    const busca=
+        (pesquisa?.value||"")
+        .toLowerCase();
+
+    const iniciativas=
+        obter(CHAVES.iniciativas,[]);
+
+    const lista=
+        iniciativas.filter(
+            i=>
+            i.titulo.toLowerCase().includes(busca)||
+            i.descricao.toLowerCase().includes(busca)||
+            i.categoria.toLowerCase().includes(busca)||
+            (i.local||"")
+            .toLowerCase()
+            .includes(busca)
+        );
+
+    document.getElementById(
+        "listaIniciativas"
+    ).innerHTML=
+        lista.map(criarCard).join("")||
+        `<div class="card">
+            Ainda não existem iniciativas.
+        </div>`;
+
+}
+
+
+function mostrarInicio(){
+
+    const iniciativas=
+        obter(CHAVES.iniciativas,[]);
+
+    document.getElementById(
+        "inicioIniciativas"
+    ).innerHTML=
+        iniciativas
+        .slice(0,6)
+        .map(criarCard)
+        .join("");
+
+}
+
+
+function participar(id){
+
+    const usuario=usuarioAtual();
+
+    if(!usuario){
+
+        alert("Faça login.");
+
+        return;
+
+    }
+
+    const iniciativas=
+        obter(CHAVES.iniciativas,[]);
+
+    const iniciativa=
+        iniciativas.find(
+            i=>i.id===id
+        );
+
+    if(!iniciativa) return;
+
+    iniciativa.participantes=
+        iniciativa.participantes||[];
+
+    if(
+        iniciativa.participantes
+        .includes(usuario.id)
+    ){
+
+        alert(
+            "Você já participa desta iniciativa."
+        );
+
+        return;
+
+    }
+
+    iniciativa.participantes.push(
+        usuario.id
+    );
+
+    guardar(
+        CHAVES.iniciativas,
+        iniciativas
+    );
+
+    alert(
+        "Você entrou na iniciativa."
+    );
+
+    atualizarInterface();
+
+}
+
+
+function guardarIniciativa(id){
+
+    const usuario=usuarioAtual();
+
+    if(!usuario){
+
+        alert("Faça login.");
+
+        return;
+
+    }
+
+    const guardados=
+        obter(CHAVES.guardados,[]);
+
+    if(
+        guardados.some(
+            g=>
+            g.usuarioId===usuario.id &&
+            g.iniciativaId===id
+        )
+    ){
+
+        alert(
+            "Esta iniciativa já está guardada."
+        );
+
+        return;
+
+    }
+
+    guardados.push({
+
+        usuarioId:usuario.id,
+
+        iniciativaId:id
+
+    });
+
+    guardar(
+        CHAVES.guardados,
+        guardados
+    );
+
+    alert(
+        "Iniciativa guardada."
+    );
+
+    atualizarInterface();
+
+}
+
+
+function mostrarParticipacoes(){
+
+    const usuario=usuarioAtual();
+
+    const iniciativas=
+        obter(CHAVES.iniciativas,[]);
+
+    const lista=
+        iniciativas.filter(
+            i=>
+            i.participantes &&
+            i.participantes.includes(
+                usuario.id
+            )
+        );
+
+    document.getElementById(
+        "minhasParticipacoes"
+    ).innerHTML=
+        lista.map(criarCard).join("")||
+        `<div class="card">
+            Você ainda não participa de nenhuma iniciativa.
+        </div>`;
+
+}
+
+
+function mostrarGuardados(){
+
+    const usuario=usuarioAtual();
+
+    const guardados=
+        obter(CHAVES.guardados,[]);
+
+    const iniciativas=
+        obter(CHAVES.iniciativas,[]);
+
+    const ids=
+        guardados
+        .filter(
+            g=>g.usuarioId===usuario.id
+        )
+        .map(
+            g=>g.iniciativaId
+        );
+
+    const lista=
+        iniciativas.filter(
+            i=>ids.includes(i.id)
+        );
+
+    document.getElementById(
+        "listaGuardados"
+    ).innerHTML=
+        lista.map(criarCard).join("")||
+        `<div class="card">
+            Nenhuma iniciativa guardada.
+        </div>`;
+
+}
+
+
+/* =====================================================
+   PERFIL
+===================================================== */
+
+function mostrarPerfil(){
+
+    const usuario=usuarioAtual();
+
+    if(!usuario) return;
+
+    document.getElementById(
+        "perfilNome"
+    ).textContent=usuario.nome;
+
+    document.getElementById(
+        "perfilEmail"
+    ).textContent=usuario.email;
+
+    document.getElementById(
+        "avatarPerfil"
+    ).textContent=
+        usuario.nome
+        .charAt(0)
+        .toUpperCase();
+
+}
+
+
+function editarPerfil(){
+
+    const usuario=usuarioAtual();
+
+    const nome=
+        prompt(
+            "Novo nome:",
+            usuario.nome
+        );
+
+    if(!nome) return;
+
+    const usuarios=
+        obter(CHAVES.usuarios,[]);
+
+    const u=
+        usuarios.find(
+            x=>x.id===usuario.id
+        );
+
+    if(u){
+
+        u.nome=nome;
+
+        guardar(
+            CHAVES.usuarios,
+            usuarios
+        );
+
+        guardar(
+            CHAVES.sessaoUsuario,
+            {
+                id:u.id,
+                nome:u.nome,
+                email:u.email
+            }
+        );
+
+        atualizarInterface();
+
+    }
+
+}
+
+
+/* =====================================================
+   MENSAGENS
+===================================================== */
+
+function mostrarMensagens(){
+
+    const usuario=usuarioAtual();
+
+    const mensagens=
+        obter(CHAVES.mensagens,[])
+        .filter(
+            m=>m.usuarioId===usuario.id
+        );
+
+    document.getElementById(
+        "listaMensagens"
+    ).innerHTML=
+        mensagens.map(
+            m=>
+            `<div class="message">
+                <strong>
+                    ${escapar(m.assunto||"Mensagem")}
+                </strong>
+                <p>
+                    ${escapar(m.texto)}
+                </p>
+            </div>`
+        ).join("")||
+        `<div class="card">
+            Não existem mensagens.
+        </div>`;
+
+}
+
+
+function mostrarNotificacoes(){
+
+    const usuario=usuarioAtual();
+
+    const lista=
+        obter(CHAVES.notificacoes,[])
+        .filter(
+            n=>n.usuarioId===usuario.id
+        );
+
+    document.getElementById(
+        "listaNotificacoes"
+    ).innerHTML=
+        lista.map(
+            n=>
+            `<div class="notice">
+                🔔 ${escapar(n.texto)}
+            </div>`
+        ).join("")||
+        `<div class="card">
+            Não existem notificações.
+        </div>`;
+
+}
+
+
+/* =====================================================
+   RECLAMAÇÕES
+===================================================== */
+
+function enviarReclamacao(){
+
+    const usuario=usuarioAtual();
+
+    const assunto=
+        document.getElementById(
+            "reclamacaoAssunto"
+        ).value.trim();
+
+    const texto=
+        document.getElementById(
+            "reclamacaoTexto"
+        ).value.trim();
+
+    if(!assunto||!texto){
+
+        alert(
+            "Preencha o assunto e a mensagem."
+        );
+
+        return;
+
+    }
+
+    const reclamacoes=
+        obter(CHAVES.reclamacoes,[]);
+
+    reclamacoes.unshift({
+
+        id:Date.now(),
+
+        usuarioId:usuario.id,
+
+        usuario:usuario.nome,
+
+        email:usuario.email,
+
+        assunto,
+
+        texto,
+
+        estado:"Pendente",
+
+        data:new Date().toLocaleString("pt-PT")
+
+    });
+
+    guardar(
+        CHAVES.reclamacoes,
+        reclamacoes
+    );
+
+    document.getElementById(
+        "reclamacaoAssunto"
+    ).value="";
+
+    document.getElementById(
+        "reclamacaoTexto"
+    ).value="";
+
+    alert(
+        "Reclamação enviada ao proprietário."
+    );
+
+}
+
+
+/* =====================================================
+   PROPRIETÁRIO
+===================================================== */
+
+function abrirAdmin(){
+
+    let config=
+        obter(
+            CHAVES.admin,
+            null
+        );
+
+    /* PRIMEIRO ACESSO */
+
+    if(!config){
+
+        const codigo=
+            prompt(
+                "🔐 PRIMEIRO ACESSO DO PROPRIETÁRIO\n\n"+
+                "Crie agora o seu código secreto.\n"+
+                "Use pelo menos 6 caracteres:"
+            );
+
+        if(
+            codigo===null
+        ){
+
+            return;
+
+        }
+
+        if(
+            codigo.trim().length<6
+        ){
+
+            alert(
+                "O código precisa ter pelo menos 6 caracteres."
+            );
+
+            return;
+
+        }
+
+        guardar(
+            CHAVES.admin,
+            {
+                codigo:codigo
+            }
+        );
+
+        alert(
+            "Código do proprietário criado com sucesso!"
+        );
+
+        config={
+            codigo:codigo
+        };
+
+    }
+
+    /* PEDIR CÓDIGO */
+
+    const codigo=
+        prompt(
+            "🔐 ACESSO DO PROPRIETÁRIO\n\n"+
+            "Digite o código secreto:"
+        );
+
+    if(codigo===null){
+
+        return;
+
+    }
+
+    config=
+        obter(
+            CHAVES.admin,
+            {}
+        );
+
+    if(codigo!==config.codigo){
+
+        alert(
+            "❌ Código do proprietário incorreto."
+        );
+
+        return;
+
+    }
+
+    /* SESSÃO DO PROPRIETÁRIO */
+
+    guardar(
+        CHAVES.sessaoAdmin,
+        {
+            ativo:true,
+            data:Date.now()
+        }
+    );
+
+    abrirPainelAdmin();
+
+}
+
+
+function abrirPainelAdmin(){
+
+    const sessao=
+        obter(
+            CHAVES.sessaoAdmin,
+            null
+        );
+
+    if(
+        !sessao||
+        sessao.ativo!==true
+    ){
+
+        alert(
+            "Acesso não autorizado."
+        );
+
+        return;
+
+    }
+
+    abrirPagina("admin");
+
+    atualizarAdmin();
+
+}
+
+
+function atualizarAdmin(){
+
+    const usuarios=
+        obter(CHAVES.usuarios,[]);
+
+    const iniciativas=
+        obter(CHAVES.iniciativas,[]);
+
+    const reclamacoes=
+        obter(CHAVES.reclamacoes,[]);
+
+    const denuncias=
+        obter(CHAVES.denuncias,[]);
+
+    document.getElementById(
+        "adminUsuarios"
+    ).textContent=usuarios.length;
+
+    document.getElementById(
+        "adminIniciativas"
+    ).textContent=iniciativas.length;
+
+    document.getElementById(
+        "adminReclamacoes"
+    ).textContent=reclamacoes.length;
+
+    document.getElementById(
+        "adminDenuncias"
+    ).textContent=denuncias.length;
+
+
+    document.getElementById(
+        "adminTabelaUsuarios"
+    ).innerHTML=
+        usuarios.map(
+            u=>`
+
+            <tr>
+
+                <td>
+                    ${escapar(u.nome)}
+                </td>
+
+                <td>
+                    ${escapar(u.email)}
+                </td>
+
+                <td>
+                    ${
+                        u.ativo===false
+                        ?"Bloqueado"
+                        :"Ativo"
+                    }
+                </td>
+
+                <td>
+
+                    <button
+                        class="small-btn"
+                        onclick="alternarUsuario(${u.id})">
+
+                        ${
+                            u.ativo===false
+                            ?"Desbloquear"
+                            :"Bloquear"
+                        }
+
+                    </button>
+
+                    <button
+                        class="small-btn danger"
+                        onclick="removerUsuario(${u.id})">
+
+                        Remover
+
+                    </button>
+
+                </td>
+
+            </tr>
+
+        `
+        ).join("");
+
+
+    document.getElementById(
+        "adminTabelaIniciativas"
+    ).innerHTML=
+        iniciativas.map(
+            i=>`
+
+            <tr>
+
+                <td>
+                    ${escapar(i.titulo)}
+                </td>
+
+                <td>
+                    ${escapar(i.autor)}
+                </td>
+
+                <td>
+                    ${escapar(i.estado)}
+                </td>
+
+                <td>
+
+                    <button
+                        class="small-btn warning"
+                        onclick="suspenderIniciativa(${i.id})">
+
+                        ${
+                            i.estado==="Suspensa"
+                            ?"Restaurar"
+                            :"Suspender"
+                        }
+
+                    </button>
+
+                    <button
+                        class="small-btn danger"
+                        onclick="removerIniciativa(${i.id})">
+
+                        Remover
+
+                    </button>
+
+                </td>
+
+            </tr>
+
+        `
+        ).join("");
+
+
+    document.getElementById(
+        "adminReclamacoesLista"
+    ).innerHTML=
+        reclamacoes.map(
+            r=>`
+
+            <div
+                class="card"
+                style="margin-bottom:10px">
+
+                <strong>
+                    ${escapar(r.assunto)}
+                </strong>
+
+                <p>
+                    ${escapar(r.texto)}
+                </p>
+
+                <small>
+                    ${escapar(r.usuario)}
+                    —
+                    ${escapar(r.email)}
+                </small>
+
+                <br><br>
+
+                <button
+                    class="small-btn"
+                    onclick="responderReclamacao(${r.id})">
+
+                    Responder
+
+                </button>
+
+            </div>
+
+        `
+        ).join("")||
+        `<div class="card">
+            Não existem reclamações.
+        </div>`;
+
+}
+
+
+function alternarUsuario(id){
+
+    const usuarios=
+        obter(CHAVES.usuarios,[]);
+
+    const usuario=
+        usuarios.find(
+            u=>u.id===id
+        );
+
+    if(!usuario) return;
+
+    usuario.ativo=
+        usuario.ativo===false;
+
+    guardar(
+        CHAVES.usuarios,
+        usuarios
+    );
+
+    atualizarAdmin();
+
+}
+
+
+function removerUsuario(id){
+
+    if(
+        !confirm(
+            "Remover este utilizador?"
+        )
+    ) return;
+
+    let usuarios=
+        obter(CHAVES.usuarios,[]);
+
+    usuarios=
+        usuarios.filter(
+            u=>u.id!==id
+        );
+
+    guardar(
+        CHAVES.usuarios,
+        usuarios
+    );
+
+    atualizarAdmin();
+
+}
+
+
+function suspenderIniciativa(id){
+
+    const iniciativas=
+        obter(CHAVES.iniciativas,[]);
+
+    const iniciativa=
+        iniciativas.find(
+            i=>i.id===id
+        );
+
+    if(!iniciativa) return;
+
+    iniciativa.estado=
+        iniciativa.estado==="Suspensa"
+        ?"Ativa"
+        :"Suspensa";
+
+    guardar(
+        CHAVES.iniciativas,
+        iniciativas
+    );
+
+    atualizarAdmin();
+
+}
+
+
+function removerIniciativa(id){
+
+    if(
+        !confirm(
+            "Remover esta iniciativa?"
+        )
+    ) return;
+
+    let iniciativas=
+        obter(CHAVES.iniciativas,[]);
+
+    iniciativas=
+        iniciativas.filter(
+            i=>i.id!==id
+        );
+
+    guardar(
+        CHAVES.iniciativas,
+        iniciativas
+    );
+
+    atualizarAdmin();
+
+}
+
+
+function responderReclamacao(id){
+
+    const texto=
+        prompt(
+            "Digite a resposta ao utilizador:"
+        );
+
+    if(!texto) return;
+
+    const reclamacoes=
+        obter(CHAVES.reclamacoes,[]);
+
+    const reclamacao=
+        reclamacoes.find(
+            r=>r.id===id
+        );
+
+    if(!reclamacao) return;
+
+    reclamacao.estado="Respondida";
+
+    const mensagens=
+        obter(CHAVES.mensagens,[]);
+
+    mensagens.unshift({
+
+        id:Date.now(),
+
+        usuarioId:reclamacao.usuarioId,
+
+        assunto:
+            "Resposta à sua reclamação",
+
+        texto:texto,
+
+        data:new Date().toLocaleString("pt-PT")
+
+    });
+
+    guardar(
+        CHAVES.reclamacoes,
+        reclamacoes
+    );
+
+    guardar(
+        CHAVES.mensagens,
+        mensagens
+    );
+
+    atualizarAdmin();
+
+}
+
+
+function alterarCodigoAdmin(){
+
+    const config=
+        obter(
+            CHAVES.admin,
+            {}
+        );
+
+    const atual=
+        prompt(
+            "Digite o código atual:"
+        );
+
+    if(atual!==config.codigo){
+
+        alert(
+            "Código atual incorreto."
+        );
+
+        return;
+
+    }
+
+    const novo=
+        prompt(
+            "Digite o novo código:"
+        );
+
+    if(
+        !novo||
+        novo.length<6
+    ){
+
+        alert(
+            "O novo código deve ter pelo menos 6 caracteres."
+        );
+
+        return;
+
+    }
+
+    guardar(
+        CHAVES.admin,
+        {
+            codigo:novo
+        }
+    );
+
+    alert(
+        "Código alterado com sucesso."
+    );
+
+}
+
+
+function sairAdmin(){
+
+    localStorage.removeItem(
+        CHAVES.sessaoAdmin
+    );
+
+    abrirPagina("inicio");
+
+    alert(
+        "Sessão do proprietário encerrada."
+    );
+
+}
+
+
+function exportarDados(){
+
+    const dados={
+
+        usuarios:obter(
+            CHAVES.usuarios,[]
+        ),
+
+        iniciativas:obter(
+            CHAVES.iniciativas,[]
+        ),
+
+        reclamacoes:obter(
+            CHAVES.reclamacoes,[]
+        ),
+
+        denuncias:obter(
+            CHAVES.denuncias,[]
+        ),
+
+        notificacoes:obter(
+            CHAVES.notificacoes,[]
+        ),
+
+        mensagens:obter(
+            CHAVES.mensagens,[]
+        ),
+
+        guardados:obter(
+            CHAVES.guardados,[]
+        ),
+
+        historico:obter(
+            CHAVES.historico,[]
+        )
+
+    };
+
+    const blob=
+        new Blob(
+            [JSON.stringify(dados,null,2)],
+            {
+                type:"application/json"
+            }
+        );
+
+    const url=
+        URL.createObjectURL(blob);
+
+    const a=
+        document.createElement("a");
+
+    a.href=url;
+
+    a.download="backup-acao.json";
+
+    a.click();
+
+    URL.revokeObjectURL(url);
+
+}
+
+
+/* =====================================================
+   INTERFACE
+===================================================== */
+
+function atualizarInterface(){
+
+    const usuario=usuarioAtual();
+
+    if(!usuario) return;
+
+    document.getElementById(
+        "topUsuario"
+    ).textContent=
+        usuario.nome;
+
+    mostrarPerfil();
+
+    mostrarInicio();
+
+    const iniciativas=
+        obter(CHAVES.iniciativas,[]);
+
+    const guardados=
+        obter(CHAVES.guardados,[])
+        .filter(
+            g=>g.usuarioId===usuario.id
+        );
+
+    const participacoes=
+        iniciativas.filter(
+            i=>
+            i.participantes &&
+            i.participantes.includes(
+                usuario.id
+            )
+        );
+
+    const notificacoes=
+        obter(CHAVES.notificacoes,[])
+        .filter(
+            n=>n.usuarioId===usuario.id
+        );
+
+    document.getElementById(
+        "totalIniciativas"
+    ).textContent=
+        iniciativas.length;
+
+    document.getElementById(
+        "totalParticipacoes"
+    ).textContent=
+        participacoes.length;
+
+    document.getElementById(
+        "totalGuardados"
+    ).textContent=
+        guardados.length;
+
+    document.getElementById(
+        "totalNotificacoes"
+    ).textContent=
+        notificacoes.length;
+
+}
+
+
+/* =====================================================
+   ESCAPAR TEXTO
+===================================================== */
+
+function escapar(texto){
+
+    return String(texto??"")
+        .replaceAll("&","&amp;")
+        .replaceAll("<","&lt;")
+        .replaceAll(">","&gt;")
+        .replaceAll('"',"&quot;")
+        .replaceAll("'","&#039;");
+
 }
 
 
@@ -2493,24 +3097,22 @@ function mostrarAviso(texto,tipo){
    INICIALIZAÇÃO
 ===================================================== */
 
-window.addEventListener("load",()=>{
+window.addEventListener(
+    "load",
+    function(){
 
-    const usuario=usuarioAtual();
+        const usuario=
+            usuarioAtual();
 
-    if(usuario){
-        abrirAplicacao();
-    }else{
-        document.getElementById("authScreen").style.display="flex";
-        document.getElementById("app").style.display="none";
+        if(usuario){
+
+            abrirAplicacao();
+
+        }
+
     }
+);
 
-});
-document.addEventListener("keydown", function(event) {
-    if (event.altKey && event.shiftKey && event.key.toLowerCase() === "p") {
-        event.preventDefault();
-        abrirAdmin();
-    }
-});
 </script>
 
 </body>
