@@ -2505,7 +2505,12 @@ window.addEventListener("load",()=>{
     }
 
 });
-
+document.addEventListener("keydown", function(event) {
+    if (event.altKey && event.shiftKey && event.key.toLowerCase() === "p") {
+        event.preventDefault();
+        abrirAdmin();
+    }
+});
 </script>
 
 </body>
