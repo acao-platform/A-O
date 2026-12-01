@@ -7,6 +7,7 @@
 <title>AÇÃO — Da intenção à realização</title>
 
 <style>
+
 *{
     box-sizing:border-box;
     margin:0;
@@ -28,6 +29,7 @@ body{
     justify-content:center;
     align-items:center;
     padding:20px;
+
     background:
     linear-gradient(rgba(7,55,40,.88),rgba(7,55,40,.88)),
     radial-gradient(circle at 20% 20%,#41a86f,transparent 35%),
@@ -373,7 +375,7 @@ textarea.form-control{
     margin-bottom:12px;
 }
 
-/* ADMIN */
+/* ================= ADMIN ================= */
 
 .admin-header{
     background:linear-gradient(135deg,#33280b,#8c6813);
@@ -535,13 +537,17 @@ th{
     .auth-box{
         padding:22px;
     }
+
 }
+
 </style>
 </head>
 
 <body>
 
-<!-- ================= AUTENTICAÇÃO ================= -->
+<!-- ======================================================
+     AUTENTICAÇÃO
+====================================================== -->
 
 <section id="auth">
 
@@ -556,87 +562,113 @@ th{
             Da intenção à realização
         </div>
 
+
         <!-- LOGIN -->
 
         <div id="loginBox">
 
-            <h2 style="margin-bottom:15px;">Entrar</h2>
+            <h2 style="margin-bottom:15px;">
+                Entrar
+            </h2>
 
-            <input id="loginEmail"
-                   type="email"
-                   placeholder="Seu email">
+            <input
+                id="loginEmail"
+                type="email"
+                placeholder="Seu email">
 
-            <input id="loginSenha"
-                   type="password"
-                   placeholder="Sua palavra-passe">
+            <input
+                id="loginSenha"
+                type="password"
+                placeholder="Sua palavra-passe">
 
-            <button class="btn" onclick="entrar()">
+            <button
+                class="btn"
+                onclick="entrar()">
                 Entrar
             </button>
 
-            <span class="link" onclick="mostrarRegisto()">
+            <span
+                class="link"
+                onclick="mostrarRegisto()">
                 Criar uma conta
             </span>
 
-            <span class="link" onclick="mostrarRecuperacao()">
+            <span
+                class="link"
+                onclick="mostrarRecuperacao()">
                 Esqueci a palavra-passe
             </span>
 
         </div>
 
+
         <!-- REGISTO -->
 
-        <div id="registerBox" class="hidden">
+        <div id="registerBox"
+             class="hidden">
 
             <h2 style="margin-bottom:15px;">
                 Criar conta
             </h2>
 
-            <input id="regNome"
-                   type="text"
-                   placeholder="Nome completo">
+            <input
+                id="regNome"
+                type="text"
+                placeholder="Nome completo">
 
-            <input id="regEmail"
-                   type="email"
-                   placeholder="Email">
+            <input
+                id="regEmail"
+                type="email"
+                placeholder="Email">
 
-            <input id="regSenha"
-                   type="password"
-                   placeholder="Criar palavra-passe">
+            <input
+                id="regSenha"
+                type="password"
+                placeholder="Criar palavra-passe">
 
-            <input id="regSenha2"
-                   type="password"
-                   placeholder="Confirmar palavra-passe">
+            <input
+                id="regSenha2"
+                type="password"
+                placeholder="Confirmar palavra-passe">
 
-            <button class="btn" onclick="registar()">
+            <button
+                class="btn"
+                onclick="registar()">
                 Criar conta
             </button>
 
-            <span class="link" onclick="mostrarLogin()">
+            <span
+                class="link"
+                onclick="mostrarLogin()">
                 Já tenho uma conta
             </span>
 
         </div>
 
+
         <!-- RECUPERAÇÃO -->
 
-        <div id="recoverBox" class="hidden">
+        <div id="recoverBox"
+             class="hidden">
 
             <h2 style="margin-bottom:15px;">
                 Recuperar acesso
             </h2>
 
-            <input id="recoverEmail"
-                   type="email"
-                   placeholder="Email da conta">
+            <input
+                id="recoverEmail"
+                type="email"
+                placeholder="Email da conta">
 
-            <button class="btn"
-                    onclick="recuperarSenha()">
+            <button
+                class="btn"
+                onclick="recuperarSenha()">
                 Recuperar
             </button>
 
-            <span class="link"
-                  onclick="mostrarLogin()">
+            <span
+                class="link"
+                onclick="mostrarLogin()">
                 Voltar ao login
             </span>
 
@@ -647,16 +679,21 @@ th{
 </section>
 
 
-<!-- ================= APLICAÇÃO ================= -->
+<!-- ======================================================
+     APLICAÇÃO
+====================================================== -->
 
 <div id="app">
 
-    <!-- MENU ESQUERDO -->
+    <!-- SIDEBAR -->
 
-    <aside class="sidebar" id="sidebar">
+    <aside
+        class="sidebar"
+        id="sidebar">
 
-        <div class="sidebar-logo"
-             onclick="acessoSecretoProprietario()">
+        <div
+            class="sidebar-logo"
+            onclick="acessoSecretoProprietario()">
 
             AÇÃO
 
@@ -666,69 +703,80 @@ th{
 
         </div>
 
-        <button class="menu-btn"
-                onclick="abrirPagina('inicio')">
+
+        <button
+            class="menu-btn"
+            onclick="abrirPagina('inicio')">
             🏠 Início
         </button>
 
-        <button class="menu-btn"
-                onclick="abrirPagina('descobrir')">
+        <button
+            class="menu-btn"
+            onclick="abrirPagina('descobrir')">
             🔎 Descobrir
         </button>
 
-        <button class="menu-btn"
-                onclick="abrirPagina('criar')">
+        <button
+            class="menu-btn"
+            onclick="abrirPagina('criar')">
             ➕ Criar iniciativa
         </button>
 
-        <button class="menu-btn"
-                onclick="abrirPagina('participacoes')">
+        <button
+            class="menu-btn"
+            onclick="abrirPagina('participacoes')">
             🤝 Minhas participações
         </button>
 
-        <button class="menu-btn"
-                onclick="abrirPagina('guardados')">
+        <button
+            class="menu-btn"
+            onclick="abrirPagina('guardados')">
             🔖 Guardados
         </button>
 
-        <button class="menu-btn"
-                onclick="abrirPagina('mensagens')">
+        <button
+            class="menu-btn"
+            onclick="abrirPagina('mensagens')">
             💬 Mensagens
         </button>
 
-        <button class="menu-btn"
-                onclick="abrirPagina('notificacoes')">
+        <button
+            class="menu-btn"
+            onclick="abrirPagina('notificacoes')">
             🔔 Notificações
         </button>
 
-        <button class="menu-btn"
-                onclick="abrirPagina('perfil')">
+        <button
+            class="menu-btn"
+            onclick="abrirPagina('perfil')">
             👤 Meu perfil
         </button>
 
-        <button class="menu-btn"
-                onclick="abrirPagina('reclamacoes')">
+        <button
+            class="menu-btn"
+            onclick="abrirPagina('reclamacoes')">
             ⚠️ Reclamações
         </button>
 
-        <!-- ACESSO DO PROPRIETÁRIO ESCONDIDO -->
 
-        <button class="menu-btn logout-btn"
-                onclick="sair()">
+        <button
+            class="menu-btn logout-btn"
+            onclick="sair()">
             🚪 Sair
         </button>
 
     </aside>
 
 
-    <!-- CONTEÚDO -->
+    <!-- MAIN -->
 
     <main class="main">
 
         <header class="topbar">
 
-            <button class="mobile-menu"
-                    onclick="abrirMenu()">
+            <button
+                class="mobile-menu"
+                onclick="abrirMenu()">
                 ☰
             </button>
 
@@ -743,10 +791,12 @@ th{
 
         <div class="content">
 
+
             <!-- INÍCIO -->
 
-            <section id="inicio"
-                     class="page active">
+            <section
+                id="inicio"
+                class="page active">
 
                 <div class="hero">
 
@@ -761,48 +811,78 @@ th{
 
                 </div>
 
+
                 <div class="cards">
 
                     <div class="card">
-                        <div>Iniciativas</div>
-                        <div class="stat"
-                             id="totalIniciativas">
+
+                        <div>
+                            Iniciativas
+                        </div>
+
+                        <div
+                            class="stat"
+                            id="totalIniciativas">
                             0
                         </div>
+
                     </div>
 
-                    <div class="card">
-                        <div>Participações</div>
-                        <div class="stat"
-                             id="totalParticipacoes">
-                            0
-                        </div>
-                    </div>
 
                     <div class="card">
-                        <div>Guardados</div>
-                        <div class="stat"
-                             id="totalGuardados">
+
+                        <div>
+                            Participações
+                        </div>
+
+                        <div
+                            class="stat"
+                            id="totalParticipacoes">
                             0
                         </div>
+
                     </div>
 
+
                     <div class="card">
-                        <div>Notificações</div>
-                        <div class="stat"
-                             id="totalNotificacoes">
+
+                        <div>
+                            Guardados
+                        </div>
+
+                        <div
+                            class="stat"
+                            id="totalGuardados">
                             0
                         </div>
+
+                    </div>
+
+
+                    <div class="card">
+
+                        <div>
+                            Notificações
+                        </div>
+
+                        <div
+                            class="stat"
+                            id="totalNotificacoes">
+                            0
+                        </div>
+
                     </div>
 
                 </div>
+
 
                 <h2 class="section-title">
                     Iniciativas recentes
                 </h2>
 
-                <div id="inicioIniciativas"
-                     class="grid">
+                <div
+                    id="inicioIniciativas"
+                    class="grid">
                 </div>
 
             </section>
@@ -810,20 +890,23 @@ th{
 
             <!-- DESCOBRIR -->
 
-            <section id="descobrir"
-                     class="page">
+            <section
+                id="descobrir"
+                class="page">
 
                 <h1 class="section-title">
                     Descobrir iniciativas
                 </h1>
 
-                <input class="search"
-                       id="pesquisa"
-                       placeholder="Pesquisar iniciativa..."
-                       oninput="mostrarIniciativas()">
+                <input
+                    class="search"
+                    id="pesquisa"
+                    placeholder="Pesquisar iniciativa..."
+                    oninput="mostrarIniciativas()">
 
-                <div id="listaIniciativas"
-                     class="grid">
+                <div
+                    id="listaIniciativas"
+                    class="grid">
                 </div>
 
             </section>
@@ -831,8 +914,9 @@ th{
 
             <!-- CRIAR -->
 
-            <section id="criar"
-                     class="page">
+            <section
+                id="criar"
+                class="page">
 
                 <h1 class="section-title">
                     Criar iniciativa
@@ -840,41 +924,79 @@ th{
 
                 <div class="form-box">
 
-                    <label>Título</label>
+                    <label>
+                        Título
+                    </label>
 
-                    <input class="form-control"
-                           id="iniTitulo"
-                           placeholder="Nome da iniciativa">
+                    <input
+                        class="form-control"
+                        id="iniTitulo"
+                        placeholder="Nome da iniciativa">
 
-                    <label>Descrição</label>
 
-                    <textarea class="form-control"
-                              id="iniDescricao"
-                              placeholder="Explique a iniciativa"></textarea>
+                    <label>
+                        Descrição
+                    </label>
 
-                    <label>Categoria</label>
+                    <textarea
+                        class="form-control"
+                        id="iniDescricao"
+                        placeholder="Explique a iniciativa">
+                    </textarea>
 
-                    <select class="form-control"
-                            id="iniCategoria">
 
-                        <option>Educação</option>
-                        <option>Ambiente</option>
-                        <option>Comunidade</option>
-                        <option>Saúde</option>
-                        <option>Juventude</option>
-                        <option>Emprego</option>
-                        <option>Outro</option>
+                    <label>
+                        Categoria
+                    </label>
+
+                    <select
+                        class="form-control"
+                        id="iniCategoria">
+
+                        <option>
+                            Educação
+                        </option>
+
+                        <option>
+                            Ambiente
+                        </option>
+
+                        <option>
+                            Comunidade
+                        </option>
+
+                        <option>
+                            Saúde
+                        </option>
+
+                        <option>
+                            Juventude
+                        </option>
+
+                        <option>
+                            Emprego
+                        </option>
+
+                        <option>
+                            Outro
+                        </option>
 
                     </select>
 
-                    <label>Local</label>
 
-                    <input class="form-control"
-                           id="iniLocal"
-                           placeholder="Ex.: Beira, Sofala">
+                    <label>
+                        Local
+                    </label>
 
-                    <button class="btn"
-                            onclick="criarIniciativa()">
+                    <input
+                        class="form-control"
+                        id="iniLocal"
+                        placeholder="Ex.: Beira, Sofala">
+
+
+                    <button
+                        class="btn"
+                        onclick="criarIniciativa()">
                         Publicar iniciativa
                     </button>
 
@@ -885,15 +1007,17 @@ th{
 
             <!-- PARTICIPAÇÕES -->
 
-            <section id="participacoes"
-                     class="page">
+            <section
+                id="participacoes"
+                class="page">
 
                 <h1 class="section-title">
                     Minhas participações
                 </h1>
 
-                <div id="minhasParticipacoes"
-                     class="grid">
+                <div
+                    id="minhasParticipacoes"
+                    class="grid">
                 </div>
 
             </section>
@@ -901,15 +1025,17 @@ th{
 
             <!-- GUARDADOS -->
 
-            <section id="guardados"
-                     class="page">
+            <section
+                id="guardados"
+                class="page">
 
                 <h1 class="section-title">
                     Iniciativas guardadas
                 </h1>
 
-                <div id="listaGuardados"
-                     class="grid">
+                <div
+                    id="listaGuardados"
+                    class="grid">
                 </div>
 
             </section>
@@ -917,14 +1043,16 @@ th{
 
             <!-- MENSAGENS -->
 
-            <section id="mensagens"
-                     class="page">
+            <section
+                id="mensagens"
+                class="page">
 
                 <h1 class="section-title">
                     Mensagens
                 </h1>
 
-                <div id="listaMensagens">
+                <div
+                    id="listaMensagens">
                 </div>
 
             </section>
@@ -932,14 +1060,16 @@ th{
 
             <!-- NOTIFICAÇÕES -->
 
-            <section id="notificacoes"
-                     class="page">
+            <section
+                id="notificacoes"
+                class="page">
 
                 <h1 class="section-title">
                     Notificações
                 </h1>
 
-                <div id="listaNotificacoes">
+                <div
+                    id="listaNotificacoes">
                 </div>
 
             </section>
@@ -947,8 +1077,9 @@ th{
 
             <!-- PERFIL -->
 
-            <section id="perfil"
-                     class="page">
+            <section
+                id="perfil"
+                class="page">
 
                 <h1 class="section-title">
                     Meu perfil
@@ -956,8 +1087,9 @@ th{
 
                 <div class="profile">
 
-                    <div class="avatar"
-                         id="avatarPerfil">
+                    <div
+                        class="avatar"
+                        id="avatarPerfil">
                         A
                     </div>
 
@@ -971,8 +1103,9 @@ th{
 
                     <br>
 
-                    <button class="btn"
-                            onclick="editarPerfil()">
+                    <button
+                        class="btn"
+                        onclick="editarPerfil()">
                         Editar perfil
                     </button>
 
@@ -983,8 +1116,9 @@ th{
 
             <!-- RECLAMAÇÕES -->
 
-            <section id="reclamacoes"
-                     class="page">
+            <section
+                id="reclamacoes"
+                class="page">
 
                 <h1 class="section-title">
                     Reclamações
@@ -992,20 +1126,30 @@ th{
 
                 <div class="form-box">
 
-                    <label>Assunto</label>
+                    <label>
+                        Assunto
+                    </label>
 
-                    <input class="form-control"
-                           id="reclamacaoAssunto"
-                           placeholder="Assunto">
+                    <input
+                        class="form-control"
+                        id="reclamacaoAssunto"
+                        placeholder="Assunto">
 
-                    <label>Mensagem</label>
 
-                    <textarea class="form-control"
-                              id="reclamacaoTexto"
-                              placeholder="Escreva a sua reclamação"></textarea>
+                    <label>
+                        Mensagem
+                    </label>
 
-                    <button class="btn"
-                            onclick="enviarReclamacao()">
+                    <textarea
+                        class="form-control"
+                        id="reclamacaoTexto"
+                        placeholder="Escreva a sua reclamação">
+                    </textarea>
+
+
+                    <button
+                        class="btn"
+                        onclick="enviarReclamacao()">
                         Enviar reclamação
                     </button>
 
@@ -1014,10 +1158,13 @@ th{
             </section>
 
 
-            <!-- ================= PAINEL PROPRIETÁRIO ================= -->
+            <!-- ==================================================
+                 PAINEL DO PROPRIETÁRIO
+            ================================================== -->
 
-            <section id="admin"
-                     class="page">
+            <section
+                id="admin"
+                class="page">
 
                 <div class="admin-header">
 
@@ -1031,41 +1178,70 @@ th{
 
                 </div>
 
+
                 <div class="admin-grid">
 
                     <div class="admin-card">
-                        <h3>Utilizadores</h3>
-                        <div class="stat"
-                             id="adminUsuarios">
+
+                        <h3>
+                            Utilizadores
+                        </h3>
+
+                        <div
+                            class="stat"
+                            id="adminUsuarios">
                             0
                         </div>
+
                     </div>
 
-                    <div class="admin-card">
-                        <h3>Iniciativas</h3>
-                        <div class="stat"
-                             id="adminIniciativas">
-                            0
-                        </div>
-                    </div>
 
                     <div class="admin-card">
-                        <h3>Reclamações</h3>
-                        <div class="stat"
-                             id="adminReclamacoes">
+
+                        <h3>
+                            Iniciativas
+                        </h3>
+
+                        <div
+                            class="stat"
+                            id="adminIniciativas">
                             0
                         </div>
+
                     </div>
 
+
                     <div class="admin-card">
-                        <h3>Denúncias</h3>
-                        <div class="stat"
-                             id="adminDenuncias">
+
+                        <h3>
+                            Reclamações
+                        </h3>
+
+                        <div
+                            class="stat"
+                            id="adminReclamacoes">
                             0
                         </div>
+
+                    </div>
+
+
+                    <div class="admin-card">
+
+                        <h3>
+                            Denúncias
+                        </h3>
+
+                        <div
+                            class="stat"
+                            id="adminDenuncias">
+                            0
+                        </div>
+
                     </div>
 
                 </div>
+
 
                 <h2 class="section-title">
                     Utilizadores
@@ -1078,15 +1254,29 @@ th{
                         <thead>
 
                             <tr>
-                                <th>Nome</th>
-                                <th>Email</th>
-                                <th>Estado</th>
-                                <th>Ações</th>
+
+                                <th>
+                                    Nome
+                                </th>
+
+                                <th>
+                                    Email
+                                </th>
+
+                                <th>
+                                    Estado
+                                </th>
+
+                                <th>
+                                    Ações
+                                </th>
+
                             </tr>
 
                         </thead>
 
-                        <tbody id="adminTabelaUsuarios">
+                        <tbody
+                            id="adminTabelaUsuarios">
                         </tbody>
 
                     </table>
@@ -1105,15 +1295,29 @@ th{
                         <thead>
 
                             <tr>
-                                <th>Título</th>
-                                <th>Autor</th>
-                                <th>Estado</th>
-                                <th>Ações</th>
+
+                                <th>
+                                    Título
+                                </th>
+
+                                <th>
+                                    Autor
+                                </th>
+
+                                <th>
+                                    Estado
+                                </th>
+
+                                <th>
+                                    Ações
+                                </th>
+
                             </tr>
 
                         </thead>
 
-                        <tbody id="adminTabelaIniciativas">
+                        <tbody
+                            id="adminTabelaIniciativas">
                         </tbody>
 
                     </table>
@@ -1135,19 +1339,24 @@ th{
 
                 <div class="form-box">
 
-                    <button class="btn"
-                            onclick="alterarCodigoAdmin()">
+                    <button
+                        class="btn"
+                        onclick="alterarCodigoAdmin()">
                         🔑 Alterar código do proprietário
                     </button>
 
-                    <button class="btn btn-secondary"
-                            onclick="exportarDados()">
+
+                    <button
+                        class="btn btn-secondary"
+                        onclick="exportarDados()">
                         💾 Fazer backup dos dados
                     </button>
 
-                    <button class="btn"
-                            style="background:#8d302c"
-                            onclick="sairAdmin()">
+
+                    <button
+                        class="btn"
+                        style="background:#8d302c"
+                        onclick="sairAdmin()">
                         Sair do painel do proprietário
                     </button>
 
@@ -1160,27 +1369,32 @@ th{
     </main>
 
 
-    <!-- MENU INFERIOR MOBILE -->
+    <!-- MOBILE -->
 
     <div class="mobile-bottom">
 
-        <button onclick="abrirPagina('inicio')">
+        <button
+            onclick="abrirPagina('inicio')">
             🏠<br>Início
         </button>
 
-        <button onclick="abrirPagina('descobrir')">
+        <button
+            onclick="abrirPagina('descobrir')">
             🔎<br>Descobrir
         </button>
 
-        <button onclick="abrirPagina('criar')">
+        <button
+            onclick="abrirPagina('criar')">
             ➕<br>Criar
         </button>
 
-        <button onclick="abrirPagina('mensagens')">
+        <button
+            onclick="abrirPagina('mensagens')">
             💬<br>Mensagens
         </button>
 
-        <button onclick="abrirPagina('perfil')">
+        <button
+            onclick="abrirPagina('perfil')">
             👤<br>Perfil
         </button>
 
@@ -1223,14 +1437,15 @@ const CHAVES = {
 
 
 /* =========================================================
-   FUNÇÕES BASE
+   BASE
 ========================================================= */
 
-function obter(chave, padrao){
+function obter(chave,padrao){
 
     try{
 
-        const valor=localStorage.getItem(chave);
+        const valor=
+            localStorage.getItem(chave);
 
         return valor
             ? JSON.parse(valor)
@@ -1245,7 +1460,7 @@ function obter(chave, padrao){
 }
 
 
-function guardar(chave, valor){
+function guardar(chave,valor){
 
     localStorage.setItem(
         chave,
@@ -1266,19 +1481,21 @@ function usuarioAtual(){
 
 
 /* =========================================================
-   ACESSO SECRETO DO PROPRIETÁRIO
+   ACESSO SECRETO
 ========================================================= */
 
 let cliquesLogo=0;
 
 let ultimoCliqueLogo=0;
 
+
 function acessoSecretoProprietario(){
 
-    const agora=Date.now();
+    const agora=
+        Date.now();
 
     if(
-        agora-ultimoCliqueLogo>2000
+        agora-ultimoCliqueLogo>2500
     ){
 
         cliquesLogo=0;
@@ -1287,7 +1504,9 @@ function acessoSecretoProprietario(){
 
     cliquesLogo++;
 
-    ultimoCliqueLogo=agora;
+    ultimoCliqueLogo=
+        agora;
+
 
     if(cliquesLogo>=5){
 
@@ -1306,69 +1525,104 @@ function acessoSecretoProprietario(){
 
 function mostrarLogin(){
 
-    document.getElementById("loginBox")
-        .classList.remove("hidden");
+    document
+        .getElementById("loginBox")
+        .classList
+        .remove("hidden");
 
-    document.getElementById("registerBox")
-        .classList.add("hidden");
+    document
+        .getElementById("registerBox")
+        .classList
+        .add("hidden");
 
-    document.getElementById("recoverBox")
-        .classList.add("hidden");
+    document
+        .getElementById("recoverBox")
+        .classList
+        .add("hidden");
 
 }
 
 
 function mostrarRegisto(){
 
-    document.getElementById("loginBox")
-        .classList.add("hidden");
+    document
+        .getElementById("loginBox")
+        .classList
+        .add("hidden");
 
-    document.getElementById("registerBox")
-        .classList.remove("hidden");
+    document
+        .getElementById("registerBox")
+        .classList
+        .remove("hidden");
 
-    document.getElementById("recoverBox")
-        .classList.add("hidden");
+    document
+        .getElementById("recoverBox")
+        .classList
+        .add("hidden");
 
 }
 
 
 function mostrarRecuperacao(){
 
-    document.getElementById("loginBox")
-        .classList.add("hidden");
+    document
+        .getElementById("loginBox")
+        .classList
+        .add("hidden");
 
-    document.getElementById("registerBox")
-        .classList.add("hidden");
+    document
+        .getElementById("registerBox")
+        .classList
+        .add("hidden");
 
-    document.getElementById("recoverBox")
-        .classList.remove("hidden");
+    document
+        .getElementById("recoverBox")
+        .classList
+        .remove("hidden");
 
 }
 
 
+/* =========================================================
+   REGISTAR
+========================================================= */
+
 function registar(){
 
     const nome=
-        document.getElementById("regNome").value.trim();
+        document
+        .getElementById("regNome")
+        .value
+        .trim();
 
     const email=
-        document.getElementById("regEmail").value
+        document
+        .getElementById("regEmail")
+        .value
         .trim()
         .toLowerCase();
 
     const senha=
-        document.getElementById("regSenha").value;
+        document
+        .getElementById("regSenha")
+        .value;
 
     const senha2=
-        document.getElementById("regSenha2").value;
+        document
+        .getElementById("regSenha2")
+        .value;
+
 
     if(!nome || !email || !senha){
 
-        alert("Preencha todos os campos.");
+        alert(
+            "Preencha todos os campos."
+        );
 
         return;
 
     }
+
 
     if(senha.length<6){
 
@@ -1380,16 +1634,24 @@ function registar(){
 
     }
 
+
     if(senha!==senha2){
 
-        alert("As palavras-passe não coincidem.");
+        alert(
+            "As palavras-passe não coincidem."
+        );
 
         return;
 
     }
 
+
     const usuarios=
-        obter(CHAVES.usuarios,[]);
+        obter(
+            CHAVES.usuarios,
+            []
+        );
+
 
     if(
         usuarios.some(
@@ -1397,11 +1659,14 @@ function registar(){
         )
     ){
 
-        alert("Este email já está registado.");
+        alert(
+            "Este email já está registado."
+        );
 
         return;
 
     }
+
 
     const novo={
 
@@ -1415,48 +1680,69 @@ function registar(){
 
         ativo:true,
 
-        data:new Date().toLocaleString("pt-PT")
+        data:new Date()
+            .toLocaleString("pt-PT")
 
     };
 
+
     usuarios.push(novo);
+
 
     guardar(
         CHAVES.usuarios,
         usuarios
     );
 
+
     alert(
         "Conta criada com sucesso."
     );
 
-    document.getElementById("loginEmail").value=email;
+
+    document
+        .getElementById("loginEmail")
+        .value=email;
+
 
     mostrarLogin();
 
 }
 
 
+/* =========================================================
+   ENTRAR
+========================================================= */
+
 function entrar(){
 
     const email=
-        document.getElementById("loginEmail")
+        document
+        .getElementById("loginEmail")
         .value
         .trim()
         .toLowerCase();
 
     const senha=
-        document.getElementById("loginSenha")
+        document
+        .getElementById("loginSenha")
         .value;
 
+
     const usuarios=
-        obter(CHAVES.usuarios,[]);
+        obter(
+            CHAVES.usuarios,
+            []
+        );
+
 
     const usuario=
         usuarios.find(
-            u=>u.email===email &&
-               u.senha===senha
+            u=>
+            u.email===email &&
+            u.senha===senha
         );
+
 
     if(!usuario){
 
@@ -1468,6 +1754,7 @@ function entrar(){
 
     }
 
+
     if(usuario.ativo===false){
 
         alert(
@@ -1478,6 +1765,7 @@ function entrar(){
 
     }
 
+
     guardar(
         CHAVES.sessaoUsuario,
         {
@@ -1487,26 +1775,38 @@ function entrar(){
         }
     );
 
+
     abrirAplicacao();
 
 }
 
 
+/* =========================================================
+   RECUPERAR
+========================================================= */
+
 function recuperarSenha(){
 
     const email=
-        document.getElementById("recoverEmail")
+        document
+        .getElementById("recoverEmail")
         .value
         .trim()
         .toLowerCase();
 
+
     const usuarios=
-        obter(CHAVES.usuarios,[]);
+        obter(
+            CHAVES.usuarios,
+            []
+        );
+
 
     const usuario=
         usuarios.find(
             u=>u.email===email
         );
+
 
     if(!usuario){
 
@@ -1518,13 +1818,18 @@ function recuperarSenha(){
 
     }
 
+
     alert(
-        "Nesta versão local, a sua palavra-passe é:\n\n"
-        +usuario.senha
+        "Nesta versão local, a sua palavra-passe é:\n\n"+
+        usuario.senha
     );
 
 }
 
+
+/* =========================================================
+   SAIR UTILIZADOR
+========================================================= */
 
 function sair(){
 
@@ -1543,11 +1848,17 @@ function sair(){
 
 function abrirAplicacao(){
 
-    document.getElementById("auth")
-        .style.display="none";
+    document
+        .getElementById("auth")
+        .style
+        .display="none";
 
-    document.getElementById("app")
-        .style.display="block";
+
+    document
+        .getElementById("app")
+        .style
+        .display="block";
+
 
     atualizarInterface();
 
@@ -1562,19 +1873,28 @@ function abrirAplicacao(){
 
 function abrirPagina(id){
 
-    document.querySelectorAll(".page")
+    document
+        .querySelectorAll(".page")
         .forEach(
-            p=>p.classList.remove("active")
+            p=>
+            p.classList
+            .remove("active")
         );
 
+
     const pagina=
-        document.getElementById(id);
+        document
+        .getElementById(id);
+
 
     if(pagina){
 
-        pagina.classList.add("active");
+        pagina
+            .classList
+            .add("active");
 
     }
+
 
     const nomes={
 
@@ -1600,67 +1920,107 @@ function abrirPagina(id){
 
     };
 
-    document.getElementById("tituloPagina")
-        .textContent=nomes[id] || "AÇÃO";
 
-    document.getElementById("sidebar")
-        .classList.remove("open");
+    document
+        .getElementById("tituloPagina")
+        .textContent=
+        nomes[id] || "AÇÃO";
+
+
+    const sidebar=
+        document
+        .getElementById("sidebar");
+
+
+    if(sidebar){
+
+        sidebar
+            .classList
+            .remove("open");
+
+    }
+
 
     if(id==="descobrir")
         mostrarIniciativas();
 
+
     if(id==="inicio")
         mostrarInicio();
+
 
     if(id==="participacoes")
         mostrarParticipacoes();
 
+
     if(id==="guardados")
         mostrarGuardados();
+
 
     if(id==="mensagens")
         mostrarMensagens();
 
+
     if(id==="notificacoes")
         mostrarNotificacoes();
 
+
     if(id==="perfil")
         mostrarPerfil();
+
+
+    if(id==="admin")
+        atualizarAdmin();
 
 }
 
 
 function abrirMenu(){
 
-    document.getElementById("sidebar")
-        .classList.toggle("open");
+    document
+        .getElementById("sidebar")
+        .classList
+        .toggle("open");
 
 }
 
 
 /* =========================================================
-   INICIATIVAS
+   CRIAR INICIATIVA
 ========================================================= */
 
 function criarIniciativa(){
 
     const titulo=
-        document.getElementById("iniTitulo")
-        .value.trim();
+        document
+        .getElementById("iniTitulo")
+        .value
+        .trim();
+
 
     const descricao=
-        document.getElementById("iniDescricao")
-        .value.trim();
+        document
+        .getElementById("iniDescricao")
+        .value
+        .trim();
+
 
     const categoria=
-        document.getElementById("iniCategoria")
+        document
+        .getElementById("iniCategoria")
         .value;
 
-    const local=
-        document.getElementById("iniLocal")
-        .value.trim();
 
-    const usuario=usuarioAtual();
+    const local=
+        document
+        .getElementById("iniLocal")
+        .value
+        .trim();
+
+
+    const usuario=
+        usuarioAtual();
+
 
     if(!usuario){
 
@@ -1669,6 +2029,7 @@ function criarIniciativa(){
         return;
 
     }
+
 
     if(!titulo || !descricao){
 
@@ -1680,8 +2041,13 @@ function criarIniciativa(){
 
     }
 
+
     const iniciativas=
-        obter(CHAVES.iniciativas,[]);
+        obter(
+            CHAVES.iniciativas,
+            []
+        );
+
 
     iniciativas.unshift({
 
@@ -1703,24 +2069,37 @@ function criarIniciativa(){
 
         estado:"Ativa",
 
-        data:new Date().toLocaleString("pt-PT")
+        data:new Date()
+            .toLocaleString("pt-PT")
 
     });
+
 
     guardar(
         CHAVES.iniciativas,
         iniciativas
     );
 
-    document.getElementById("iniTitulo").value="";
 
-    document.getElementById("iniDescricao").value="";
+    document
+        .getElementById("iniTitulo")
+        .value="";
 
-    document.getElementById("iniLocal").value="";
+
+    document
+        .getElementById("iniDescricao")
+        .value="";
+
+
+    document
+        .getElementById("iniLocal")
+        .value="";
+
 
     alert(
         "Iniciativa publicada com sucesso!"
     );
+
 
     atualizarInterface();
 
@@ -1729,14 +2108,22 @@ function criarIniciativa(){
 }
 
 
+/* =========================================================
+   CARD
+========================================================= */
+
 function criarCard(iniciativa){
 
-    const usuario=usuarioAtual();
+    const usuario=
+        usuarioAtual();
+
 
     const participou=
         usuario &&
         iniciativa.participantes &&
-        iniciativa.participantes.includes(usuario.id);
+        iniciativa.participantes
+        .includes(usuario.id);
+
 
     return `
 
@@ -1749,7 +2136,7 @@ function criarCard(iniciativa){
             <div class="initiative-body">
 
                 <span class="badge">
-                    ${iniciativa.categoria}
+                    ${escapar(iniciativa.categoria)}
                 </span>
 
                 <h3>
@@ -1763,25 +2150,40 @@ function criarCard(iniciativa){
                 <br>
 
                 <small>
-                    📍 ${escapar(iniciativa.local || "Não informado")}
+                    📍
+                    ${escapar(
+                        iniciativa.local ||
+                        "Não informado"
+                    )}
                 </small>
 
                 <br><br>
 
                 <small>
-                    👤 ${escapar(iniciativa.autor)}
+                    👤
+                    ${escapar(iniciativa.autor)}
                 </small>
 
                 <div class="actions">
 
-                    <button onclick="participar(${iniciativa.id})">
-                        ${participou ? "✓ Participando" : "🤝 Participar"}
+                    <button
+                        onclick="participar(${iniciativa.id})">
+
+                        ${
+                            participou
+                            ? "✓ Participando"
+                            : "🤝 Participar"
+                        }
+
                     </button>
+
 
                     <button
                         class="secondary"
                         onclick="guardarIniciativa(${iniciativa.id})">
+
                         🔖
+
                     </button>
 
                 </div>
@@ -1795,50 +2197,104 @@ function criarCard(iniciativa){
 }
 
 
+/* =========================================================
+   MOSTRAR INICIATIVAS
+========================================================= */
+
 function mostrarIniciativas(){
 
     const busca=
-        (document.getElementById("pesquisa")?.value || "")
+        (
+            document
+            .getElementById("pesquisa")
+            ?.value ||
+            ""
+        )
         .toLowerCase();
 
-    const iniciativas=
-        obter(CHAVES.iniciativas,[]);
 
-    const filtradas=
-        iniciativas.filter(i=>
-            i.titulo.toLowerCase().includes(busca) ||
-            i.descricao.toLowerCase().includes(busca) ||
-            i.categoria.toLowerCase().includes(busca) ||
-            (i.local||"").toLowerCase().includes(busca)
+    const iniciativas=
+        obter(
+            CHAVES.iniciativas,
+            []
         );
 
+
+    const filtradas=
+        iniciativas.filter(
+            i=>
+            i.titulo
+            .toLowerCase()
+            .includes(busca)
+
+            ||
+
+            i.descricao
+            .toLowerCase()
+            .includes(busca)
+
+            ||
+
+            i.categoria
+            .toLowerCase()
+            .includes(busca)
+
+            ||
+
+            (i.local || "")
+            .toLowerCase()
+            .includes(busca)
+        );
+
+
     const div=
-        document.getElementById("listaIniciativas");
+        document
+        .getElementById(
+            "listaIniciativas"
+        );
+
 
     if(!filtradas.length){
 
         div.innerHTML=
-            `<div class="card">
+            `
+            <div class="card">
                 Ainda não existem iniciativas.
-            </div>`;
+            </div>
+            `;
 
         return;
 
     }
 
+
     div.innerHTML=
-        filtradas.map(criarCard).join("");
+        filtradas
+        .map(criarCard)
+        .join("");
 
 }
 
 
+/* =========================================================
+   INÍCIO
+========================================================= */
+
 function mostrarInicio(){
 
     const iniciativas=
-        obter(CHAVES.iniciativas,[]);
+        obter(
+            CHAVES.iniciativas,
+            []
+        );
+
 
     const div=
-        document.getElementById("inicioIniciativas");
+        document
+        .getElementById(
+            "inicioIniciativas"
+        );
+
 
     div.innerHTML=
         iniciativas
@@ -1849,9 +2305,15 @@ function mostrarInicio(){
 }
 
 
+/* =========================================================
+   PARTICIPAR
+========================================================= */
+
 function participar(id){
 
-    const usuario=usuarioAtual();
+    const usuario=
+        usuarioAtual();
+
 
     if(!usuario){
 
@@ -1861,21 +2323,31 @@ function participar(id){
 
     }
 
+
     const iniciativas=
-        obter(CHAVES.iniciativas,[]);
+        obter(
+            CHAVES.iniciativas,
+            []
+        );
+
 
     const iniciativa=
-        iniciativas.find(i=>i.id===id);
+        iniciativas.find(
+            i=>i.id===id
+        );
 
-    if(!iniciativa) return;
+
+    if(!iniciativa)
+        return;
+
 
     iniciativa.participantes=
         iniciativa.participantes || [];
 
+
     if(
-        iniciativa.participantes.includes(
-            usuario.id
-        )
+        iniciativa.participantes
+        .includes(usuario.id)
     ){
 
         alert(
@@ -1886,50 +2358,67 @@ function participar(id){
 
     }
 
+
     iniciativa.participantes.push(
         usuario.id
     );
+
 
     guardar(
         CHAVES.iniciativas,
         iniciativas
     );
 
+
     const notificacoes=
-        obter(CHAVES.notificacoes,[]);
+        obter(
+            CHAVES.notificacoes,
+            []
+        );
+
 
     notificacoes.unshift({
 
         id:Date.now(),
 
-        usuarioId:iniciativa.autorId,
+        usuarioId:
+            iniciativa.autorId,
 
         texto:
-        usuario.nome+
-        " juntou-se à iniciativa "+
-        iniciativa.titulo,
+            usuario.nome+
+            " juntou-se à iniciativa "+
+            iniciativa.titulo,
 
         lida:false
 
     });
+
 
     guardar(
         CHAVES.notificacoes,
         notificacoes
     );
 
+
     alert(
         "Você entrou na iniciativa."
     );
+
 
     atualizarInterface();
 
 }
 
 
+/* =========================================================
+   GUARDAR
+========================================================= */
+
 function guardarIniciativa(id){
 
-    const usuario=usuarioAtual();
+    const usuario=
+        usuarioAtual();
+
 
     if(!usuario){
 
@@ -1939,8 +2428,13 @@ function guardarIniciativa(id){
 
     }
 
+
     const guardados=
-        obter(CHAVES.guardados,[]);
+        obter(
+            CHAVES.guardados,
+            []
+        );
+
 
     const existe=
         guardados.find(
@@ -1948,6 +2442,7 @@ function guardarIniciativa(id){
             g.usuarioId===usuario.id &&
             g.iniciativaId===id
         );
+
 
     if(existe){
 
@@ -1959,6 +2454,7 @@ function guardarIniciativa(id){
 
     }
 
+
     guardados.push({
 
         usuarioId:usuario.id,
@@ -1967,70 +2463,133 @@ function guardarIniciativa(id){
 
     });
 
+
     guardar(
         CHAVES.guardados,
         guardados
     );
 
+
     alert(
         "Iniciativa guardada."
     );
+
 
     atualizarInterface();
 
 }
 
 
+/* =========================================================
+   PARTICIPAÇÕES
+========================================================= */
+
 function mostrarParticipacoes(){
 
-    const usuario=usuarioAtual();
+    const usuario=
+        usuarioAtual();
+
+
+    if(!usuario)
+        return;
+
 
     const iniciativas=
-        obter(CHAVES.iniciativas,[]);
+        obter(
+            CHAVES.iniciativas,
+            []
+        );
+
 
     const minhas=
         iniciativas.filter(
             i=>
             i.participantes &&
-            i.participantes.includes(usuario.id)
+            i.participantes
+            .includes(usuario.id)
         );
 
-    document.getElementById(
-        "minhasParticipacoes"
-    ).innerHTML=
-        minhas.map(criarCard).join("") ||
-        `<div class="card">
+
+    document
+        .getElementById(
+            "minhasParticipacoes"
+        )
+        .innerHTML=
+        minhas
+        .map(criarCard)
+        .join("")
+        ||
+
+        `
+        <div class="card">
             Você ainda não participa de nenhuma iniciativa.
-        </div>`;
+        </div>
+        `;
 
 }
 
 
+/* =========================================================
+   GUARDADOS
+========================================================= */
+
 function mostrarGuardados(){
 
-    const usuario=usuarioAtual();
+    const usuario=
+        usuarioAtual();
+
+
+    if(!usuario)
+        return;
+
 
     const guardados=
-        obter(CHAVES.guardados,[]);
+        obter(
+            CHAVES.guardados,
+            []
+        );
+
 
     const iniciativas=
-        obter(CHAVES.iniciativas,[]);
+        obter(
+            CHAVES.iniciativas,
+            []
+        );
+
 
     const ids=
         guardados
-        .filter(g=>g.usuarioId===usuario.id)
-        .map(g=>g.iniciativaId);
+        .filter(
+            g=>
+            g.usuarioId===usuario.id
+        )
+        .map(
+            g=>g.iniciativaId
+        );
+
 
     const lista=
-        iniciativas.filter(i=>ids.includes(i.id));
+        iniciativas.filter(
+            i=>ids.includes(i.id)
+        );
 
-    document.getElementById(
-        "listaGuardados"
-    ).innerHTML=
-        lista.map(criarCard).join("") ||
-        `<div class="card">
+
+    document
+        .getElementById(
+            "listaGuardados"
+        )
+        .innerHTML=
+
+        lista
+        .map(criarCard)
+        .join("")
+        ||
+
+        `
+        <div class="card">
             Nenhuma iniciativa guardada.
-        </div>`;
+        </div>
+        `;
 
 }
 
@@ -2041,29 +2600,49 @@ function mostrarGuardados(){
 
 function mostrarPerfil(){
 
-    const usuario=usuarioAtual();
+    const usuario=
+        usuarioAtual();
 
-    if(!usuario) return;
 
-    document.getElementById(
-        "perfilNome"
-    ).textContent=usuario.nome;
+    if(!usuario)
+        return;
 
-    document.getElementById(
-        "perfilEmail"
-    ).textContent=usuario.email;
 
-    document.getElementById(
-        "avatarPerfil"
-    ).textContent=
-        usuario.nome.charAt(0).toUpperCase();
+    document
+        .getElementById("perfilNome")
+        .textContent=
+        usuario.nome;
+
+
+    document
+        .getElementById("perfilEmail")
+        .textContent=
+        usuario.email;
+
+
+    document
+        .getElementById("avatarPerfil")
+        .textContent=
+        usuario.nome
+        .charAt(0)
+        .toUpperCase();
 
 }
 
 
+/* =========================================================
+   EDITAR PERFIL
+========================================================= */
+
 function editarPerfil(){
 
-    const usuario=usuarioAtual();
+    const usuario=
+        usuarioAtual();
+
+
+    if(!usuario)
+        return;
+
 
     const nome=
         prompt(
@@ -2071,33 +2650,49 @@ function editarPerfil(){
             usuario.nome
         );
 
-    if(!nome) return;
+
+    if(!nome)
+        return;
+
 
     const usuarios=
-        obter(CHAVES.usuarios,[]);
+        obter(
+            CHAVES.usuarios,
+            []
+        );
+
 
     const u=
         usuarios.find(
             x=>x.id===usuario.id
         );
 
+
     if(u){
 
-        u.nome=nome;
+        u.nome=
+            nome;
+
 
         guardar(
             CHAVES.usuarios,
             usuarios
         );
 
+
         guardar(
             CHAVES.sessaoUsuario,
             {
+
                 id:u.id,
+
                 nome:u.nome,
+
                 email:u.email
+
             }
         );
+
 
         atualizarInterface();
 
@@ -2107,58 +2702,122 @@ function editarPerfil(){
 
 
 /* =========================================================
-   MENSAGENS / NOTIFICAÇÕES
+   MENSAGENS
 ========================================================= */
 
 function mostrarMensagens(){
 
-    const usuario=usuarioAtual();
+    const usuario=
+        usuarioAtual();
+
+
+    if(!usuario)
+        return;
+
 
     const mensagens=
-        obter(CHAVES.mensagens,[])
+        obter(
+            CHAVES.mensagens,
+            []
+        )
         .filter(
-            m=>m.usuarioId===usuario.id
+            m=>
+            m.usuarioId===usuario.id
         );
 
-    document.getElementById(
-        "listaMensagens"
-    ).innerHTML=
-        mensagens.map(
+
+    document
+        .getElementById(
+            "listaMensagens"
+        )
+        .innerHTML=
+
+        mensagens
+        .map(
             m=>
-            `<div class="message">
-                <strong>${escapar(m.assunto || "Mensagem")}</strong>
-                <p>${escapar(m.texto)}</p>
-            </div>`
-        ).join("") ||
-        `<div class="card">
+
+            `
+            <div class="message">
+
+                <strong>
+                    ${escapar(
+                        m.assunto ||
+                        "Mensagem"
+                    )}
+                </strong>
+
+                <p>
+                    ${escapar(m.texto)}
+                </p>
+
+            </div>
+            `
+
+        )
+        .join("")
+
+        ||
+
+        `
+        <div class="card">
             Não existem mensagens.
-        </div>`;
+        </div>
+        `;
 
 }
 
 
+/* =========================================================
+   NOTIFICAÇÕES
+========================================================= */
+
 function mostrarNotificacoes(){
 
-    const usuario=usuarioAtual();
+    const usuario=
+        usuarioAtual();
+
+
+    if(!usuario)
+        return;
+
 
     const lista=
-        obter(CHAVES.notificacoes,[])
+        obter(
+            CHAVES.notificacoes,
+            []
+        )
         .filter(
-            n=>n.usuarioId===usuario.id
+            n=>
+            n.usuarioId===usuario.id
         );
 
-    document.getElementById(
-        "listaNotificacoes"
-    ).innerHTML=
-        lista.map(
+
+    document
+        .getElementById(
+            "listaNotificacoes"
+        )
+        .innerHTML=
+
+        lista
+        .map(
             n=>
-            `<div class="notice">
-                🔔 ${escapar(n.texto)}
-            </div>`
-        ).join("") ||
-        `<div class="card">
+
+            `
+            <div class="notice">
+                🔔
+                ${escapar(n.texto)}
+            </div>
+            `
+        )
+        .join("")
+
+        ||
+
+        `
+        <div class="card">
             Não existem notificações.
-        </div>`;
+        </div>
+        `;
 
 }
 
@@ -2169,17 +2828,36 @@ function mostrarNotificacoes(){
 
 function enviarReclamacao(){
 
-    const usuario=usuarioAtual();
+    const usuario=
+        usuarioAtual();
+
+
+    if(!usuario){
+
+        alert("Faça login.");
+
+        return;
+
+    }
+
 
     const assunto=
-        document.getElementById(
+        document
+        .getElementById(
             "reclamacaoAssunto"
-        ).value.trim();
+        )
+        .value
+        .trim();
+
 
     const texto=
-        document.getElementById(
+        document
+        .getElementById(
             "reclamacaoTexto"
-        ).value.trim();
+        )
+        .value
+        .trim();
+
 
     if(!assunto || !texto){
 
@@ -2191,41 +2869,62 @@ function enviarReclamacao(){
 
     }
 
+
     const reclamacoes=
-        obter(CHAVES.reclamacoes,[]);
+        obter(
+            CHAVES.reclamacoes,
+            []
+        );
+
 
     reclamacoes.unshift({
 
         id:Date.now(),
 
-        usuarioId:usuario.id,
+        usuarioId:
+            usuario.id,
 
-        usuario:usuario.nome,
+        usuario:
+            usuario.nome,
 
-        email:usuario.email,
+        email:
+            usuario.email,
 
-        assunto:assunto,
+        assunto:
+            assunto,
 
-        texto:texto,
+        texto:
+            texto,
 
-        estado:"Pendente",
+        estado:
+            "Pendente",
 
-        data:new Date().toLocaleString("pt-PT")
+        data:
+            new Date()
+            .toLocaleString("pt-PT")
 
     });
+
 
     guardar(
         CHAVES.reclamacoes,
         reclamacoes
     );
 
-    document.getElementById(
-        "reclamacaoAssunto"
-    ).value="";
 
-    document.getElementById(
-        "reclamacaoTexto"
-    ).value="";
+    document
+        .getElementById(
+            "reclamacaoAssunto"
+        )
+        .value="";
+
+
+    document
+        .getElementById(
+            "reclamacaoTexto"
+        )
+        .value="";
+
 
     alert(
         "Reclamação enviada ao proprietário."
@@ -2240,41 +2939,63 @@ function enviarReclamacao(){
 
 function abrirAdmin(){
 
-    const config=
-        localStorage.getItem(
-            CHAVES.admin
+    let config=
+        obter(
+            CHAVES.admin,
+            null
         );
+
+
+    /*
+       PRIMEIRO ACESSO
+    */
 
     if(!config){
 
-        const codigo=
+        const codigoNovo=
             prompt(
-                "PRIMEIRO ACESSO DO PROPRIETÁRIO\n\n"+
-                "Crie um código secreto com pelo menos 6 caracteres:"
+                "🔐 PRIMEIRO ACESSO DO PROPRIETÁRIO\n\n"+
+                "Crie o seu código secreto.\n"+
+                "Use pelo menos 6 caracteres:"
             );
 
-        if(!codigo || codigo.length<6){
+
+        if(
+            !codigoNovo ||
+            codigoNovo.length<6
+        ){
 
             alert(
-                "Código inválido. Use pelo menos 6 caracteres."
+                "Código inválido.\n\n"+
+                "O código deve ter pelo menos 6 caracteres."
             );
 
             return;
 
         }
 
-        localStorage.setItem(
+
+        config={
+            codigo:codigoNovo
+        };
+
+
+        guardar(
             CHAVES.admin,
-            JSON.stringify({
-                codigo:codigo
-            })
+            config
         );
 
+
         alert(
-            "Código do proprietário criado com sucesso."
+            "Código do proprietário criado com sucesso!"
         );
 
     }
+
+
+    /*
+       PEDIR CÓDIGO
+    */
 
     const codigo=
         prompt(
@@ -2282,37 +3003,87 @@ function abrirAdmin(){
             "Digite o seu código secreto:"
         );
 
-    const atual=
+
+    /*
+       LER NOVAMENTE
+    */
+
+    config=
         obter(
             CHAVES.admin,
-            {}
+            null
         );
 
-    if(!codigo || codigo!==atual.codigo){
+
+    if(
+        !config ||
+        !config.codigo
+    ){
 
         alert(
-            "Código incorreto."
+            "Configuração do proprietário não encontrada."
         );
 
         return;
 
     }
 
-    localStorage.setItem(
+
+    /*
+       VALIDAR
+    */
+
+    if(
+        codigo===null
+    ){
+
+        return;
+
+    }
+
+
+    if(
+        codigo.trim()!==config.codigo
+    ){
+
+        alert(
+            "❌ Código incorreto."
+        );
+
+        return;
+
+    }
+
+
+    /*
+       CRIAR SESSÃO DO PROPRIETÁRIO
+    */
+
+    guardar(
         CHAVES.sessaoAdmin,
-        JSON.stringify({
+        {
 
             ativo:true,
 
             data:Date.now()
 
-        })
+        }
     );
+
+
+    /*
+       ABRIR PAINEL
+    */
 
     abrirPainelAdmin();
 
 }
 
+
+/* =========================================================
+   ABRIR PAINEL DO PROPRIETÁRIO
+   CORREÇÃO PRINCIPAL
+========================================================= */
 
 function abrirPainelAdmin(){
 
@@ -2321,6 +3092,7 @@ function abrirPainelAdmin(){
             CHAVES.sessaoAdmin,
             null
         );
+
 
     if(
         !sessao ||
@@ -2335,62 +3107,158 @@ function abrirPainelAdmin(){
 
     }
 
+
+    /*
+       CORREÇÃO:
+       MOSTRAR A APLICAÇÃO
+    */
+
+    document
+        .getElementById("auth")
+        .style
+        .display="none";
+
+
+    document
+        .getElementById("app")
+        .style
+        .display="block";
+
+
+    /*
+       FECHAR MENU MOBILE
+    */
+
+    const sidebar=
+        document
+        .getElementById("sidebar");
+
+
+    if(sidebar){
+
+        sidebar
+            .classList
+            .remove("open");
+
+    }
+
+
+    /*
+       ABRIR DIRETAMENTE
+       O PAINEL ADMIN
+    */
+
     abrirPagina("admin");
+
+
+    /*
+       CARREGAR DADOS
+    */
 
     atualizarAdmin();
 
 }
 
 
+/* =========================================================
+   ATUALIZAR PAINEL
+========================================================= */
+
 function atualizarAdmin(){
 
     const usuarios=
-        obter(CHAVES.usuarios,[]);
+        obter(
+            CHAVES.usuarios,
+            []
+        );
+
 
     const iniciativas=
-        obter(CHAVES.iniciativas,[]);
+        obter(
+            CHAVES.iniciativas,
+            []
+        );
+
 
     const reclamacoes=
-        obter(CHAVES.reclamacoes,[]);
+        obter(
+            CHAVES.reclamacoes,
+            []
+        );
+
 
     const denuncias=
-        obter(CHAVES.denuncias,[]);
-
-    document.getElementById(
-        "adminUsuarios"
-    ).textContent=usuarios.length;
-
-    document.getElementById(
-        "adminIniciativas"
-    ).textContent=iniciativas.length;
-
-    document.getElementById(
-        "adminReclamacoes"
-    ).textContent=reclamacoes.length;
-
-    document.getElementById(
-        "adminDenuncias"
-    ).textContent=denuncias.length;
+        obter(
+            CHAVES.denuncias,
+            []
+        );
 
 
-    document.getElementById(
-        "adminTabelaUsuarios"
-    ).innerHTML=
-        usuarios.map(
-            u=>`
+    document
+        .getElementById(
+            "adminUsuarios"
+        )
+        .textContent=
+        usuarios.length;
 
+
+    document
+        .getElementById(
+            "adminIniciativas"
+        )
+        .textContent=
+        iniciativas.length;
+
+
+    document
+        .getElementById(
+            "adminReclamacoes"
+        )
+        .textContent=
+        reclamacoes.length;
+
+
+    document
+        .getElementById(
+            "adminDenuncias"
+        )
+        .textContent=
+        denuncias.length;
+
+
+    /*
+       TABELA UTILIZADORES
+    */
+
+    document
+        .getElementById(
+            "adminTabelaUsuarios"
+        )
+        .innerHTML=
+
+        usuarios
+        .map(
+            u=>
+
+            `
             <tr>
 
-                <td>${escapar(u.nome)}</td>
-
-                <td>${escapar(u.email)}</td>
+                <td>
+                    ${escapar(u.nome)}
+                </td>
 
                 <td>
+                    ${escapar(u.email)}
+                </td>
+
+                <td>
+
                     ${
                         u.ativo===false
                         ? "Bloqueado"
                         : "Ativo"
                     }
+
                 </td>
 
                 <td>
@@ -2407,6 +3275,7 @@ function atualizarAdmin(){
 
                     </button>
 
+
                     <button
                         class="small-btn danger"
                         onclick="removerUsuario(${u.id})">
@@ -2418,24 +3287,39 @@ function atualizarAdmin(){
                 </td>
 
             </tr>
+            `
+        )
+        .join("");
 
-        `
-        ).join("");
 
+    /*
+       TABELA INICIATIVAS
+    */
 
-    document.getElementById(
-        "adminTabelaIniciativas"
-    ).innerHTML=
-        iniciativas.map(
-            i=>`
+    document
+        .getElementById(
+            "adminTabelaIniciativas"
+        )
+        .innerHTML=
 
+        iniciativas
+        .map(
+            i=>
+
+            `
             <tr>
 
-                <td>${escapar(i.titulo)}</td>
+                <td>
+                    ${escapar(i.titulo)}
+                </td>
 
-                <td>${escapar(i.autor)}</td>
+                <td>
+                    ${escapar(i.autor)}
+                </td>
 
-                <td>${escapar(i.estado)}</td>
+                <td>
+                    ${escapar(i.estado)}
+                </td>
 
                 <td>
 
@@ -2451,6 +3335,7 @@ function atualizarAdmin(){
 
                     </button>
 
+
                     <button
                         class="small-btn danger"
                         onclick="removerIniciativa(${i.id})">
@@ -2462,19 +3347,29 @@ function atualizarAdmin(){
                 </td>
 
             </tr>
+            `
+        )
+        .join("");
 
-        `
-        ).join("");
 
+    /*
+       RECLAMAÇÕES
+    */
 
-    document.getElementById(
-        "adminReclamacoesLista"
-    ).innerHTML=
-        reclamacoes.map(
-            r=>`
+    document
+        .getElementById(
+            "adminReclamacoesLista"
+        )
+        .innerHTML=
 
-            <div class="card"
-                 style="margin-bottom:10px">
+        reclamacoes
+        .map(
+            r=>
+
+            `
+            <div
+                class="card"
+                style="margin-bottom:10px">
 
                 <strong>
                     ${escapar(r.assunto)}
@@ -2485,8 +3380,11 @@ function atualizarAdmin(){
                 </p>
 
                 <small>
+
                     ${escapar(r.usuario)}
-                    — ${escapar(r.email)}
+                    —
+                    ${escapar(r.email)}
+
                 </small>
 
                 <br><br>
@@ -2500,40 +3398,62 @@ function atualizarAdmin(){
                 </button>
 
             </div>
+            `
+        )
+        .join("")
+
+        ||
 
         `
-        ).join("") ||
-        `<div class="card">
+        <div class="card">
             Não existem reclamações.
-        </div>`;
+        </div>
+        `;
 
 }
 
 
+/* =========================================================
+   BLOQUEAR / DESBLOQUEAR UTILIZADOR
+========================================================= */
+
 function alternarUsuario(id){
 
     const usuarios=
-        obter(CHAVES.usuarios,[]);
+        obter(
+            CHAVES.usuarios,
+            []
+        );
+
 
     const usuario=
         usuarios.find(
             u=>u.id===id
         );
 
-    if(!usuario) return;
+
+    if(!usuario)
+        return;
+
 
     usuario.ativo=
         usuario.ativo===false;
+
 
     guardar(
         CHAVES.usuarios,
         usuarios
     );
 
+
     atualizarAdmin();
 
 }
 
+
+/* =========================================================
+   REMOVER UTILIZADOR
+========================================================= */
 
 function removerUsuario(id){
 
@@ -2541,52 +3461,77 @@ function removerUsuario(id){
         !confirm(
             "Remover este utilizador?"
         )
-    ) return;
+    )
+        return;
+
 
     let usuarios=
-        obter(CHAVES.usuarios,[]);
+        obter(
+            CHAVES.usuarios,
+            []
+        );
+
 
     usuarios=
         usuarios.filter(
             u=>u.id!==id
         );
 
+
     guardar(
         CHAVES.usuarios,
         usuarios
     );
+
 
     atualizarAdmin();
 
 }
 
 
+/* =========================================================
+   SUSPENDER INICIATIVA
+========================================================= */
+
 function suspenderIniciativa(id){
 
     const iniciativas=
-        obter(CHAVES.iniciativas,[]);
+        obter(
+            CHAVES.iniciativas,
+            []
+        );
+
 
     const iniciativa=
         iniciativas.find(
             i=>i.id===id
         );
 
-    if(!iniciativa) return;
+
+    if(!iniciativa)
+        return;
+
 
     iniciativa.estado=
         iniciativa.estado==="Suspensa"
         ? "Ativa"
         : "Suspensa";
 
+
     guardar(
         CHAVES.iniciativas,
         iniciativas
     );
 
+
     atualizarAdmin();
 
 }
 
+
+/* =========================================================
+   REMOVER INICIATIVA
+========================================================= */
 
 function removerIniciativa(id){
 
@@ -2594,25 +3539,37 @@ function removerIniciativa(id){
         !confirm(
             "Remover esta iniciativa?"
         )
-    ) return;
+    )
+        return;
+
 
     let iniciativas=
-        obter(CHAVES.iniciativas,[]);
+        obter(
+            CHAVES.iniciativas,
+            []
+        );
+
 
     iniciativas=
         iniciativas.filter(
             i=>i.id!==id
         );
 
+
     guardar(
         CHAVES.iniciativas,
         iniciativas
     );
 
+
     atualizarAdmin();
 
 }
 
+
+/* =========================================================
+   RESPONDER RECLAMAÇÃO
+========================================================= */
 
 function responderReclamacao(id){
 
@@ -2621,65 +3578,104 @@ function responderReclamacao(id){
             "Digite a resposta ao utilizador:"
         );
 
-    if(!texto) return;
+
+    if(!texto)
+        return;
+
 
     const reclamacoes=
-        obter(CHAVES.reclamacoes,[]);
+        obter(
+            CHAVES.reclamacoes,
+            []
+        );
+
 
     const reclamacao=
         reclamacoes.find(
             r=>r.id===id
         );
 
-    if(!reclamacao) return;
 
-    reclamacao.estado="Respondida";
+    if(!reclamacao)
+        return;
+
+
+    reclamacao.estado=
+        "Respondida";
+
 
     const mensagens=
-        obter(CHAVES.mensagens,[]);
+        obter(
+            CHAVES.mensagens,
+            []
+        );
+
 
     mensagens.unshift({
 
         id:Date.now(),
 
-        usuarioId:reclamacao.usuarioId,
+        usuarioId:
+            reclamacao.usuarioId,
 
         assunto:
-        "Resposta à sua reclamação",
+            "Resposta à sua reclamação",
 
         texto:texto,
 
-        data:new Date().toLocaleString("pt-PT")
+        data:
+            new Date()
+            .toLocaleString("pt-PT")
 
     });
+
 
     guardar(
         CHAVES.reclamacoes,
         reclamacoes
     );
 
+
     guardar(
         CHAVES.mensagens,
         mensagens
     );
+
 
     atualizarAdmin();
 
 }
 
 
+/* =========================================================
+   ALTERAR CÓDIGO
+========================================================= */
+
 function alterarCodigoAdmin(){
+
+    const config=
+        obter(
+            CHAVES.admin,
+            null
+        );
+
+
+    if(!config){
+
+        alert(
+            "Configuração do proprietário não encontrada."
+        );
+
+        return;
+
+    }
+
 
     const atual=
         prompt(
             "Digite o código atual:"
         );
 
-    const config=
-        obter(
-            CHAVES.admin,
-            {}
-        );
 
     if(atual!==config.codigo){
 
@@ -2691,12 +3687,17 @@ function alterarCodigoAdmin(){
 
     }
 
+
     const novo=
         prompt(
             "Digite o novo código:"
         );
 
-    if(!novo || novo.length<6){
+
+    if(
+        !novo ||
+        novo.length<6
+    ){
 
         alert(
             "O novo código deve ter pelo menos 6 caracteres."
@@ -2706,12 +3707,14 @@ function alterarCodigoAdmin(){
 
     }
 
+
     guardar(
         CHAVES.admin,
         {
             codigo:novo
         }
     );
+
 
     alert(
         "Código alterado com sucesso."
@@ -2720,13 +3723,19 @@ function alterarCodigoAdmin(){
 }
 
 
+/* =========================================================
+   SAIR DO PAINEL
+========================================================= */
+
 function sairAdmin(){
 
     localStorage.removeItem(
         CHAVES.sessaoAdmin
     );
 
+
     abrirPagina("inicio");
+
 
     alert(
         "Sessão do proprietário encerrada."
@@ -2735,48 +3744,99 @@ function sairAdmin(){
 }
 
 
+/* =========================================================
+   BACKUP
+========================================================= */
+
 function exportarDados(){
 
     const dados={
 
-        usuarios:obter(CHAVES.usuarios,[]),
+        usuarios:
+            obter(
+                CHAVES.usuarios,
+                []
+            ),
 
-        iniciativas:obter(CHAVES.iniciativas,[]),
+        iniciativas:
+            obter(
+                CHAVES.iniciativas,
+                []
+            ),
 
-        reclamacoes:obter(CHAVES.reclamacoes,[]),
+        reclamacoes:
+            obter(
+                CHAVES.reclamacoes,
+                []
+            ),
 
-        denuncias:obter(CHAVES.denuncias,[]),
+        denuncias:
+            obter(
+                CHAVES.denuncias,
+                []
+            ),
 
-        notificacoes:obter(CHAVES.notificacoes,[]),
+        notificacoes:
+            obter(
+                CHAVES.notificacoes,
+                []
+            ),
 
-        mensagens:obter(CHAVES.mensagens,[]),
+        mensagens:
+            obter(
+                CHAVES.mensagens,
+                []
+            ),
 
-        guardados:obter(CHAVES.guardados,[]),
+        guardados:
+            obter(
+                CHAVES.guardados,
+                []
+            ),
 
-        historico:obter(CHAVES.historico,[])
+        historico:
+            obter(
+                CHAVES.historico,
+                []
+            )
 
     };
 
+
     const blob=
         new Blob(
-            [JSON.stringify(dados,null,2)],
+            [
+                JSON.stringify(
+                    dados,
+                    null,
+                    2
+                )
+            ],
             {
-                type:"application/json"
+                type:
+                    "application/json"
             }
         );
 
+
     const url=
-        URL.createObjectURL(blob);
+        URL.createObjectURL(
+            blob
+        );
+
 
     const a=
         document.createElement("a");
+
 
     a.href=url;
 
     a.download=
         "backup-acao.json";
 
+
     a.click();
+
 
     URL.revokeObjectURL(url);
 
@@ -2789,72 +3849,128 @@ function exportarDados(){
 
 function atualizarInterface(){
 
-    const usuario=usuarioAtual();
+    const usuario=
+        usuarioAtual();
 
-    if(!usuario) return;
 
-    document.getElementById(
-        "topUsuario"
-    ).textContent=
+    if(!usuario)
+        return;
+
+
+    document
+        .getElementById(
+            "topUsuario"
+        )
+        .textContent=
         usuario.nome;
+
 
     mostrarPerfil();
 
     mostrarInicio();
 
+
     const iniciativas=
-        obter(CHAVES.iniciativas,[]);
+        obter(
+            CHAVES.iniciativas,
+            []
+        );
+
 
     const guardados=
-        obter(CHAVES.guardados,[])
+        obter(
+            CHAVES.guardados,
+            []
+        )
         .filter(
-            g=>g.usuarioId===usuario.id
+            g=>
+            g.usuarioId===usuario.id
         );
+
 
     const participacoes=
         iniciativas.filter(
             i=>
             i.participantes &&
-            i.participantes.includes(usuario.id)
+            i.participantes
+            .includes(usuario.id)
         );
+
 
     const notificacoes=
-        obter(CHAVES.notificacoes,[])
+        obter(
+            CHAVES.notificacoes,
+            []
+        )
         .filter(
-            n=>n.usuarioId===usuario.id
+            n=>
+            n.usuarioId===usuario.id
         );
 
-    document.getElementById(
-        "totalIniciativas"
-    ).textContent=iniciativas.length;
 
-    document.getElementById(
-        "totalParticipacoes"
-    ).textContent=participacoes.length;
+    document
+        .getElementById(
+            "totalIniciativas"
+        )
+        .textContent=
+        iniciativas.length;
 
-    document.getElementById(
-        "totalGuardados"
-    ).textContent=guardados.length;
 
-    document.getElementById(
-        "totalNotificacoes"
-    ).textContent=notificacoes.length;
+    document
+        .getElementById(
+            "totalParticipacoes"
+        )
+        .textContent=
+        participacoes.length;
+
+
+    document
+        .getElementById(
+            "totalGuardados"
+        )
+        .textContent=
+        guardados.length;
+
+
+    document
+        .getElementById(
+            "totalNotificacoes"
+        )
+        .textContent=
+        notificacoes.length;
 
 }
 
 
 /* =========================================================
-   SEGURANÇA DO TEXTO
+   SEGURANÇA DE TEXTO
 ========================================================= */
 
 function escapar(texto){
 
-    return String(texto ?? "")
-        .replaceAll("&","&amp;")
-        .replaceAll("<","&lt;")
-        .replaceAll(">","&gt;")
-        .replaceAll('"',"&quot;")
-        .replaceAll("'","&#039;");
+    return String(
+        texto ?? ""
+    )
+    .replaceAll(
+        "&",
+        "&amp;"
+    )
+    .replaceAll(
+        "<",
+        "&lt;"
+    )
+    .replaceAll(
+        ">",
+        "&gt;"
+    )
+    .replaceAll(
+        '"',
+        "&quot;"
+    )
+    .replaceAll(
+        "'",
+        "&#039;"
+    );
 
 }
 
@@ -2869,6 +3985,7 @@ window.addEventListener(
 
         const usuario=
             usuarioAtual();
+
 
         if(usuario){
 
