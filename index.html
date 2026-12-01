@@ -1,0 +1,2512 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AÇÃO — Da intenção à realização</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+    font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:#eef5f1;
+    color:#17352a;
+}
+
+/* =========================
+   FUNDOS VISUAIS
+========================= */
+
+.fundo-acao{
+    background-image:
+    linear-gradient(rgba(5,55,40,.72),rgba(4,72,51,.82)),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='700' viewBox='0 0 1200 700'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%230b7050'/%3E%3Cstop offset='1' stop-color='%230d3028'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1200' height='700' fill='url(%23g)'/%3E%3Ccircle cx='980' cy='120' r='190' fill='%23ffffff' opacity='.08'/%3E%3Ccircle cx='180' cy='560' r='250' fill='%23ffffff' opacity='.06'/%3E%3Cpath d='M0 500 C250 390 350 620 600 480 S950 300 1200 470 V700 H0Z' fill='%23051f19' opacity='.35'/%3E%3Cpath d='M0 590 C260 460 390 650 650 540 S1000 420 1200 530 V700 H0Z' fill='%23031b15' opacity='.4'/%3E%3C/svg%3E");
+    background-size:cover;
+    background-position:center;
+}
+
+.fundo-conta{
+    background-image:
+    linear-gradient(rgba(4,62,46,.70),rgba(5,31,25,.82)),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1000' height='700'%3E%3Cdefs%3E%3ClinearGradient id='a' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%230c805a'/%3E%3Cstop offset='1' stop-color='%23032921'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1000' height='700' fill='url(%23a)'/%3E%3Ccircle cx='180' cy='180' r='130' fill='%23fff' opacity='.07'/%3E%3Ccircle cx='820' cy='500' r='220' fill='%23fff' opacity='.06'/%3E%3Cpath d='M0 470 Q230 330 430 480 T1000 430 V700 H0Z' fill='%23001610' opacity='.4'/%3E%3C/svg%3E");
+    background-size:cover;
+    background-position:center;
+}
+
+/* =========================
+   TELA DE AUTENTICAÇÃO
+========================= */
+
+.auth-screen{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:25px;
+}
+
+.auth-box{
+    width:min(1000px,100%);
+    min-height:610px;
+    display:grid;
+    grid-template-columns:1.05fr .95fr;
+    border-radius:25px;
+    overflow:hidden;
+    box-shadow:0 25px 70px rgba(0,0,0,.25);
+    background:white;
+}
+
+.auth-image{
+    color:white;
+    padding:55px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    position:relative;
+}
+
+.auth-image::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:radial-gradient(circle at 75% 20%,rgba(255,255,255,.18),transparent 35%);
+}
+
+.auth-image>*{
+    position:relative;
+    z-index:2;
+}
+
+.logo-grande{
+    width:75px;
+    height:75px;
+    border-radius:22px;
+    background:white;
+    color:#08764f;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:32px;
+    font-weight:bold;
+    margin-bottom:25px;
+    box-shadow:0 10px 30px rgba(0,0,0,.15);
+}
+
+.auth-image h1{
+    font-size:48px;
+    margin-bottom:12px;
+}
+
+.auth-image p{
+    font-size:20px;
+    line-height:1.6;
+    max-width:480px;
+}
+
+.auth-pontos{
+    margin-top:35px;
+    display:grid;
+    gap:13px;
+}
+
+.auth-pontos div{
+    background:rgba(255,255,255,.12);
+    padding:12px 15px;
+    border-radius:12px;
+    backdrop-filter:blur(5px);
+}
+
+.auth-form{
+    padding:50px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+}
+
+.auth-form h2{
+    font-size:30px;
+    margin-bottom:8px;
+}
+
+.subtitulo{
+    color:#708078;
+    margin-bottom:25px;
+}
+
+.campo{
+    margin-bottom:15px;
+}
+
+.campo label{
+    display:block;
+    margin-bottom:7px;
+    font-weight:bold;
+    font-size:14px;
+}
+
+.campo input,
+.campo textarea,
+.campo select{
+    width:100%;
+    border:1px solid #d7e2dd;
+    border-radius:11px;
+    padding:13px 14px;
+    outline:none;
+    background:#fbfdfc;
+    font-size:15px;
+}
+
+.campo input:focus,
+.campo textarea:focus,
+.campo select:focus{
+    border-color:#0b8059;
+    box-shadow:0 0 0 3px rgba(11,128,89,.10);
+}
+
+.btn{
+    border:0;
+    border-radius:11px;
+    padding:13px 18px;
+    cursor:pointer;
+    font-weight:bold;
+    transition:.2s;
+}
+
+.btn:hover{
+    transform:translateY(-1px);
+}
+
+.btn-principal{
+    background:#087b55;
+    color:white;
+}
+
+.btn-principal:hover{
+    background:#056b49;
+}
+
+.btn-secundario{
+    background:#e9f3ef;
+    color:#08724f;
+}
+
+.btn-perigo{
+    background:#c0392b;
+    color:white;
+}
+
+.btn-link{
+    border:0;
+    background:none;
+    color:#087b55;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.auth-actions{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-top:8px;
+}
+
+.mensagem{
+    padding:11px 13px;
+    border-radius:10px;
+    margin-bottom:15px;
+    display:none;
+}
+
+.mensagem.erro{
+    display:block;
+    background:#fdeaea;
+    color:#a92828;
+}
+
+.mensagem.sucesso{
+    display:block;
+    background:#e6f7ee;
+    color:#087047;
+}
+
+/* =========================
+   APP
+========================= */
+
+#app{
+    display:none;
+    min-height:100vh;
+}
+
+.sidebar{
+    position:fixed;
+    left:0;
+    top:0;
+    bottom:0;
+    width:245px;
+    background:#073d2d;
+    color:white;
+    padding:25px 15px;
+    z-index:1000;
+    overflow:auto;
+}
+
+.sidebar-logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:10px;
+    margin-bottom:25px;
+}
+
+.sidebar-logo strong{
+    font-size:23px;
+}
+
+.logo-mini{
+    width:42px;
+    height:42px;
+    background:white;
+    color:#087b55;
+    border-radius:12px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:bold;
+}
+
+.menu{
+    display:grid;
+    gap:7px;
+}
+
+.menu button{
+    width:100%;
+    border:0;
+    background:transparent;
+    color:#d8ebe4;
+    padding:13px;
+    text-align:left;
+    border-radius:10px;
+    cursor:pointer;
+    font-size:15px;
+}
+
+.menu button:hover,
+.menu button.ativo{
+    background:#0a6247;
+    color:white;
+}
+
+.conteudo{
+    margin-left:245px;
+    min-height:100vh;
+}
+
+.topbar{
+    height:70px;
+    background:white;
+    border-bottom:1px solid #e0e8e4;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 30px;
+    position:sticky;
+    top:0;
+    z-index:900;
+}
+
+.topbar h2{
+    font-size:20px;
+}
+
+.usuario-top{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.avatar{
+    width:38px;
+    height:38px;
+    border-radius:50%;
+    background:#087b55;
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:bold;
+}
+
+.pagina{
+    padding:30px;
+    max-width:1300px;
+    margin:auto;
+}
+
+.hero{
+    min-height:310px;
+    border-radius:24px;
+    color:white;
+    padding:45px;
+    display:flex;
+    align-items:center;
+    position:relative;
+    overflow:hidden;
+    margin-bottom:25px;
+}
+
+.hero::before{
+    content:"";
+    position:absolute;
+    width:350px;
+    height:350px;
+    right:-100px;
+    top:-120px;
+    border-radius:50%;
+    background:rgba(255,255,255,.08);
+}
+
+.hero-content{
+    max-width:680px;
+    position:relative;
+    z-index:2;
+}
+
+.hero h1{
+    font-size:42px;
+    margin-bottom:12px;
+}
+
+.hero p{
+    font-size:18px;
+    line-height:1.6;
+    margin-bottom:22px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+}
+
+.card{
+    background:white;
+    border:1px solid #e0e9e5;
+    border-radius:17px;
+    padding:20px;
+    box-shadow:0 5px 18px rgba(15,55,42,.05);
+}
+
+.card h3{
+    margin-bottom:8px;
+}
+
+.card p{
+    color:#687870;
+    line-height:1.5;
+}
+
+.card-num{
+    font-size:32px;
+    font-weight:bold;
+    color:#087b55;
+    margin-bottom:5px;
+}
+
+.secao-titulo{
+    margin:25px 0 15px;
+}
+
+.lista{
+    display:grid;
+    gap:15px;
+}
+
+.iniciativa{
+    background:white;
+    border-radius:16px;
+    padding:20px;
+    border:1px solid #dfe8e4;
+}
+
+.iniciativa-top{
+    display:flex;
+    justify-content:space-between;
+    gap:15px;
+}
+
+.tag{
+    display:inline-block;
+    background:#e4f4ed;
+    color:#08734f;
+    padding:5px 9px;
+    border-radius:20px;
+    font-size:12px;
+    font-weight:bold;
+}
+
+.acoes{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-top:15px;
+}
+
+/* =========================
+   MODAL
+========================= */
+
+.modal{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.55);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    z-index:3000;
+}
+
+.modal.aberto{
+    display:flex;
+}
+
+.modal-caixa{
+    background:white;
+    width:min(650px,100%);
+    max-height:90vh;
+    overflow:auto;
+    border-radius:20px;
+    padding:28px;
+}
+
+.modal-cabecalho{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:20px;
+}
+
+.fechar{
+    width:36px;
+    height:36px;
+    border:0;
+    border-radius:50%;
+    background:#edf2ef;
+    cursor:pointer;
+    font-size:20px;
+}
+
+/* =========================
+   ADMIN
+========================= */
+
+.admin-banner{
+    background:linear-gradient(135deg,#172c25,#0b5d43);
+    color:white;
+    border-radius:20px;
+    padding:25px;
+    margin-bottom:20px;
+}
+
+.admin-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+}
+
+.admin-item{
+    background:white;
+    border-radius:15px;
+    padding:20px;
+    border:1px solid #dce7e2;
+}
+
+.admin-item strong{
+    font-size:27px;
+    display:block;
+    color:#087b55;
+}
+
+/* =========================
+   MENU MOBILE
+========================= */
+
+.menu-mobile{
+    display:none;
+    border:0;
+    background:#087b55;
+    color:white;
+    width:42px;
+    height:42px;
+    border-radius:10px;
+    font-size:21px;
+    cursor:pointer;
+}
+
+.overlay-mobile{
+    display:none;
+}
+
+.barra-mobile{
+    display:none;
+}
+
+/* =========================
+   RESPONSIVO
+========================= */
+
+@media(max-width:900px){
+
+    .auth-box{
+        grid-template-columns:1fr;
+        max-width:600px;
+    }
+
+    .auth-image{
+        min-height:330px;
+        padding:35px;
+    }
+
+    .auth-image h1{
+        font-size:38px;
+    }
+
+    .grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .admin-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+@media(max-width:760px){
+
+    body{
+        padding-bottom:70px;
+    }
+
+    .auth-screen{
+        padding:12px;
+    }
+
+    .auth-box{
+        min-height:auto;
+        border-radius:18px;
+    }
+
+    .auth-image{
+        min-height:270px;
+        padding:28px;
+    }
+
+    .auth-image h1{
+        font-size:34px;
+    }
+
+    .auth-image p{
+        font-size:16px;
+    }
+
+    .auth-pontos{
+        display:none;
+    }
+
+    .auth-form{
+        padding:28px 22px;
+    }
+
+    .sidebar{
+        transform:translateX(-100%);
+        transition:.25s;
+    }
+
+    .sidebar.mobile-aberta{
+        transform:translateX(0);
+    }
+
+    .overlay-mobile{
+        position:fixed;
+        inset:0;
+        background:rgba(0,0,0,.45);
+        z-index:950;
+    }
+
+    .overlay-mobile.aberto{
+        display:block;
+    }
+
+    .conteudo{
+        margin-left:0;
+    }
+
+    .topbar{
+        height:62px;
+        padding:0 15px;
+    }
+
+    .menu-mobile{
+        display:block;
+    }
+
+    .pagina{
+        padding:18px 14px;
+    }
+
+    .hero{
+        min-height:330px;
+        padding:28px 22px;
+        border-radius:19px;
+    }
+
+    .hero h1{
+        font-size:31px;
+    }
+
+    .hero p{
+        font-size:16px;
+    }
+
+    .grid{
+        grid-template-columns:1fr;
+    }
+
+    .admin-grid{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .barra-mobile{
+        position:fixed;
+        display:grid;
+        grid-template-columns:repeat(5,1fr);
+        bottom:0;
+        left:0;
+        right:0;
+        height:70px;
+        background:white;
+        border-top:1px solid #dbe5e0;
+        z-index:2000;
+    }
+
+    .barra-mobile button{
+        border:0;
+        background:white;
+        color:#718078;
+        font-size:11px;
+        cursor:pointer;
+    }
+
+    .barra-mobile button span{
+        display:block;
+        font-size:21px;
+        margin-bottom:3px;
+    }
+
+    .barra-mobile button.ativo{
+        color:#087b55;
+        font-weight:bold;
+    }
+}
+
+@media(max-width:430px){
+
+    .auth-image{
+        min-height:240px;
+        padding:23px;
+    }
+
+    .auth-image h1{
+        font-size:29px;
+    }
+
+    .logo-grande{
+        width:60px;
+        height:60px;
+        font-size:26px;
+    }
+
+    .hero{
+        min-height:350px;
+    }
+
+    .hero h1{
+        font-size:28px;
+    }
+
+    .admin-grid{
+        grid-template-columns:1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- =====================================================
+     TELA DE LOGIN / CRIAR CONTA
+===================================================== -->
+
+<div id="authScreen" class="auth-screen">
+
+    <div class="auth-box">
+
+        <div class="auth-image fundo-acao">
+
+            <div class="logo-grande">A</div>
+
+            <h1>AÇÃO</h1>
+
+            <p>
+                Da intenção à realização.
+                Uma plataforma para transformar ideias,
+                necessidades e iniciativas em ações concretas.
+            </p>
+
+            <div class="auth-pontos">
+                <div>💡 Criar iniciativas</div>
+                <div>🤝 Encontrar pessoas</div>
+                <div>🚀 Transformar ideias em ação</div>
+            </div>
+
+        </div>
+
+        <div class="auth-form">
+
+            <h2 id="authTitulo">Entrar</h2>
+
+            <p class="subtitulo" id="authSubtitulo">
+                Entre na sua conta da AÇÃO.
+            </p>
+
+            <div id="authMensagem" class="mensagem"></div>
+
+            <div id="loginForm">
+
+                <div class="campo">
+                    <label>Email</label>
+                    <input id="loginEmail" type="email"
+                           placeholder="seuemail@gmail.com">
+                </div>
+
+                <div class="campo">
+                    <label>Senha</label>
+                    <input id="loginSenha" type="password"
+                           placeholder="Sua senha">
+                </div>
+
+                <button class="btn btn-principal"
+                        style="width:100%;"
+                        onclick="entrar()">
+                    Entrar
+                </button>
+
+                <div style="text-align:center;margin-top:18px;">
+                    <button class="btn-link" onclick="mostrarRecuperacao()">
+                        Esqueci a minha senha
+                    </button>
+                </div>
+
+                <div style="text-align:center;margin-top:10px;">
+                    Ainda não tem conta?
+                    <button class="btn-link" onclick="mostrarRegistro()">
+                        Criar conta
+                    </button>
+                </div>
+
+            </div>
+
+            <div id="registroForm" style="display:none;">
+
+                <div class="campo">
+                    <label>Nome completo</label>
+                    <input id="regNome" type="text"
+                           placeholder="Seu nome">
+                </div>
+
+                <div class="campo">
+                    <label>Email</label>
+                    <input id="regEmail" type="email"
+                           placeholder="seuemail@gmail.com">
+                </div>
+
+                <div class="campo">
+                    <label>Senha</label>
+                    <input id="regSenha" type="password"
+                           placeholder="Crie uma senha">
+                </div>
+
+                <div class="campo">
+                    <label>Confirmar senha</label>
+                    <input id="regSenha2" type="password"
+                           placeholder="Repita a senha">
+                </div>
+
+                <button class="btn btn-principal"
+                        style="width:100%;"
+                        onclick="criarConta()">
+                    Criar minha conta
+                </button>
+
+                <div style="text-align:center;margin-top:18px;">
+                    Já tenho conta.
+                    <button class="btn-link" onclick="mostrarLogin()">
+                        Entrar
+                    </button>
+                </div>
+
+            </div>
+
+            <div id="recuperacaoForm" style="display:none;">
+
+                <div class="campo">
+                    <label>Email da conta</label>
+                    <input id="recEmail" type="email"
+                           placeholder="Digite o email usado no cadastro">
+                </div>
+
+                <button class="btn btn-principal"
+                        style="width:100%;"
+                        onclick="recuperarSenha()">
+                    Recuperar senha
+                </button>
+
+                <div style="text-align:center;margin-top:18px;">
+                    <button class="btn-link" onclick="mostrarLogin()">
+                        Voltar para entrar
+                    </button>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+<!-- =====================================================
+     APLICAÇÃO
+===================================================== -->
+
+<div id="app">
+
+    <aside id="sidebar" class="sidebar">
+
+        <div class="sidebar-logo">
+            <div class="logo-mini">A</div>
+            <strong>AÇÃO</strong>
+        </div>
+
+        <div class="menu">
+
+            <button onclick="irPara('inicio')" class="ativo">
+                🏠 Início
+            </button>
+
+            <button onclick="irPara('descobrir')">
+                🔎 Descobrir
+            </button>
+
+            <button onclick="irPara('criar')">
+                ➕ Criar iniciativa
+            </button>
+
+            <button onclick="irPara('mensagens')">
+                💬 Mensagens
+            </button>
+
+            <button onclick="irPara('notificacoes')">
+                🔔 Notificações
+            </button>
+
+            <button onclick="irPara('guardados')">
+                ⭐ Guardados
+            </button>
+
+            <button onclick="irPara('perfil')">
+                👤 Meu perfil
+            </button>
+
+            <button onclick="abrirAdmin()">
+                🔐 Proprietário
+            </button>
+
+            <button onclick="sair()">
+                🚪 Sair
+            </button>
+
+        </div>
+
+    </aside>
+
+    <div id="overlayMobile"
+         class="overlay-mobile"
+         onclick="fecharMenuMobile()"></div>
+
+    <main class="conteudo">
+
+        <header class="topbar">
+
+            <div style="display:flex;align-items:center;gap:12px;">
+
+                <button class="menu-mobile"
+                        onclick="abrirMenuMobile()">
+                    ☰
+                </button>
+
+                <h2 id="tituloPagina">Início</h2>
+
+            </div>
+
+            <div class="usuario-top">
+                <span id="nomeTopo"></span>
+                <div class="avatar" id="avatarTopo">A</div>
+            </div>
+
+        </header>
+
+        <div class="pagina" id="paginaConteudo"></div>
+
+    </main>
+
+    <!-- NAVEGAÇÃO MOBILE -->
+
+    <nav class="barra-mobile">
+
+        <button onclick="irPara('inicio')" class="ativo">
+            <span>🏠</span>
+            Início
+        </button>
+
+        <button onclick="irPara('descobrir')">
+            <span>🔎</span>
+            Descobrir
+        </button>
+
+        <button onclick="irPara('criar')">
+            <span>➕</span>
+            Criar
+        </button>
+
+        <button onclick="irPara('mensagens')">
+            <span>💬</span>
+            Mensagens
+        </button>
+
+        <button onclick="irPara('perfil')">
+            <span>👤</span>
+            Perfil
+        </button>
+
+    </nav>
+
+</div>
+
+
+<!-- =====================================================
+     MODAL
+===================================================== -->
+
+<div id="modal" class="modal">
+
+    <div class="modal-caixa">
+
+        <div class="modal-cabecalho">
+            <h2 id="modalTitulo">AÇÃO</h2>
+
+            <button class="fechar"
+                    onclick="fecharModal()">
+                ×
+            </button>
+        </div>
+
+        <div id="modalConteudo"></div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* =====================================================
+   DADOS
+===================================================== */
+
+const CHAVES = {
+    usuarios:"ACAO_UTILIZADORES",
+    iniciativas:"ACAO_INICIATIVAS",
+    reclamacoes:"ACAO_RECLAMACOES",
+    denuncias:"ACAO_DENUNCIAS",
+    notificacoes:"ACAO_NOTIFICACOES",
+    mensagens:"ACAO_MENSAGENS",
+    guardados:"ACAO_GUARDADOS",
+    admin:"ACAO_ADMIN_CONFIG",
+    sessaoAdmin:"ACAO_SESSAO_ADMIN",
+    sessaoUsuario:"ACAO_SESSAO_USUARIO",
+    historico:"ACAO_HISTORICO_ADMIN"
+};
+
+function obter(chave, padrao=[]){
+    try{
+        return JSON.parse(localStorage.getItem(chave)) || padrao;
+    }catch(e){
+        return padrao;
+    }
+}
+
+function guardar(chave, valor){
+    localStorage.setItem(chave, JSON.stringify(valor));
+}
+
+function normalizarEmail(email){
+    return String(email || "").trim().toLowerCase();
+}
+
+function escapar(texto){
+    return String(texto || "")
+        .replace(/&/g,"&amp;")
+        .replace(/</g,"&lt;")
+        .replace(/>/g,"&gt;")
+        .replace(/"/g,"&quot;");
+}
+
+function idNovo(){
+    return Date.now().toString(36)+Math.random()
+        .toString(36).substring(2,8);
+}
+
+function usuarioAtual(){
+    const id = localStorage.getItem(CHAVES.sessaoUsuario);
+    if(!id) return null;
+
+    return obter(CHAVES.usuarios,[])
+        .find(u => u.id === id) || null;
+}
+
+
+/* =====================================================
+   AUTENTICAÇÃO
+===================================================== */
+
+function limparMensagem(){
+    const el = document.getElementById("authMensagem");
+    el.className="mensagem";
+    el.innerHTML="";
+}
+
+function mostrarMensagem(texto,tipo="erro"){
+    const el=document.getElementById("authMensagem");
+    el.className="mensagem "+tipo;
+    el.innerHTML=texto;
+}
+
+function esconderTodosAuth(){
+    document.getElementById("loginForm").style.display="none";
+    document.getElementById("registroForm").style.display="none";
+    document.getElementById("recuperacaoForm").style.display="none";
+    limparMensagem();
+}
+
+function mostrarLogin(){
+    esconderTodosAuth();
+
+    document.getElementById("loginForm").style.display="block";
+    document.getElementById("authTitulo").innerText="Entrar";
+    document.getElementById("authSubtitulo").innerText=
+        "Entre na sua conta da AÇÃO.";
+}
+
+function mostrarRegistro(){
+    esconderTodosAuth();
+
+    document.getElementById("registroForm").style.display="block";
+    document.getElementById("authTitulo").innerText="Criar conta";
+    document.getElementById("authSubtitulo").innerText=
+        "Crie a sua conta para participar da AÇÃO.";
+}
+
+function mostrarRecuperacao(){
+    esconderTodosAuth();
+
+    document.getElementById("recuperacaoForm").style.display="block";
+    document.getElementById("authTitulo").innerText="Recuperar senha";
+    document.getElementById("authSubtitulo").innerText=
+        "Digite o email usado na sua conta.";
+}
+
+function criarConta(){
+
+    const nome=document.getElementById("regNome").value.trim();
+    const email=normalizarEmail(
+        document.getElementById("regEmail").value
+    );
+    const senha=document.getElementById("regSenha").value;
+    const senha2=document.getElementById("regSenha2").value;
+
+    if(!nome || !email || !senha || !senha2){
+        mostrarMensagem("Preencha todos os campos.");
+        return;
+    }
+
+    if(!email.includes("@") || !email.includes(".")){
+        mostrarMensagem("Digite um email válido.");
+        return;
+    }
+
+    if(senha.length < 6){
+        mostrarMensagem("A senha deve ter pelo menos 6 caracteres.");
+        return;
+    }
+
+    if(senha!==senha2){
+        mostrarMensagem("As senhas não coincidem.");
+        return;
+    }
+
+    const usuarios=obter(CHAVES.usuarios,[]);
+
+    if(usuarios.some(u=>normalizarEmail(u.email)===email)){
+        mostrarMensagem("Este email já está registado.");
+        return;
+    }
+
+    const novo={
+        id:idNovo(),
+        nome:nome,
+        email:email,
+        senha:senha,
+        bio:"",
+        cidade:"",
+        data:new Date().toISOString(),
+        bloqueado:false
+    };
+
+    usuarios.push(novo);
+    guardar(CHAVES.usuarios,usuarios);
+
+    localStorage.setItem(
+        CHAVES.sessaoUsuario,
+        novo.id
+    );
+
+    abrirAplicacao();
+
+    mostrarAviso(
+        "Conta criada com sucesso. Bem-vindo à AÇÃO!",
+        "sucesso"
+    );
+}
+
+function entrar(){
+
+    const email=normalizarEmail(
+        document.getElementById("loginEmail").value
+    );
+
+    const senha=document.getElementById("loginSenha").value;
+
+    const usuarios=obter(CHAVES.usuarios,[]);
+
+    const usuario=usuarios.find(u =>
+        normalizarEmail(u.email)===email &&
+        u.senha===senha
+    );
+
+    if(!usuario){
+        mostrarMensagem(
+            "Email ou senha incorretos."
+        );
+        return;
+    }
+
+    if(usuario.bloqueado){
+        mostrarMensagem(
+            "Esta conta está bloqueada pelo proprietário."
+        );
+        return;
+    }
+
+    localStorage.setItem(
+        CHAVES.sessaoUsuario,
+        usuario.id
+    );
+
+    abrirAplicacao();
+}
+
+function recuperarSenha(){
+
+    const email=normalizarEmail(
+        document.getElementById("recEmail").value
+    );
+
+    const usuarios=obter(CHAVES.usuarios,[]);
+
+    const usuario=usuarios.find(u =>
+        normalizarEmail(u.email)===email
+    );
+
+    if(!usuario){
+        mostrarMensagem(
+            "Nenhuma conta foi encontrada com este email."
+        );
+        return;
+    }
+
+    mostrarMensagem(
+        "Conta encontrada. Como esta versão ainda está offline, a recuperação é feita localmente.",
+        "sucesso"
+    );
+
+    setTimeout(()=>{
+        const nova=prompt(
+            "Digite uma nova senha para a sua conta:"
+        );
+
+        if(nova && nova.length>=6){
+
+            const lista=obter(CHAVES.usuarios,[]);
+            const u=lista.find(x=>x.id===usuario.id);
+
+            if(u){
+                u.senha=nova;
+                guardar(CHAVES.usuarios,lista);
+
+                alert("Senha alterada com sucesso.");
+                mostrarLogin();
+            }
+        }
+    },300);
+}
+
+function sair(){
+
+    localStorage.removeItem(CHAVES.sessaoUsuario);
+
+    document.getElementById("app").style.display="none";
+    document.getElementById("authScreen").style.display="flex";
+
+    mostrarLogin();
+}
+
+
+/* =====================================================
+   APLICAÇÃO
+===================================================== */
+
+function abrirAplicacao(){
+
+    const usuario=usuarioAtual();
+
+    if(!usuario){
+        document.getElementById("app").style.display="none";
+        document.getElementById("authScreen").style.display="flex";
+        return;
+    }
+
+    document.getElementById("authScreen").style.display="none";
+    document.getElementById("app").style.display="block";
+
+    document.getElementById("nomeTopo").innerText=usuario.nome;
+
+    document.getElementById("avatarTopo").innerText=
+        usuario.nome.charAt(0).toUpperCase();
+
+    irPara("inicio");
+}
+
+function irPara(pagina){
+
+    fecharMenuMobile();
+
+    const titulos={
+        inicio:"Início",
+        descobrir:"Descobrir iniciativas",
+        criar:"Criar iniciativa",
+        mensagens:"Mensagens",
+        notificacoes:"Notificações",
+        guardados:"Guardados",
+        perfil:"Meu perfil"
+    };
+
+    document.getElementById("tituloPagina").innerText=
+        titulos[pagina] || "AÇÃO";
+
+    document.querySelectorAll(".menu button")
+        .forEach(b=>b.classList.remove("ativo"));
+
+    document.querySelectorAll(".barra-mobile button")
+        .forEach(b=>b.classList.remove("ativo"));
+
+    if(pagina==="inicio") paginaInicio();
+    if(pagina==="descobrir") paginaDescobrir();
+    if(pagina==="criar") paginaCriar();
+    if(pagina==="mensagens") paginaMensagens();
+    if(pagina==="notificacoes") paginaNotificacoes();
+    if(pagina==="guardados") paginaGuardados();
+    if(pagina==="perfil") paginaPerfil();
+}
+
+
+/* =====================================================
+   INÍCIO
+===================================================== */
+
+function paginaInicio(){
+
+    const iniciativas=obter(CHAVES.iniciativas,[]);
+    const usuarios=obter(CHAVES.usuarios,[]);
+
+    document.getElementById("paginaConteudo").innerHTML=`
+
+        <section class="hero fundo-acao">
+
+            <div class="hero-content">
+
+                <h1>Da intenção à realização.</h1>
+
+                <p>
+                    Bem-vindo à AÇÃO. Aqui as pessoas podem
+                    apresentar ideias, encontrar iniciativas,
+                    colaborar e transformar necessidades em ações.
+                </p>
+
+                <div class="acoes">
+
+                    <button class="btn btn-principal"
+                            onclick="irPara('criar')">
+                        + Criar iniciativa
+                    </button>
+
+                    <button class="btn btn-secundario"
+                            onclick="irPara('descobrir')">
+                        Descobrir iniciativas
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <h2 class="secao-titulo">A AÇÃO em números</h2>
+
+        <div class="grid">
+
+            <div class="card">
+                <div class="card-num">${usuarios.length}</div>
+                <h3>Utilizadores</h3>
+                <p>Pessoas que fazem parte da plataforma.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-num">${iniciativas.length}</div>
+                <h3>Iniciativas</h3>
+                <p>Ideias e ações apresentadas na plataforma.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-num">🤝</div>
+                <h3>Colaboração</h3>
+                <p>Uma comunidade para transformar intenção em realização.</p>
+            </div>
+
+        </div>
+
+        <h2 class="secao-titulo">Como funciona?</h2>
+
+        <div class="grid">
+
+            <div class="card">
+                <h3>💡 1. Ideia</h3>
+                <p>Apresente uma ideia ou uma necessidade.</p>
+            </div>
+
+            <div class="card">
+                <h3>🤝 2. Mobilização</h3>
+                <p>Encontre pessoas interessadas em participar.</p>
+            </div>
+
+            <div class="card">
+                <h3>🚀 3. Execução</h3>
+                <p>Trabalhem juntos para alcançar um resultado.</p>
+            </div>
+
+        </div>
+    `;
+}
+
+
+/* =====================================================
+   DESCOBRIR
+===================================================== */
+
+function paginaDescobrir(){
+
+    const iniciativas=obter(CHAVES.iniciativas,[]);
+
+    document.getElementById("paginaConteudo").innerHTML=`
+
+        <div class="card" style="margin-bottom:20px;">
+
+            <div class="campo" style="margin:0;">
+                <label>Pesquisar</label>
+
+                <input id="pesquisaIniciativas"
+                       placeholder="Procure uma iniciativa..."
+                       oninput="filtrarIniciativas()">
+            </div>
+
+        </div>
+
+        <div id="listaIniciativas" class="lista"></div>
+    `;
+
+    mostrarIniciativas(iniciativas);
+}
+
+function filtrarIniciativas(){
+
+    const texto=document.getElementById(
+        "pesquisaIniciativas"
+    ).value.toLowerCase();
+
+    const iniciativas=obter(CHAVES.iniciativas,[]);
+
+    const filtradas=iniciativas.filter(i =>
+        String(i.titulo).toLowerCase().includes(texto) ||
+        String(i.descricao).toLowerCase().includes(texto) ||
+        String(i.categoria).toLowerCase().includes(texto)
+    );
+
+    mostrarIniciativas(filtradas);
+}
+
+function mostrarIniciativas(lista){
+
+    const el=document.getElementById("listaIniciativas");
+
+    if(!lista.length){
+
+        el.innerHTML=`
+            <div class="card">
+                <h3>Nenhuma iniciativa encontrada.</h3>
+                <p>Seja o primeiro a criar uma iniciativa.</p>
+            </div>
+        `;
+
+        return;
+    }
+
+    el.innerHTML=lista.map(i=>`
+
+        <div class="iniciativa">
+
+            <div class="iniciativa-top">
+
+                <div>
+                    <span class="tag">
+                        ${escapar(i.categoria || "Geral")}
+                    </span>
+
+                    <h3 style="margin-top:10px;">
+                        ${escapar(i.titulo)}
+                    </h3>
+
+                    <p style="margin-top:8px;color:#65736d;">
+                        ${escapar(i.descricao)}
+                    </p>
+                </div>
+
+            </div>
+
+            <div style="margin-top:10px;color:#75817c;">
+                📍 ${escapar(i.local || "Local não informado")}
+            </div>
+
+            <div class="acoes">
+
+                <button class="btn btn-principal"
+                        onclick="participar('${i.id}')">
+                    🤝 Participar
+                </button>
+
+                <button class="btn btn-secundario"
+                        onclick="guardarIniciativa('${i.id}')">
+                    ⭐ Guardar
+                </button>
+
+                <button class="btn btn-secundario"
+                        onclick="denunciar('${i.id}')">
+                    ⚠️ Denunciar
+                </button>
+
+            </div>
+
+        </div>
+
+    `).join("");
+}
+
+
+/* =====================================================
+   CRIAR INICIATIVA
+===================================================== */
+
+function paginaCriar(){
+
+    document.getElementById("paginaConteudo").innerHTML=`
+
+        <div class="card fundo-conta"
+             style="color:white;padding:30px;margin-bottom:20px;">
+
+            <h1>➕ Criar uma iniciativa</h1>
+
+            <p style="margin-top:8px;color:#e4f5ef;">
+                Uma ideia pode ser o começo de uma grande ação.
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <div class="campo">
+                <label>Título da iniciativa</label>
+                <input id="iniTitulo"
+                       placeholder="Ex.: Limpeza do bairro">
+            </div>
+
+            <div class="campo">
+                <label>Categoria</label>
+
+                <select id="iniCategoria">
+                    <option>Educação</option>
+                    <option>Ambiente</option>
+                    <option>Comunidade</option>
+                    <option>Juventude</option>
+                    <option>Emprego</option>
+                    <option>Saúde</option>
+                    <option>Tecnologia</option>
+                    <option>Outros</option>
+                </select>
+            </div>
+
+            <div class="campo">
+                <label>Local</label>
+                <input id="iniLocal"
+                       placeholder="Cidade, bairro ou local">
+            </div>
+
+            <div class="campo">
+                <label>Descrição</label>
+
+                <textarea id="iniDescricao"
+                          rows="6"
+                          placeholder="Explique a sua ideia ou necessidade..."></textarea>
+            </div>
+
+            <button class="btn btn-principal"
+                    onclick="criarIniciativa()">
+                Publicar iniciativa
+            </button>
+
+        </div>
+    `;
+}
+
+function criarIniciativa(){
+
+    const usuario=usuarioAtual();
+
+    if(!usuario) return;
+
+    const titulo=document.getElementById("iniTitulo").value.trim();
+    const categoria=document.getElementById("iniCategoria").value;
+    const local=document.getElementById("iniLocal").value.trim();
+    const descricao=document.getElementById("iniDescricao").value.trim();
+
+    if(!titulo || !descricao){
+        alert("Preencha o título e a descrição.");
+        return;
+    }
+
+    const lista=obter(CHAVES.iniciativas,[]);
+
+    lista.push({
+        id:idNovo(),
+        titulo,
+        categoria,
+        local,
+        descricao,
+        criadorId:usuario.id,
+        criadorNome:usuario.nome,
+        participantes:[usuario.id],
+        data:new Date().toISOString(),
+        estado:"ativa"
+    });
+
+    guardar(CHAVES.iniciativas,lista);
+
+    adicionarNotificacao(
+        usuario.id,
+        "A sua iniciativa foi publicada com sucesso."
+    );
+
+    alert("Iniciativa criada com sucesso!");
+
+    irPara("descobrir");
+}
+
+
+/* =====================================================
+   PARTICIPAÇÃO
+===================================================== */
+
+function participar(id){
+
+    const usuario=usuarioAtual();
+
+    if(!usuario) return;
+
+    const lista=obter(CHAVES.iniciativas,[]);
+    const iniciativa=lista.find(i=>i.id===id);
+
+    if(!iniciativa) return;
+
+    iniciativa.participantes=iniciativa.participantes || [];
+
+    if(iniciativa.participantes.includes(usuario.id)){
+        alert("Você já participa desta iniciativa.");
+        return;
+    }
+
+    iniciativa.participantes.push(usuario.id);
+
+    guardar(CHAVES.iniciativas,lista);
+
+    adicionarNotificacao(
+        iniciativa.criadorId,
+        usuario.nome+" juntou-se à sua iniciativa."
+    );
+
+    alert("Você entrou na iniciativa!");
+}
+
+function guardarIniciativa(id){
+
+    const usuario=usuarioAtual();
+
+    if(!usuario) return;
+
+    const lista=obter(CHAVES.guardados,[]);
+
+    const existe=lista.find(x =>
+        x.usuarioId===usuario.id && x.iniciativaId===id
+    );
+
+    if(existe){
+        alert("Esta iniciativa já está guardada.");
+        return;
+    }
+
+    lista.push({
+        id:idNovo(),
+        usuarioId:usuario.id,
+        iniciativaId:id
+    });
+
+    guardar(CHAVES.guardados,lista);
+
+    alert("Iniciativa guardada.");
+}
+
+
+/* =====================================================
+   GUARDADOS
+===================================================== */
+
+function paginaGuardados(){
+
+    const usuario=usuarioAtual();
+
+    const guardados=obter(CHAVES.guardados,[])
+        .filter(g=>g.usuarioId===usuario.id);
+
+    const iniciativas=obter(CHAVES.iniciativas,[]);
+
+    const lista=guardados.map(g =>
+        iniciativas.find(i=>i.id===g.iniciativaId)
+    ).filter(Boolean);
+
+    document.getElementById("paginaConteudo").innerHTML=`
+        <h2 class="secao-titulo">⭐ Minhas iniciativas guardadas</h2>
+        <div id="listaIniciativas" class="lista"></div>
+    `;
+
+    mostrarIniciativas(lista);
+}
+
+
+/* =====================================================
+   MENSAGENS
+===================================================== */
+
+function paginaMensagens(){
+
+    const usuario=usuarioAtual();
+
+    const mensagens=obter(CHAVES.mensagens,[])
+        .filter(m =>
+            m.remetenteId===usuario.id ||
+            m.destinatarioId===usuario.id
+        );
+
+    document.getElementById("paginaConteudo").innerHTML=`
+
+        <div class="card">
+
+            <h2>💬 Mensagens</h2>
+
+            <p style="margin-top:8px;">
+                Aqui ficarão as conversas da plataforma.
+            </p>
+
+        </div>
+
+        <div class="lista" style="margin-top:20px;">
+
+            ${
+                mensagens.length
+                ?
+                mensagens.map(m=>`
+                    <div class="card">
+                        <strong>
+                            ${m.remetenteId===usuario.id
+                                ? "Você"
+                                : "Mensagem recebida"}
+                        </strong>
+
+                        <p style="margin-top:8px;">
+                            ${escapar(m.texto)}
+                        </p>
+                    </div>
+                `).join("")
+                :
+                `<div class="card">
+                    <p>Você ainda não possui mensagens.</p>
+                </div>`
+            }
+
+        </div>
+    `;
+}
+
+
+/* =====================================================
+   NOTIFICAÇÕES
+===================================================== */
+
+function adicionarNotificacao(usuarioId,texto){
+
+    const lista=obter(CHAVES.notificacoes,[]);
+
+    lista.unshift({
+        id:idNovo(),
+        usuarioId,
+        texto,
+        data:new Date().toISOString(),
+        lida:false
+    });
+
+    guardar(CHAVES.notificacoes,lista);
+}
+
+function paginaNotificacoes(){
+
+    const usuario=usuarioAtual();
+
+    const lista=obter(CHAVES.notificacoes,[])
+        .filter(n=>n.usuarioId===usuario.id);
+
+    document.getElementById("paginaConteudo").innerHTML=`
+
+        <h2 class="secao-titulo">🔔 Notificações</h2>
+
+        <div class="lista">
+
+            ${
+                lista.length
+                ?
+                lista.map(n=>`
+                    <div class="card">
+                        <p>${escapar(n.texto)}</p>
+                    </div>
+                `).join("")
+                :
+                `<div class="card">
+                    <p>Não existem notificações.</p>
+                </div>`
+            }
+
+        </div>
+    `;
+}
+
+
+/* =====================================================
+   PERFIL
+===================================================== */
+
+function paginaPerfil(){
+
+    const usuario=usuarioAtual();
+
+    document.getElementById("paginaConteudo").innerHTML=`
+
+        <div class="card fundo-conta"
+             style="color:white;padding:35px;">
+
+            <div class="avatar"
+                 style="width:70px;height:70px;
+                        font-size:28px;background:white;
+                        color:#087b55;">
+                ${usuario.nome.charAt(0).toUpperCase()}
+            </div>
+
+            <h2 style="margin-top:15px;">
+                ${escapar(usuario.nome)}
+            </h2>
+
+            <p style="color:#e1f2eb;margin-top:5px;">
+                ${escapar(usuario.email)}
+            </p>
+
+        </div>
+
+        <div class="card" style="margin-top:20px;">
+
+            <h2>Editar perfil</h2>
+
+            <div class="campo" style="margin-top:18px;">
+                <label>Nome</label>
+                <input id="perfilNome"
+                       value="${escapar(usuario.nome)}">
+            </div>
+
+            <div class="campo">
+                <label>Cidade</label>
+                <input id="perfilCidade"
+                       value="${escapar(usuario.cidade || "")}"
+                       placeholder="Sua cidade">
+            </div>
+
+            <div class="campo">
+                <label>Sobre mim</label>
+                <textarea id="perfilBio"
+                          rows="5"
+                          placeholder="Fale um pouco sobre você">${escapar(usuario.bio || "")}</textarea>
+            </div>
+
+            <button class="btn btn-principal"
+                    onclick="salvarPerfil()">
+                Guardar alterações
+            </button>
+
+        </div>
+
+    `;
+}
+
+function salvarPerfil(){
+
+    const usuario=usuarioAtual();
+
+    const lista=obter(CHAVES.usuarios,[]);
+    const u=lista.find(x=>x.id===usuario.id);
+
+    if(!u) return;
+
+    u.nome=document.getElementById("perfilNome").value.trim();
+    u.cidade=document.getElementById("perfilCidade").value.trim();
+    u.bio=document.getElementById("perfilBio").value.trim();
+
+    guardar(CHAVES.usuarios,lista);
+
+    document.getElementById("nomeTopo").innerText=u.nome;
+
+    document.getElementById("avatarTopo").innerText=
+        u.nome.charAt(0).toUpperCase();
+
+    alert("Perfil atualizado.");
+}
+
+
+/* =====================================================
+   DENÚNCIA
+===================================================== */
+
+function denunciar(id){
+
+    const motivo=prompt(
+        "Explique o motivo da denúncia:"
+    );
+
+    if(!motivo) return;
+
+    const usuario=usuarioAtual();
+
+    const lista=obter(CHAVES.denuncias,[]);
+
+    lista.push({
+        id:idNovo(),
+        iniciativaId:id,
+        usuarioId:usuario.id,
+        motivo,
+        data:new Date().toISOString(),
+        estado:"pendente"
+    });
+
+    guardar(CHAVES.denuncias,lista);
+
+    alert(
+        "Denúncia enviada. O proprietário poderá analisá-la."
+    );
+}
+
+
+/* =====================================================
+   ADMIN / PROPRIETÁRIO
+===================================================== */
+
+function abrirAdmin(){
+
+    const config=localStorage.getItem(CHAVES.admin);
+
+    if(!config){
+
+        const codigo=prompt(
+            "Primeiro acesso do proprietário.\n\n" +
+            "Crie um código secreto com pelo menos 6 caracteres:"
+        );
+
+        if(!codigo || codigo.length<6){
+            alert("Código inválido.");
+            return;
+        }
+
+        localStorage.setItem(
+            CHAVES.admin,
+            JSON.stringify({
+                codigo:codigo
+            })
+        );
+
+        alert("Código do proprietário criado.");
+    }
+
+    const codigo=prompt(
+        "Digite o código secreto do proprietário:"
+    );
+
+    const atual=obter(CHAVES.admin,{});
+
+    if(codigo!==atual.codigo){
+
+        const recuperar=confirm(
+            "CÓDIGO INCORRETO.\n\n" +
+            "Esqueceu o código do proprietário?\n\n" +
+            "Clique em OK para redefinir SOMENTE o código. " +
+            "As contas e iniciativas não serão apagadas."
+        );
+
+        if(recuperar){
+            redefinirCodigoProprietario();
+        }
+
+        return;
+    }
+
+    localStorage.setItem(
+        CHAVES.sessaoAdmin,
+        JSON.stringify({
+            ativo:true,
+            data:Date.now()
+        })
+    );
+
+    abrirPainelAdmin();
+}
+
+function redefinirCodigoProprietario(){
+
+    localStorage.removeItem(CHAVES.admin);
+    localStorage.removeItem(CHAVES.sessaoAdmin);
+
+    alert(
+        "O código antigo foi removido.\n\n" +
+        "Abra novamente Proprietário para criar um novo código."
+    );
+}
+
+function abrirPainelAdmin(){
+
+    const usuarios=obter(CHAVES.usuarios,[]);
+    const iniciativas=obter(CHAVES.iniciativas,[]);
+    const denuncias=obter(CHAVES.denuncias,[]);
+    const reclamacoes=obter(CHAVES.reclamacoes,[]);
+
+    document.getElementById("tituloPagina").innerText=
+        "Painel do Proprietário";
+
+    document.getElementById("paginaConteudo").innerHTML=`
+
+        <div class="admin-banner">
+
+            <h1>🔐 Painel do Proprietário</h1>
+
+            <p style="margin-top:8px;color:#dcefe8;">
+                Área privada para gerir a plataforma AÇÃO.
+            </p>
+
+        </div>
+
+        <div class="admin-grid">
+
+            <div class="admin-item">
+                <strong>${usuarios.length}</strong>
+                Utilizadores
+            </div>
+
+            <div class="admin-item">
+                <strong>${iniciativas.length}</strong>
+                Iniciativas
+            </div>
+
+            <div class="admin-item">
+                <strong>${denuncias.length}</strong>
+                Denúncias
+            </div>
+
+            <div class="admin-item">
+                <strong>${reclamacoes.length}</strong>
+                Reclamações
+            </div>
+
+        </div>
+
+        <div class="grid" style="margin-top:20px;">
+
+            <div class="card">
+                <h3>👥 Utilizadores</h3>
+                <p style="margin-top:8px;">
+                    Ver e gerir as contas existentes.
+                </p>
+                <button class="btn btn-principal"
+                        style="margin-top:15px;"
+                        onclick="adminUtilizadores()">
+                    Gerir utilizadores
+                </button>
+            </div>
+
+            <div class="card">
+                <h3>📋 Iniciativas</h3>
+                <p style="margin-top:8px;">
+                    Ver e remover iniciativas.
+                </p>
+                <button class="btn btn-principal"
+                        style="margin-top:15px;"
+                        onclick="adminIniciativas()">
+                    Gerir iniciativas
+                </button>
+            </div>
+
+            <div class="card">
+                <h3>⚠️ Denúncias</h3>
+                <p style="margin-top:8px;">
+                    Consultar denúncias recebidas.
+                </p>
+                <button class="btn btn-principal"
+                        style="margin-top:15px;"
+                        onclick="adminDenuncias()">
+                    Ver denúncias
+                </button>
+            </div>
+
+            <div class="card">
+                <h3>🔑 Segurança</h3>
+                <p style="margin-top:8px;">
+                    Alterar o código secreto do proprietário.
+                </p>
+                <button class="btn btn-secundario"
+                        style="margin-top:15px;"
+                        onclick="alterarCodigoAdmin()">
+                    Alterar código
+                </button>
+            </div>
+
+        </div>
+
+        <div class="card" style="margin-top:20px;">
+
+            <h3>💾 Backup</h3>
+
+            <p style="margin-top:8px;">
+                Faça uma cópia dos dados desta versão local.
+            </p>
+
+            <button class="btn btn-principal"
+                    style="margin-top:15px;"
+                    onclick="fazerBackup()">
+                Exportar backup
+            </button>
+
+        </div>
+
+        <button class="btn btn-secundario"
+                style="margin-top:20px;"
+                onclick="irPara('inicio')">
+            ← Voltar
+        </button>
+    `;
+}
+
+function adminUtilizadores(){
+
+    const usuarios=obter(CHAVES.usuarios,[]);
+
+    abrirModal(
+        "Utilizadores",
+        `
+        <div class="lista">
+
+            ${
+                usuarios.length
+                ?
+                usuarios.map(u=>`
+
+                    <div class="card">
+
+                        <strong>
+                            ${escapar(u.nome)}
+                        </strong>
+
+                        <p>${escapar(u.email)}</p>
+
+                        <p style="margin-top:5px;">
+                            Estado:
+                            ${u.bloqueado ? "🔴 Bloqueado" : "🟢 Ativo"}
+                        </p>
+
+                        <div class="acoes">
+
+                            <button class="btn btn-secundario"
+                                    onclick="bloquearUsuario('${u.id}')">
+                                ${u.bloqueado ? "Desbloquear" : "Bloquear"}
+                            </button>
+
+                            <button class="btn btn-perigo"
+                                    onclick="removerUsuario('${u.id}')">
+                                Remover
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                `).join("")
+                :
+                `<p>Nenhum utilizador.</p>`
+            }
+
+        </div>
+        `
+    );
+}
+
+function bloquearUsuario(id){
+
+    const lista=obter(CHAVES.usuarios,[]);
+    const u=lista.find(x=>x.id===id);
+
+    if(!u) return;
+
+    u.bloqueado=!u.bloqueado;
+
+    guardar(CHAVES.usuarios,lista);
+
+    fecharModal();
+    abrirPainelAdmin();
+}
+
+function removerUsuario(id){
+
+    if(!confirm(
+        "Tem certeza que deseja remover este utilizador?"
+    )) return;
+
+    let lista=obter(CHAVES.usuarios,[]);
+
+    lista=lista.filter(u=>u.id!==id);
+
+    guardar(CHAVES.usuarios,lista);
+
+    fecharModal();
+    abrirPainelAdmin();
+}
+
+function adminIniciativas(){
+
+    const lista=obter(CHAVES.iniciativas,[]);
+
+    abrirModal(
+        "Gerir iniciativas",
+        `
+        <div class="lista">
+
+        ${
+            lista.length
+            ?
+            lista.map(i=>`
+
+                <div class="card">
+
+                    <strong>
+                        ${escapar(i.titulo)}
+                    </strong>
+
+                    <p style="margin-top:7px;">
+                        ${escapar(i.descricao)}
+                    </p>
+
+                    <button class="btn btn-perigo"
+                            style="margin-top:12px;"
+                            onclick="removerIniciativa('${i.id}')">
+                        Remover iniciativa
+                    </button>
+
+                </div>
+
+            `).join("")
+            :
+            `<p>Nenhuma iniciativa.</p>`
+        }
+
+        </div>
+        `
+    );
+}
+
+function removerIniciativa(id){
+
+    if(!confirm(
+        "Remover esta iniciativa?"
+    )) return;
+
+    let lista=obter(CHAVES.iniciativas,[]);
+
+    lista=lista.filter(i=>i.id!==id);
+
+    guardar(CHAVES.iniciativas,lista);
+
+    fecharModal();
+    abrirPainelAdmin();
+}
+
+function adminDenuncias(){
+
+    const lista=obter(CHAVES.denuncias,[]);
+
+    abrirModal(
+        "Denúncias",
+        `
+        <div class="lista">
+
+        ${
+            lista.length
+            ?
+            lista.map(d=>`
+
+                <div class="card">
+
+                    <strong>Denúncia</strong>
+
+                    <p style="margin-top:8px;">
+                        ${escapar(d.motivo)}
+                    </p>
+
+                    <p style="margin-top:8px;">
+                        Estado: ${escapar(d.estado)}
+                    </p>
+
+                </div>
+
+            `).join("")
+            :
+            `<p>Nenhuma denúncia.</p>`
+        }
+
+        </div>
+        `
+    );
+}
+
+function alterarCodigoAdmin(){
+
+    const atual=obter(CHAVES.admin,{});
+
+    const antigo=prompt(
+        "Digite o código atual:"
+    );
+
+    if(antigo!==atual.codigo){
+        alert("Código atual incorreto.");
+        return;
+    }
+
+    const novo=prompt(
+        "Digite o novo código:"
+    );
+
+    if(!novo || novo.length<6){
+        alert("O novo código deve ter pelo menos 6 caracteres.");
+        return;
+    }
+
+    atual.codigo=novo;
+
+    guardar(CHAVES.admin,atual);
+
+    alert("Código alterado com sucesso.");
+}
+
+function fazerBackup(){
+
+    const backup={
+        usuarios:obter(CHAVES.usuarios,[]),
+        iniciativas:obter(CHAVES.iniciativas,[]),
+        reclamacoes:obter(CHAVES.reclamacoes,[]),
+        denuncias:obter(CHAVES.denuncias,[]),
+        notificacoes:obter(CHAVES.notificacoes,[]),
+        mensagens:obter(CHAVES.mensagens,[]),
+        guardados:obter(CHAVES.guardados,[]),
+        data:new Date().toISOString()
+    };
+
+    const blob=new Blob(
+        [JSON.stringify(backup,null,2)],
+        {type:"application/json"}
+    );
+
+    const url=URL.createObjectURL(blob);
+
+    const a=document.createElement("a");
+
+    a.href=url;
+    a.download="backup-acao.json";
+
+    a.click();
+
+    URL.revokeObjectURL(url);
+}
+
+
+/* =====================================================
+   MODAL
+===================================================== */
+
+function abrirModal(titulo,conteudo){
+
+    document.getElementById("modalTitulo").innerText=titulo;
+    document.getElementById("modalConteudo").innerHTML=conteudo;
+
+    document.getElementById("modal").classList.add("aberto");
+}
+
+function fecharModal(){
+
+    document.getElementById("modal")
+        .classList.remove("aberto");
+}
+
+
+/* =====================================================
+   MENU MOBILE
+===================================================== */
+
+function abrirMenuMobile(){
+
+    document.getElementById("sidebar")
+        .classList.add("mobile-aberta");
+
+    document.getElementById("overlayMobile")
+        .classList.add("aberto");
+}
+
+function fecharMenuMobile(){
+
+    document.getElementById("sidebar")
+        .classList.remove("mobile-aberta");
+
+    document.getElementById("overlayMobile")
+        .classList.remove("aberto");
+}
+
+
+/* =====================================================
+   AVISOS
+===================================================== */
+
+function mostrarAviso(texto,tipo){
+
+    const aviso=document.createElement("div");
+
+    aviso.style.position="fixed";
+    aviso.style.right="20px";
+    aviso.style.bottom="25px";
+    aviso.style.zIndex="5000";
+    aviso.style.padding="15px 20px";
+    aviso.style.borderRadius="12px";
+    aviso.style.background=
+        tipo==="sucesso" ? "#087b55" : "#333";
+    aviso.style.color="white";
+    aviso.style.boxShadow="0 10px 30px rgba(0,0,0,.2)";
+    aviso.innerText=texto;
+
+    document.body.appendChild(aviso);
+
+    setTimeout(()=>{
+        aviso.remove();
+    },3500);
+}
+
+
+/* =====================================================
+   INICIALIZAÇÃO
+===================================================== */
+
+window.addEventListener("load",()=>{
+
+    const usuario=usuarioAtual();
+
+    if(usuario){
+        abrirAplicacao();
+    }else{
+        document.getElementById("authScreen").style.display="flex";
+        document.getElementById("app").style.display="none";
+    }
+
+});
+
+</script>
+
+</body>
+</html>
